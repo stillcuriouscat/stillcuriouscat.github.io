@@ -13,6 +13,7 @@ categories:
   - Engineering
 toc: true
 toc_sticky: true
+zh: /zh/posts/adversarial-review-make-ai-plans-fight-before-shipping/
 ---
 
 > AI agent plans always look great on paper — until they hit reality. What if you made agents debate each other first?

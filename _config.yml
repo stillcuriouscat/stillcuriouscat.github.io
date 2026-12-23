@@ -64,6 +64,14 @@ defaults:
       author_profile: true
       noindex: true
       sitemap: false
+      toc_label: "目录"
+  - scope:
+      path: zh/posts
+    values:
+      layout: single
+      show_date: true
+      toc: true
+      toc_sticky: true
 
 # Markdown
 markdown: kramdown

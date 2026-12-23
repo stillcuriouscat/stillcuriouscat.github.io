@@ -5,13 +5,12 @@ description: "orchplay 是免费的开源工具，在 Linux 上运行。一个 C
 permalink: /zh/orchplay/
 toc: true
 toc_sticky: true
-toc_label: "目录"
 header:
   og_image: /assets/images/orchplay-demo.jpg
 en: /orchplay/
 ---
 
-[English](/orchplay/){: .btn .btn--inverse}
+{% include zh-nav.html %}
 
 **orchplay** 是一个免费的开源工具，给你的编程 agent 配一个总管。编程 agent 是会写代码的 AI 程序，比如 Claude Code 和 Codex。总管自己也是一个 agent：派活，检查做完的活，该你决定的事在 Slack 上问你。
 
@@ -104,4 +103,4 @@ orchplay 免费，许可证是 MIT。agent 用的是你自己的 Claude Code、C
 3. [给自己发一条测试消息](https://github.com/stillcuriouscat/orchplay#3-try-it)，在手机上回复。
 4. [配置总管](https://github.com/stillcuriouscat/orchplay#set-up-the-orchestrator)。
 
-代码在 [github.com/stillcuriouscat/orchplay](https://github.com/stillcuriouscat/orchplay)。
+代码在 [github.com/stillcuriouscat/orchplay](https://github.com/stillcuriouscat/orchplay)。我的其他工具在[项目页](/zh/projects/)。

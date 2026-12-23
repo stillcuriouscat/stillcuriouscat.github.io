@@ -17,6 +17,7 @@ categories:
   - Projects
 toc: true
 toc_sticky: true
+zh: /zh/posts/permission-patrol-ai-security-guard-for-claude-code/
 ---
 
 ## Why `--dangerously-skip-permissions` Is Dangerous

@@ -14,6 +14,7 @@ categories:
   - Engineering
 toc: true
 toc_sticky: true
+zh: /zh/posts/harness-engineering-from-principles-to-practice/
 ---
 
 > When your AI agent writes "E2E tests" full of mocks, how do you teach it to verify real environmental state?

@@ -4,6 +4,7 @@ title: "Projects: open-source tools for coding agents and Linux"
 description: "Open-source tools by stillcuriouscat: orchplay manages your coding agents, Permission Patrol checks Claude Code commands, votype types what you say on Linux."
 permalink: /projects/
 author_profile: true
+zh: /zh/projects/
 ---
 
 I make small open-source tools. All of them are on [GitHub](https://github.com/stillcuriouscat).
