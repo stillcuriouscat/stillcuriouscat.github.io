@@ -1,9 +1,9 @@
 {% comment %} Replaces the theme's empty head/custom.html. Two optional front matter keys:
-  alternates: the same page in other languages, a list of {lang, url} that includes the page itself (hreflang)
+  noindex: true keeps the page out of search engines (robots.txt must let them read it, or they do not see this)
   software: the project the page is about (JSON-LD SoftwareSourceCode) {% endcomment %}
-{% for alt in page.alternates %}
-<link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.url | absolute_url }}">
-{% endfor %}
+{% if page.noindex %}
+<meta name="robots" content="noindex">
+{% endif %}
 {% if page.software %}
 <script type="application/ld+json">
 {

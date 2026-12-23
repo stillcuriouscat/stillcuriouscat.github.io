@@ -1,0 +1,16 @@
+{% comment %} A small closed menu at the very bottom of the footer. It shows on a page that names its version in the
+other language: "zh: <url>" in an English page, "en: <url>" in a Chinese one. {% endcomment %}
+{% if page.zh or page.en %}
+<style>
+  .page__footer footer { display: flex; flex-direction: column; }
+  .site-info { order: 1; margin-top: 1em; font-size: 0.75em; }
+  .site-info summary { cursor: pointer; }
+  .site-info a { text-decoration: underline; }
+</style>
+<details class="site-info">
+  <summary>Site info</summary>
+  Language:
+  {% if page.zh %}English · <a href="{{ page.zh | relative_url }}" lang="zh-CN">中文</a>
+  {% else %}<a href="{{ page.en | relative_url }}" lang="en">English</a> · 中文{% endif %}
+</details>
+{% endif %}

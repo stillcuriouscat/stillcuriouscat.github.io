@@ -3,16 +3,12 @@ layout: single
 title: "orchplay: one agent manages your other coding agents"
 description: "orchplay is a free, open-source tool for Linux. One Claude Code agent manages your other coding agents in Herdr. It asks you on Slack when a decision is yours."
 permalink: /orchplay/
-locale: en
 author_profile: true
 toc: true
 toc_sticky: true
 header:
   og_image: /assets/images/orchplay-demo.jpg
-alternates:
-  - {lang: en, url: /orchplay/}
-  - {lang: zh-CN, url: /zh/orchplay/}
-  - {lang: x-default, url: /orchplay/}
+zh: /zh/orchplay/
 software:
   name: orchplay
   repository: https://github.com/stillcuriouscat/orchplay
@@ -35,7 +31,11 @@ It asks you on Slack when a decision is yours.
 
 *An animation of orchplay. The manager starts an agent, checks its work and asks a question on Slack.*
 
-[中文说明](/zh/orchplay/)
+<video id="video" controls preload="none" playsinline width="1920" height="1080" style="width: 100%; height: auto;" poster="/assets/images/orchplay-88s.jpg" aria-label="The full 88-second animation, with sound">
+  <source src="/assets/images/orchplay-88s.mp4" type="video/mp4">
+</video>
+
+*The full animation is 88 seconds long and has sound.*
 
 ## How do I manage several Claude Code agents at once?
 

@@ -56,6 +56,14 @@ defaults:
       path: google03892f914799c638.html
     values:
       sitemap: false
+  # Chinese versions are for the author's own checks: no search engine, no sitemap
+  - scope:
+      path: zh
+    values:
+      locale: zh-CN
+      author_profile: true
+      noindex: true
+      sitemap: false
 
 # Markdown
 markdown: kramdown

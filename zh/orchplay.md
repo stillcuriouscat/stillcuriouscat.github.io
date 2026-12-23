@@ -3,27 +3,17 @@ layout: single
 title: "orchplay：让一个 agent 替你管其他编程 agent"
 description: "orchplay 是免费的开源工具，在 Linux 上运行。一个 Claude Code agent 当总管，在 Herdr 里管你的其他编程 agent，该你决定的事才在 Slack 上问你。"
 permalink: /zh/orchplay/
-locale: zh-CN
-author_profile: true
 toc: true
 toc_sticky: true
 toc_label: "目录"
 header:
   og_image: /assets/images/orchplay-demo.jpg
-alternates:
-  - {lang: en, url: /orchplay/}
-  - {lang: zh-CN, url: /zh/orchplay/}
-  - {lang: x-default, url: /orchplay/}
-software:
-  name: orchplay
-  repository: https://github.com/stillcuriouscat/orchplay
-  languages: [Python, Bash]
-  platform: Linux
-  license: https://opensource.org/license/mit
-  keywords: [Claude Code, Codex, omp, 编程 agent, 多 agent, 总管, Slack, Herdr]
+en: /orchplay/
 ---
 
-**orchplay** 是一个免费的开源工具，给你的编程 agent 配一个总管。编程 agent 是会写代码的 AI 程序，比如 Claude Code 和Codex。总管自己也是一个 agent：派活，检查做完的活，该你决定的事在 Slack 上问你。
+[English](/orchplay/){: .btn .btn--inverse}
+
+**orchplay** 是一个免费的开源工具，给你的编程 agent 配一个总管。编程 agent 是会写代码的 AI 程序，比如 Claude Code 和 Codex。总管自己也是一个 agent：派活，检查做完的活，该你决定的事在 Slack 上问你。
 
 [在 GitHub 上看 orchplay](https://github.com/stillcuriouscat/orchplay){: .btn .btn--primary}
 [安装](https://github.com/stillcuriouscat/orchplay#install){: .btn .btn--inverse}
@@ -34,7 +24,11 @@ software:
 
 *orchplay 的演示动画：总管启动一个 agent，检查做完的活，在 Slack 上提问。*
 
-[English](/orchplay/)
+<video id="video" controls preload="none" playsinline width="1920" height="1080" style="width: 100%; height: auto;" poster="/assets/images/orchplay-88s.jpg" aria-label="88 秒的完整动画，有声音">
+  <source src="/assets/images/orchplay-88s.mp4" type="video/mp4">
+</video>
+
+*完整的动画有 88 秒，带英文配音。*
 
 ## 怎么同时管好几个 Claude Code？
 
