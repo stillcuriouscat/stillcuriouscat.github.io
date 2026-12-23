@@ -1,0 +1,15 @@
+# stillcuriouscat
+
+> Open-source tools and posts about AI coding agents, Claude Code and security.
+
+## Projects
+
+- [orchplay](https://stillcuriouscat.com/orchplay/): One Claude Code agent manages your other coding agents (Claude Code, Codex, omp) in Herdr. It asks you numbered questions on Slack when a decision is yours. Linux, MIT license. Code: https://github.com/stillcuriouscat/orchplay
+- [Permission Patrol](https://stillcuriouscat.com/posts/permission-patrol-ai-security-guard-for-claude-code/): A Claude Code hook that reads a script before Claude Code runs it. Code: https://github.com/stillcuriouscat/permission-patrol
+- [votype](https://github.com/stillcuriouscat/votype): Offline voice typing for Linux.
+- [All projects](https://stillcuriouscat.com/projects/)
+
+## Posts
+
+- [Adversarial Review](https://stillcuriouscat.com/posts/adversarial-review-make-ai-plans-fight-before-shipping/): How to make AI agents check each other's plans.
+- [Harness Engineering](https://stillcuriouscat.com/posts/harness-engineering-from-principles-to-practice/): How to teach an agent to test the real result.

@@ -217,3 +217,7 @@ Implementation        →  Only after plan is finalized and user confirms
 | The plan looks too smooth | **Yes** — the smoother it looks, the more you should doubt it |
 
 Core principle: **AI is great at generating plans, but terrible at questioning them. So let another AI do the questioning — with real evidence, not hand-waving.**
+
+---
+
+*I also use agents to check the work of other agents. My tool [orchplay](/orchplay/) has one agent that manages the others.*

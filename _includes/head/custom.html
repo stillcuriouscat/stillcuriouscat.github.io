@@ -1,0 +1,30 @@
+{% comment %} Replaces the theme's empty head/custom.html. Two optional front matter keys:
+  alternates: the same page in other languages, a list of {lang, url} that includes the page itself (hreflang)
+  software: the project the page is about (JSON-LD SoftwareSourceCode) {% endcomment %}
+{% for alt in page.alternates %}
+<link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.url | absolute_url }}">
+{% endfor %}
+{% if page.software %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": {{ page.software.name | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "inLanguage": {{ page.locale | default: "en" | jsonify }},
+  "codeRepository": {{ page.software.repository | jsonify }},
+  "programmingLanguage": {{ page.software.languages | jsonify }},
+  "runtimePlatform": {{ page.software.platform | jsonify }},
+  "license": {{ page.software.license | jsonify }},
+  "keywords": {{ page.software.keywords | join: ", " | jsonify }},
+  "image": {{ page.header.og_image | absolute_url | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }},
+    "sameAs": {{ site.author.links | map: "url" | jsonify }}
+  }
+}
+</script>
+{% endif %}
