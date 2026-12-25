@@ -1,7 +1,7 @@
 ---
 title: "Harness Engineering：从原则到实践"
 date: 2026-03-02
-excerpt: "AI agent 写的“端到端测试”里全是 mock（假替身），怎么教它去核对真实环境的状态？这篇文章综合了 OpenAI、Anthropic 和 Mitchell Hashimoto 的想法，再加上我把这些原则写进 Claude Code Skill 时学到的教训。"
+excerpt: "AI agent 写的“端到端测试”里全是 mock（假替身），怎么教它去核对真实环境的状态？"
 permalink: /zh/posts/harness-engineering-from-principles-to-practice/
 en: /posts/harness-engineering-from-principles-to-practice/
 ---
@@ -211,6 +211,8 @@ Harness Engineering 的核心不是某一套工具，而是换一种想法：
 - 从“写提示词”变成“把原则写进环境的约束里”
 
 对要碰硬件的项目（音频、终端、GPU、网络），这种想法尤其要紧，因为 mock 能骗过 agent，但骗不过物理世界。
+
+我也让一个 agent 去检查别的 agent 做的活。我的工具 [orchplay](/zh/orchplay/) 就是做这件事的。
 
 ---
 

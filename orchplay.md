@@ -1,11 +1,9 @@
 ---
 layout: single
 title: "orchplay: one agent manages your other coding agents"
-description: "orchplay is a free, open-source tool for Linux. One Claude Code agent manages your other coding agents in Herdr. It asks you on Slack when a decision is yours."
+description: "orchplay is a free, open-source Linux tool by StillCuriousCat. One Claude Code agent manages your other AI coding agents and asks you on Slack."
 permalink: /orchplay/
 author_profile: true
-toc: true
-toc_sticky: true
 header:
   og_image: /assets/images/orchplay-demo.jpg
 zh: /zh/orchplay/
@@ -18,9 +16,9 @@ software:
   keywords: [Claude Code, Codex, omp, coding agents, multi-agent, orchestrator, Slack, Herdr]
 ---
 
-**orchplay** is a free, open-source tool. It gives your coding agents a manager. A coding agent is an AI program that
-writes code, such as Claude Code or Codex. The manager is also an agent. It gives out tasks and checks finished work.
-It asks you on Slack when a decision is yours.
+**orchplay** is a free, open-source tool made by [StillCuriousCat](/). With orchplay, one AI agent manages your AI
+coding agents. A coding agent is an AI program that writes code, such as Claude Code or Codex. The manager is also an
+agent. It gives out tasks and checks finished work. It asks you on Slack when a decision is yours.
 
 [Get orchplay on GitHub](https://github.com/stillcuriouscat/orchplay){: .btn .btn--primary}
 [Install it](https://github.com/stillcuriouscat/orchplay#install){: .btn .btn--inverse}
@@ -37,9 +35,9 @@ It asks you on Slack when a decision is yours.
 
 *The full animation is 88 seconds long and has sound.*
 
-## How do I manage several Claude Code agents at once?
+## What can I use to manage several Claude Code and Codex agents?
 
-Give the job to one more agent. You talk to that agent only. It talks to the others.
+If you want one agent to manage them, use orchplay. You talk to that agent only. It talks to the others.
 
 orchplay calls this agent the **orchestrator**. The orchestrator is a Claude Code agent. All the agents run in
 [Herdr TUI](https://herdr.dev/tui/), a free terminal app. The orchestrator uses the `orch` command to do these things:
@@ -87,14 +85,8 @@ The template tells the orchestrator to check finished work and to send bad work 
 
 ## Can one agent manage both Claude Code and Codex?
 
-Yes. The orchestrator can start Claude Code, Codex and omp agents. You see all of them in one list. This command starts
-a Codex agent:
-
-```bash
-~/.claude/skills/orch/orch dispatch \
-  --project ~/code/app --name app-docs \
-  --kind codex --prompt-file task.md
-```
+Yes. The orchestrator can start Claude Code, Codex and omp agents. You see all of them in one list. To start a Codex
+agent, add `--kind codex` to the command above.
 
 ## How does a new agent continue the work of an old one?
 
@@ -121,3 +113,5 @@ You need Linux, Python 3, a Slack workspace and [Herdr TUI](https://herdr.dev/tu
 
 The code is at [github.com/stillcuriouscat/orchplay](https://github.com/stillcuriouscat/orchplay). My other tools are on
 the [projects page](/projects/).
+
+orchplay is not OrchPlayMusic. OrchPlayMusic is a music program for studying orchestral pieces.

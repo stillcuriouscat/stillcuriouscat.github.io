@@ -1,7 +1,7 @@
 ---
 title: "Harness Engineering: From Principles to Practice"
 date: 2026-03-02
-excerpt: "When your AI agent writes 'E2E tests' full of mocks, how do you teach it to verify real environmental state? A synthesis of OpenAI, Anthropic, and Mitchell Hashimoto's ideas — plus lessons from encoding these principles into a Claude Code Skill."
+excerpt: "When your AI agent writes 'E2E tests' full of mocks, how do you teach it to verify real environmental state?"
 tags:
   - harness-engineering
   - e2e-testing
@@ -220,6 +220,8 @@ The core of Harness Engineering isn't a specific toolset — it's a mindset shif
 - From "writing prompts" to "encoding principles into environmental constraints"
 
 For projects involving hardware I/O (audio, terminals, GPUs, networks), this mindset is especially critical — because mocks can fool agents, but they can't fool physics.
+
+I also have one agent check the work of other agents. My tool [orchplay](/orchplay/) does that.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Adversarial Review：上线之前，先让 AI agent 的计划吵一架"
 date: 2026-03-06
-excerpt: "AI agent 的计划写在纸上总是很漂亮，直到碰上现实。我设计了一套三个角色互相对抗的审查办法（Planner → Critic → Judge），并把它写成了可以反复使用的 Claude Code Skill。"
+excerpt: "AI agent 的计划写在纸上总是很漂亮，直到碰上现实。我设计了一套三个角色互相对抗的审查办法（Planner → Critic → Judge）。"
 permalink: /zh/posts/adversarial-review-make-ai-plans-fight-before-shipping/
 en: /posts/adversarial-review-make-ai-plans-fight-before-shipping/
 ---

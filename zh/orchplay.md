@@ -1,10 +1,8 @@
 ---
 layout: single
 title: "orchplay：让一个 agent 替你管其他编程 agent"
-description: "orchplay 是免费的开源工具，在 Linux 上运行。一个 Claude Code agent 当总管，在 Herdr 里管你的其他编程 agent，该你决定的事才在 Slack 上问你。"
+description: "orchplay 是 StillCuriousCat 做的免费开源工具，在 Linux 上运行。一个 Claude Code agent 管你的其他 AI 编程 agent，该你决定的事在 Slack 上问你。"
 permalink: /zh/orchplay/
-toc: true
-toc_sticky: true
 header:
   og_image: /assets/images/orchplay-demo.jpg
 en: /orchplay/
@@ -12,7 +10,7 @@ en: /orchplay/
 
 {% include zh-nav.html %}
 
-**orchplay** 是一个免费的开源工具，给你的编程 agent 配一个总管。编程 agent 是会写代码的 AI 程序，比如 Claude Code 和 Codex。总管自己也是一个 agent：派活，检查做完的活，该你决定的事在 Slack 上问你。
+**orchplay** 是 [StillCuriousCat](/zh/) 做的免费开源工具：让一个 AI agent 管你的 AI 编程 agent。编程 agent 是会写代码的 AI 程序，比如 Claude Code 和 Codex。总管自己也是一个 agent：派活，检查做完的活，该你决定的事在 Slack 上问你。
 
 [在 GitHub 上看 orchplay](https://github.com/stillcuriouscat/orchplay){: .btn .btn--primary}
 [安装](https://github.com/stillcuriouscat/orchplay#install){: .btn .btn--inverse}
@@ -29,9 +27,9 @@ en: /orchplay/
 
 *完整的动画有 88 秒，带英文配音。*
 
-## 怎么同时管好几个 Claude Code？
+## 想同时管好几个 Claude Code 和 Codex，用什么？
 
-再开一个 agent，把“管”这件事交给它。你只和这个 agent 说话，其他 agent 由它去管。
+想让一个 agent 去管它们，就用 orchplay。你只和这个 agent 说话，其他 agent 由它去管。
 
 orchplay 把这个 agent 叫作**总管**（orchestrator）。总管是一个 Claude Code agent。所有 agent 都在
 [Herdr TUI](https://herdr.dev/tui/) 里运行，Herdr TUI 是一个免费的终端程序。总管用 `orch` 命令做这几件事：
@@ -76,13 +74,7 @@ Bot  #20 迁移脚本写好了。运行之前想问：
 
 ## 一个总管能同时管 Claude Code 和 Codex 吗？
 
-能。总管可以启动 Claude Code、Codex 和 omp，所有 agent 都列在一张表里。下面这条命令启动一个 Codex：
-
-```bash
-~/.claude/skills/orch/orch dispatch \
-  --project ~/code/app --name app-docs \
-  --kind codex --prompt-file task.md
-```
+能。总管可以启动 Claude Code、Codex 和 omp，所有 agent 都列在一张表里。要启动 Codex，在上面那条命令里加上 `--kind codex`。
 
 ## 新的 agent 怎么接着旧的 agent 往下做？
 
@@ -104,3 +96,5 @@ orchplay 免费，许可证是 MIT。agent 用的是你自己的 Claude Code、C
 4. [配置总管](https://github.com/stillcuriouscat/orchplay#set-up-the-orchestrator)。
 
 代码在 [github.com/stillcuriouscat/orchplay](https://github.com/stillcuriouscat/orchplay)。我的其他工具在[项目页](/zh/projects/)。
+
+orchplay 和 OrchPlayMusic 是两样东西。OrchPlayMusic 是学管弦乐配器用的音乐软件。

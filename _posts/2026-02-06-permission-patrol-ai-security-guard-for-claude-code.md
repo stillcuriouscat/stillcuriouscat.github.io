@@ -1,7 +1,7 @@
 ---
 title: "Permission Patrol: An AI Security Guard for Claude Code"
 date: 2026-02-06
-excerpt: "Stop using --dangerously-skip-permissions. Permission Patrol is an open-source command hook that reads script content before Claude Code executes it — catching hidden rm -rf, data exfiltration, and prompt injection that prompt hooks can't see."
+excerpt: "Stop using --dangerously-skip-permissions. Permission Patrol is an open-source command hook that reads script content before Claude Code executes it."
 tags:
   - claude-code
   - ai-security
