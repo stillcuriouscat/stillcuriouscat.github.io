@@ -1,7 +1,7 @@
 ---
 title: "Permission Patrol：Claude Code 的 AI 保安"
 date: 2026-02-06
-excerpt: "别再用 --dangerously-skip-permissions 了。Permission Patrol 是一个开源的 command hook，在 Claude Code 运行脚本之前先读脚本的内容。"
+excerpt: "别再用 <code>--dangerously-skip-permissions</code> 了。Permission Patrol 是一个开源的 command hook，在 Claude Code 运行脚本之前先读脚本的内容。"
 permalink: /zh/posts/permission-patrol-ai-security-guard-for-claude-code/
 en: /posts/permission-patrol-ai-security-guard-for-claude-code/
 ---
