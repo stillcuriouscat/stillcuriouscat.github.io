@@ -1,5 +1,6 @@
 ---
 title: "Adversarial Review: Make Your AI Agent's Plans Fight Before Shipping"
+title_suffix: false
 date: 2026-03-06
 excerpt: "AI agent plans always look great on paper — until they hit reality. I designed a three-role adversarial review method (Planner → Critic → Judge)."
 tags:
