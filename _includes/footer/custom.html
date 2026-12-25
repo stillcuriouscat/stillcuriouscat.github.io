@@ -14,3 +14,24 @@ other language: "zh: <url>" in an English page, "en: <url>" in a Chinese one. {%
   {% else %}<a href="{{ page.en | relative_url }}" lang="en">English</a> · 中文{% endif %}
 </details>
 {% endif %}
+{% if page.toc %}
+<script>
+  // On a phone the table of contents starts closed, so the text is on the first screen. A tap on its title opens it.
+  (function () {
+    var toc = document.querySelector(".toc");
+    if (!toc || !matchMedia("(max-width: 63.99em)").matches) return;
+    var title = toc.querySelector(".nav__title");
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "toc__toggle";
+    button.append(...title.childNodes);
+    title.append(button);
+    function set(closed) {
+      toc.classList.toggle("toc--closed", closed);
+      button.setAttribute("aria-expanded", String(!closed));
+    }
+    button.addEventListener("click", function () { set(!toc.classList.contains("toc--closed")); });
+    set(true);
+  })();
+</script>
+{% endif %}

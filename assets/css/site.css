@@ -1,0 +1,116 @@
+/* The look of the site, on top of the Minimal Mistakes theme. The colors are those of the prompt pages. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-next-italic-latin.woff2") format("woff2");
+}
+
+:root {
+  --ink: #24313a;
+  --muted: #52616b;
+  --line: #dfe5e7;
+  --tint: #f1f5f3;
+  --accent: #17603f;
+  --accent-dark: #0f452d;
+  --focus: #e0a526;
+  --sans: "Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+/* 1. Type */
+html { font-size: 17px; }
+@media (min-width: 64em) {
+  html { font-size: 18px; }
+  #main { padding-top: 1.2em; }
+}
+body, h1, h2, h3, h4, h5, h6, .btn, .masthead__inner-wrap, .nav__title, .toc__menu, .page__meta, .page__footer,
+.author__urls-wrapper, .sidebar p, .sidebar li, .sidebar .author__name, .archive__subtitle, .archive__item-title,
+.archive__item-excerpt, .page__content, .pagination--pager, .page__footer-copyright, .page__footer-follow li { font-family: var(--sans); }
+body { color: var(--ink); line-height: 1.6; }
+h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; }
+h2:has(code), h3:has(code) { text-wrap: wrap; }
+p, li { text-wrap: pretty; }
+.page__title { margin-bottom: 0.6em; font-size: 1.9em; line-height: 1.15; letter-spacing: -0.015em; }
+.page__title a { color: inherit; }
+[lang="zh-CN"] .page__title { word-break: keep-all; }
+.page__title + .page__meta { margin-top: -0.6em; }
+.page__meta, .page__meta a { color: var(--muted); font-size: 0.85rem; }
+.page__content h2 { margin: 2.2em 0 0.7em; padding: 0; border: 0; font-size: 1.45em; }
+.page__content h3 { margin: 1.8em 0 0.4em; font-size: 1.15em; }
+/* The hidden link after a heading used to wrap to a line of its own and leave a hole under the heading. */
+.page__content .header-link { position: absolute; }
+.page__content :not(pre) > code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--tint); font-size: 0.86em; }
+.page__content :not(pre) > code::before, .page__content :not(pre) > code::after { content: none; }
+
+/* 2. One color */
+a { color: var(--accent); text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+a:visited { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+::selection { background: #cfe5d8; color: var(--ink); }
+.masthead { border-color: var(--line); }
+.masthead a, .masthead a:visited { color: var(--ink); }
+.masthead a:hover { color: var(--accent); }
+.sidebar { opacity: 1; color: var(--muted); }
+.btn { margin-right: 0.35em; padding: 0.6em 1.1em; font-size: 0.85rem; font-weight: 700; border-radius: 6px; }
+.btn--primary, .btn--primary:visited { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+.btn--primary:hover { border-color: var(--accent-dark); background: var(--accent-dark); color: #fff; }
+.btn--inverse, .btn--inverse:visited,
+.page__share .btn, .page__share .btn:visited,
+.zh-nav .btn { border: 1px solid #b9c8c0; background: #fff; color: var(--accent); }
+.btn--inverse:hover, .page__share .btn:hover, .zh-nav .btn:hover { border-color: var(--accent); background: var(--tint); color: var(--accent-dark); }
+.zh-nav .btn { padding: 0.45em 0.85em; }
+.toc { border: 1px solid var(--line); border-radius: 6px; box-shadow: none; }
+.toc .nav__title { background: none; color: var(--ink); font-size: 0.85rem; }
+.toc .nav__title i { display: none; }
+.toc__menu { font-size: 0.8rem; }
+.toc__menu a { border-bottom: 0; color: var(--muted); }
+.toc__menu a:hover { color: var(--accent); }
+.toc .active a { background: var(--tint); color: var(--accent); }
+.page__footer { border-top: 1px solid var(--line); background: none; color: var(--muted); }
+.page__footer a, .page__footer .fas { color: inherit; }
+
+/* 3. The list of posts */
+.archive__subtitle { margin: 2.6em 0 0; padding: 0 0 0.6em; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 1rem; }
+.list__item .archive__item { padding: 1.3em 0 1.4em; border-bottom: 1px solid var(--line); }
+.list__item .page__meta, .list__item .page__meta span, .list__item .page__meta time { font-size: 0.85rem; }
+.list__item .page__meta { margin: 0 0 0.5em; }
+.archive__item-title { margin: 0 0 0.3em; font-size: 1.3em; }
+.archive__item-title a { color: var(--ink); text-decoration: none; }
+.archive__item-title a:hover { color: var(--accent); text-decoration: underline; }
+.archive__item-excerpt { margin: 0; color: var(--muted); font-size: 1rem; }
+
+/* The Chinese home page writes the same list by hand: an h3 with a link, then a p. */
+.page__content h2:has(+ h3 > a[href^="/zh/posts/"]) { margin: 2.6em 0 0; padding: 0 0 0.6em; border-bottom: 1px solid var(--line); font-size: 1rem; }
+.page__content h3:has(> a[href^="/zh/posts/"]) { margin: 0; padding-top: 1em; font-size: 1.3em; }
+.page__content h3 > a[href^="/zh/posts/"] { color: var(--ink); text-decoration: none; }
+.page__content h3 > a[href^="/zh/posts/"]:hover { color: var(--accent); text-decoration: underline; }
+.page__content h3:has(> a[href^="/zh/posts/"]) + p { margin: 0.4em 0 0; padding-bottom: 1.4em; border-bottom: 1px solid var(--line); color: var(--muted); }
+
+/* 4. Phones: the text comes first */
+@media (max-width: 63.99em) {
+  .page__title { font-size: 1.65em; }
+  /* Above the footer, for the menu that the Follow button opens. */
+  #main { position: relative; z-index: 1; display: flex; flex-direction: column; }
+  #main > .sidebar { order: 1; margin-top: 2em; border-top: 1px solid var(--line); }
+  .author__content { padding-left: 0; }
+  .toc--closed .toc__menu { display: none; }
+  .toc .nav__title:has(.toc__toggle) { padding: 0; }
+  .toc__toggle { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; padding: 0 0.9rem; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .toc__toggle::after { content: ""; width: 0.5em; height: 0.5em; margin: 0.25em 0.2em 0 1em; border: solid var(--accent); border-width: 2px 0 0 2px; transform: rotate(45deg); }
+  .toc--closed .toc__toggle::after { margin-top: -0.25em; transform: rotate(225deg); }
+}
+
+/* 5. Videos */
+.page__content video { display: block; border: 1px solid var(--line); border-radius: 8px; }
+.page__content p:has(> video) { margin-bottom: 0; }
+.page__content video + p, .page__content p:has(> video) + p { margin: 0.6em 0 2em; color: var(--muted); font-size: 0.85rem; }
+.page__content video + p em, .page__content p:has(> video) + p em { font-style: normal; }
