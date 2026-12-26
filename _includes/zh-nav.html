@@ -1,7 +1,8 @@
 <style>.page__content { overflow-wrap: anywhere; }</style>
 <p class="zh-nav">
-  <a class="btn btn--primary" href="{{ page.en | relative_url }}">English</a>
+  {% if page.en %}<a class="btn btn--primary" href="{{ page.en | relative_url }}">English</a>{% endif %}
   <a class="btn btn--inverse" href="{{ '/zh/' | relative_url }}">中文首页</a>
   <a class="btn btn--inverse" href="{{ '/zh/orchplay/' | relative_url }}">orchplay</a>
   <a class="btn btn--inverse" href="{{ '/zh/projects/' | relative_url }}">项目</a>
+  <a class="btn btn--inverse" href="{{ '/zh/prompts/' | relative_url }}">提示词</a>
 </p>
