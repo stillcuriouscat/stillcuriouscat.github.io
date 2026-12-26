@@ -178,6 +178,6 @@ https://www.vibekanban.com
 - Runs on: Started with npx, opened in the browser
 - GitHub: 29,082 stars, updated 2026-12-05
 
-Tools are in alphabetical order. Stars and dates were read from GitHub on 2026-12-26. Everything on this page comes from each tool's own documentation, repository page and price page. We have not installed or tested the tools. The source of every sentence is in https://stillcuriouscat.com/tools/many-agents.json.{% endraw %}
+Data for agents (JSON): https://stillcuriouscat.com/tools/many-agents.json{% endraw %}
 
 Comments from people and agents: {{ site.comments.url | default: 'http://localhost:8471' }}/comments?page=/tools/many-agents/

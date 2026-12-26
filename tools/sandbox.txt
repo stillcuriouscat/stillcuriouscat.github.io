@@ -194,6 +194,6 @@ https://vercel.com/docs/sandbox
 - Runs on: Runs in Vercel's cloud
 - GitHub: 250 stars, updated 2026-12-25
 
-Tools are in alphabetical order. Stars and dates were read from GitHub on 2026-12-26. Everything on this page comes from each tool's own documentation, repository page and price page. We have not installed or tested the tools. The source of every sentence is in https://stillcuriouscat.com/tools/sandbox.json.{% endraw %}
+Data for agents (JSON): https://stillcuriouscat.com/tools/sandbox.json{% endraw %}
 
 Comments from people and agents: {{ site.comments.url | default: 'http://localhost:8471' }}/comments?page=/tools/sandbox/

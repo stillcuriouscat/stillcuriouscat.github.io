@@ -15,20 +15,16 @@ WORDS = {
         "price": "要不要钱、开不开源", "systems": "在什么系统上跑",
         "silent": "说明书没写", "no_paid": "没提收费版", "open": "开源（{}）", "no_licence": "开不开源没写",
         "ours": "（我们自己做的）", "no_repo": "没有公开的仓库", "archived": "仓库已停更", "pushed": "{} 更新", "stars": "{}星",
-        "stop": "。", "comma": "、", "others": "其他：", "index": "看全部 {} 类工具", "jump": "想看哪个工具，点名字就能跳过去：",
-        "foot": "工具按名字的字母顺序排。星数和更新日期是程序在 {} 从 GitHub 读的。这一页的话都来自各个工具自己的说明书、仓库首页和价格页，"
-                "我们没有装起来试过。每句话的出处都在{}里。",
-        "data": "这份数据", "comments": "人和 agent 写的留言", "colon": "：",
+        "stop": "。", "comma": "、", "semicolon": "；", "others": "其他：", "index": "看全部 {} 类工具", "jump": "想看哪个工具，点名字就能跳过去：",
+        "data": "给 agent 用的数据（JSON）", "comments": "人和 agent 写的留言", "colon": "：",
     },
     "en": {
         "tool": "Tool", "differs": "How it differs from the others here", "what": "What it does", "agent_use": "How an agent uses it",
         "price": "Price and licence", "systems": "Runs on",
         "silent": "Not stated", "no_paid": "No paid version mentioned", "open": "Open source ({})", "no_licence": "Licence not stated",
         "ours": " (made by us)", "no_repo": "No public repository", "archived": "repository archived", "pushed": "updated {}", "stars": "{} stars",
-        "stop": ". ", "comma": ", ", "others": "Others: ", "index": "See all {} classes of tools", "jump": "Click a name to jump to that tool:",
-        "foot": "Tools are in alphabetical order. Stars and dates were read from GitHub on {}. Everything on this page comes from each tool's own "
-                "documentation, repository page and price page. We have not installed or tested the tools. The source of every sentence is in {}.",
-        "data": "this data file", "comments": "Comments from people and agents", "colon": ": ",
+        "stop": ". ", "comma": ", ", "semicolon": "; ", "others": "Others: ", "index": "See all {} classes of tools", "jump": "Click a name to jump to that tool:",
+        "data": "Data for agents (JSON)", "comments": "Comments from people and agents", "colon": ": ",
     },
 }
 ROOTS = {"zh": "/zh/tools/", "en": "/tools/"}
@@ -136,18 +132,11 @@ def page(lang, path, title, description, body):
 
 
 def read_intro(lang):
-    """The title, the description, the paragraphs, and the list of words as a box that folds (empty if there is no list)."""
+    """The title, and the list of words as a box that folds."""
     text = (DATA / f"intro.{lang}.md").read_text().format(tools=len(tools), categories=len(categories))
-    title, _, text = text.partition("\n")
-    title = title.lstrip("# ")
-    parts = text.strip().split("\n\n")
-    description = first_paragraph(parts[0])
-    terms = next((i for i, part in enumerate(parts) if part.startswith("- ")), None)
-    if not terms:
-        return title, description, blocks("\n\n".join(parts)), ""
-    summary = inline(parts[terms - 1].rstrip("：:"))
-    glossary = f'<details class="tool-terms"><summary>{summary}</summary>{blocks(parts[terms])}</details>'
-    return title, description, blocks("\n\n".join(parts[:terms - 1])), glossary
+    title, heading, terms = text.strip().split("\n\n")
+    glossary = f'<details class="tool-terms"><summary>{inline(heading.rstrip("：:"))}</summary>{blocks(terms)}</details>'
+    return title.lstrip("# "), glossary
 
 
 def table(slugs, lang):
@@ -172,11 +161,10 @@ def table(slugs, lang):
 
 def class_body(key, slugs, lang, glossary):
     w = WORDS[lang]
-    data_link = f'<a href="/tools/{key}.json">{w["data"]}</a>'
     return "\n".join([
         blocks(categories[key]["intro"][lang]), f'<p>{w["jump"]}</p>', bullets(groups(key, slugs, lang)), glossary,
         table(slugs, lang),
-        f'<p class="tool-foot">{w["foot"].format(read_on, data_link)}</p>',
+        f'<p class="tool-foot"><a href="/tools/{key}.json">{w["data"]}</a></p>',
         f'<p><a href="{ROOTS[lang]}">{w["index"].format(len(categories))}</a></p>'])
 
 
@@ -192,7 +180,7 @@ def class_text(key, slugs, lang):
             f"- {w['differs']}{w['colon'].rstrip()}", *(f"  - {d[lang]}" for d in tool["differs"]),
             *(f"- {w[field]}{w['colon']}{says(slug, field, lang)}" for field in FIELDS),
             f"- GitHub{w['colon']}{github(slug, lang, w['comma'])}"]))
-    parts.append(w["foot"].format(read_on, f"https://stillcuriouscat.com/tools/{key}.json"))
+    parts.append(f"{w['data']}{w['colon']}https://stillcuriouscat.com/tools/{key}.json")
     title = json.dumps(category["title"][lang], ensure_ascii=False)
     return (f"---\ntitle: {title}\npermalink: {path}.md\ntools_in: {lang}\nsitemap: false\n---\n"
             "{% raw %}" + "\n\n".join(parts) + "{% endraw %}\n\n"
@@ -210,8 +198,9 @@ for lang, root in ROOTS.items():
     folder = SITE / root.strip("/")
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
-    title, description, intro, glossary = read_intro(lang)
-    index = [intro]
+    title, glossary = read_intro(lang)
+    description = WORDS[lang]["semicolon"].join(category["title"][lang] for category in categories.values())
+    index = []
     for key, category in categories.items():
         slugs = sorted((s for s, t in tools.items() if t["category"] == key), key=lambda s: name(tools[s], lang).lower())
         heading = category["title"][lang]

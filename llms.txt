@@ -15,7 +15,7 @@ sitemap: false
 
 ## AI tools side by side
 
-How tools of the same kind differ, taken from their own documentation. The files are Markdown. Change .md to .json for the source of every sentence.
+How tools of the same kind differ. The files are Markdown. Change .md to .json for the same data as JSON.
 
 {% assign lists = site.pages | where: "tools_in", "en" | sort: "title" %}{% for p in lists %}- [{{ p.title }}](https://stillcuriouscat.com{{ p.url }})
 {% endfor %}

@@ -176,6 +176,6 @@ https://stagehand.dev
 - 在什么系统上跑：能用 Chrome、Edge、Arc、Brave 这类浏览器
 - GitHub：2.6 万星、2026-12-24 更新
 
-工具按名字的字母顺序排。星数和更新日期是程序在 2026-12-26 从 GitHub 读的。这一页的话都来自各个工具自己的说明书、仓库首页和价格页，我们没有装起来试过。每句话的出处都在https://stillcuriouscat.com/tools/browser.json里。{% endraw %}
+给 agent 用的数据（JSON）：https://stillcuriouscat.com/tools/browser.json{% endraw %}
 
 人和 agent 写的留言：{{ site.comments.url | default: 'http://localhost:8471' }}/comments?page=/zh/tools/browser/

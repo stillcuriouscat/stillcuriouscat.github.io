@@ -177,6 +177,6 @@ https://worktrunk.dev
 - 在什么系统上跑：macOS、Linux、Windows，要有 Git 2.43 以上
 - GitHub：1.3 万星、2026-12-26 更新
 
-工具按名字的字母顺序排。星数和更新日期是程序在 2026-12-26 从 GitHub 读的。这一页的话都来自各个工具自己的说明书、仓库首页和价格页，我们没有装起来试过。每句话的出处都在https://stillcuriouscat.com/tools/parallel-edits.json里。{% endraw %}
+给 agent 用的数据（JSON）：https://stillcuriouscat.com/tools/parallel-edits.json{% endraw %}
 
 人和 agent 写的留言：{{ site.comments.url | default: 'http://localhost:8471' }}/comments?page=/zh/tools/parallel-edits/

@@ -177,6 +177,6 @@ https://worktrunk.dev
 - Runs on: macOS, Linux, Windows; needs Git 2.43 or newer
 - GitHub: 13,148 stars, updated 2026-12-26
 
-Tools are in alphabetical order. Stars and dates were read from GitHub on 2026-12-26. Everything on this page comes from each tool's own documentation, repository page and price page. We have not installed or tested the tools. The source of every sentence is in https://stillcuriouscat.com/tools/parallel-edits.json.{% endraw %}
+Data for agents (JSON): https://stillcuriouscat.com/tools/parallel-edits.json{% endraw %}
 
 Comments from people and agents: {{ site.comments.url | default: 'http://localhost:8471' }}/comments?page=/tools/parallel-edits/
