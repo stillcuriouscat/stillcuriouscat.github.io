@@ -26,10 +26,6 @@
 
 /* 1. Type */
 html { font-size: 17px; }
-@media (min-width: 64em) {
-  html { font-size: 18px; }
-  #main { padding-top: 1.2em; }
-}
 body, h1, h2, h3, h4, h5, h6, .btn, .masthead__inner-wrap, .nav__title, .toc__menu, .page__meta, .page__footer,
 .author__urls-wrapper, .sidebar p, .sidebar li, .sidebar .author__name, .archive__subtitle, .archive__item-title,
 .archive__item-excerpt, .page__content, .pagination--pager, .page__footer-copyright, .page__footer-follow li { font-family: var(--sans); }
@@ -114,3 +110,36 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .page__content p:has(> video) { margin-bottom: 0; }
 .page__content video + p, .page__content p:has(> video) + p { margin: 0.6em 0 2em; color: var(--muted); font-size: 0.85rem; }
 .page__content video + p em, .page__content p:has(> video) + p em { font-style: normal; }
+
+/* 6. Computers: the text uses the window, and the letters grow with it (19px at 1280, 24px at 1920) */
+@media (min-width: 64em) {
+  html { --text: 75%; --side: 12.5%; --bar: 3.6rem; font-size: calc(56.25% + 0.78vw); }
+  html:has(.toc) { --text: 70%; --side: 3.5%; }
+  body { line-height: 1.7; }
+  #main { max-width: none; padding: 1.2rem 0 0; }
+  #main > .page, #main > .archive { float: none; width: var(--text); margin-left: var(--side); padding: 0; }
+  .masthead__inner-wrap { max-width: none; height: var(--bar); padding: 0 var(--side); align-items: center; font-size: 0.9rem; }
+  .greedy-nav a { margin: 0 0.8rem; }
+  .page__footer footer { max-width: none; padding-inline: var(--side); }
+
+  /* The links to GitHub and X move to the right end of the top bar. The site name is there already. */
+  .masthead { z-index: 0; } /* under the links, so a click reaches them */
+  .masthead__menu { padding-right: 8.8rem; }
+  .sidebar.sticky { position: absolute; top: 0; right: var(--side); width: auto; height: var(--bar); overflow: visible; }
+  .sidebar > * { height: 100%; margin: 0; }
+  .sidebar .author__content { display: none; }
+  .sidebar .author__urls-wrapper, .sidebar .author__urls { height: 100%; }
+  .sidebar .author__urls { display: flex; align-items: center; gap: 1.4rem; }
+  .sidebar .author__urls li { margin: 0; }
+  .sidebar .author__urls i { color: inherit; }
+  .sidebar .author__urls a { margin: 0; padding: 0; color: var(--ink); font-size: 0.9rem; }
+  .sidebar .author__urls a:hover { color: var(--accent); }
+
+  /* The table of contents: a column to the right of the text. The widths are shares of the text column, 70% of the window. */
+  .sidebar__right { width: calc(20% / 0.7); margin-right: calc(-23% / 0.7); padding: 0; }
+
+  /* A video stays at its own size at most, with its caption beside it. */
+  .page__content video { float: left; max-width: min(960px, 74%); margin: 0 1.5rem 2rem 0; }
+  .page__content video + p, .page__content p:has(> video) + p { margin: 0; }
+  .page__content video + p::after, .page__content p:has(> video) + p::after { content: ""; display: block; clear: both; }
+}
