@@ -32,7 +32,7 @@ WORDS = {
     },
 }
 ROOTS = {"zh": "/zh/tools/", "en": "/tools/"}
-FIELDS = ("what", "agent_use", "price", "systems")   # the columns after "differs"
+FIELDS = ("agent_use", "price", "systems")   # the columns after "what" and "differs"
 
 categories = json.loads((DATA / "categories.json").read_text())
 stats = json.loads((DATA / "stats.json").read_text())
@@ -156,13 +156,14 @@ def table(slugs, lang):
     def cell(field, content):
         return f'<td class="{field}" data-label="{w[field]}">{content}</td>'
 
-    head = "".join(f'<th scope="col" class="{f}">{w[f]}</th>' for f in ("tool", "differs", *FIELDS))
+    head = "".join(f'<th scope="col" class="{f}">{w[f]}</th>' for f in ("tool", "what", "differs", *FIELDS))
     rows = []
     for slug in slugs:
         tool = tools[slug]
         rows += [f'<tr id="{slug}">',
                  f'<th scope="row"><a href="{escape(tool["url"])}">{inline(name(tool, lang))}</a>{ours(tool, lang)}'
                  f'<small>{github(slug, lang, "<br>")}</small></th>',
+                 cell("what", inline(says(slug, "what", lang))),
                  cell("differs", bullets(inline(d[lang]) for d in tool["differs"])),
                  *(cell(field, inline(says(slug, field, lang))) for field in FIELDS),
                  "</tr>"]
@@ -187,6 +188,7 @@ def class_text(key, slugs, lang):
         tool = tools[slug]
         parts.append("\n".join([
             f"## {name(tool, lang)}{ours(tool, lang)}", "", tool["url"], "",
+            f"- {w['what']}{w['colon']}{says(slug, 'what', lang)}",
             f"- {w['differs']}{w['colon'].rstrip()}", *(f"  - {d[lang]}" for d in tool["differs"]),
             *(f"- {w[field]}{w['colon']}{says(slug, field, lang)}" for field in FIELDS),
             f"- GitHub{w['colon']}{github(slug, lang, w['comma'])}"]))

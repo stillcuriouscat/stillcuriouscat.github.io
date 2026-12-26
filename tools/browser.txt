@@ -20,12 +20,12 @@ The first thing to look at is **whose browser the agent uses**. If it must use a
 
 https://agent-browser.dev
 
+- What it does: A command-line program. The agent types one command and the browser does one step: open a page, click, fill in a form.
 - How it differs from the others here:
   - The page comes back as short text in which every element has a number, and the agent clicks by number.
   - Every session has a browser of its own, so several agents can work at once.
   - It uses a Chrome of its own by default, and can attach to one you have open.
   - A click on something hidden or covered fails; it is not reported as done.
-- What it does: A command-line program. The agent types one command and the browser does one step: open a page, click, fill in a form.
 - How an agent uses it: Command line, MCP, skills
 - Price and licence: No paid version mentioned. Open source (Apache-2.0)
 - Runs on: macOS, Linux, Windows. It downloads a Chrome the first time
@@ -35,12 +35,12 @@ https://agent-browser.dev
 
 https://browser-use.com
 
+- What it does: Give it a task in one sentence, such as “book the earliest driving test”, and an AI does it in a browser.
 - How it differs from the others here:
   - It has an agent of its own, which needs a model. A coding agent you already have can also drive it by command.
   - The AI writes Python that drives the browser, instead of clicking one thing at a time.
   - It starts a clean browser, or uses the Chrome you have open with your logins.
   - Its paid cloud browsers solve captchas by themselves.
-- What it does: Give it a task in one sentence, such as “book the earliest driving test”, and an AI does it in a browser.
 - How an agent uses it: Command line, MCP, Python library
 - Price and licence: The library is free; cloud browsers cost $0.06 an hour, with $1 of credit if you sign up with Google, GitHub, Microsoft or Apple. Open source (MIT)
 - Runs on: Needs Python 3.11 or newer
@@ -50,11 +50,11 @@ https://browser-use.com
 
 https://github.com/Tencent/BrowserSkill
 
+- What it does: By Tencent. It lets an agent use your everyday browser with its logins.
 - How it differs from the others here:
   - It supports Chrome, Edge and Firefox.
   - The agent works in a separate window that you can see, and can ask you to handle a login or a check.
   - It captures requests and errors to debug a site, and can record the work as a video.
-- What it does: By Tencent. It lets an agent use your everyday browser with its logins.
 - How an agent uses it: Command line plus a browser extension
 - Price and licence: No paid version mentioned. Open source (MIT)
 - Runs on: macOS, Linux, Windows
@@ -64,11 +64,11 @@ https://github.com/Tencent/BrowserSkill
 
 https://github.com/ChromeDevTools/chrome-devtools-mcp
 
+- What it does: By Google's Chrome team. It gives an agent Chrome's developer tools, to find out why a page is slow or broken.
 - How it differs from the others here:
   - It records how a page loads and finds what makes it slow.
   - It runs Lighthouse audits for speed, search engines and accessibility.
   - It starts a Chrome or connects to one that is open. Only Chrome is officially supported.
-- What it does: By Google's Chrome team. It gives an agent Chrome's developer tools, to find out why a page is slow or broken.
 - How an agent uses it: MCP, command line, skills
 - Price and licence: No paid version mentioned. Open source (BSD-3-Clause)
 - Runs on: Needs Node.js and Chrome
@@ -78,11 +78,11 @@ https://github.com/ChromeDevTools/chrome-devtools-mcp
 
 https://lite.ego.app
 
+- What it does: A browser that a person and their agents share: you browse while they work beside you.
 - How it differs from the others here:
   - It is a browser itself; tools such as agent-browser and Browser Use need a separate one to drive.
   - Each agent gets a Space of its own, so several work at once without taking your window.
   - Agents can use your logins in that browser.
-- What it does: A browser that a person and their agents share: you browse while they work beside you.
 - How an agent uses it: Skill, command line
 - Price and licence: The browser is a free download. The repository is open source (MIT); the browser is a separate download
 - Runs on: macOS and Windows; not yet Linux
@@ -92,12 +92,12 @@ https://lite.ego.app
 
 https://lightpanda.io
 
+- What it does: A browser without a window, written from scratch for agents and programs.
 - How it differs from the others here:
   - It is not made from Chrome but is a new engine. Its makers claim 16 times less memory and 9 times the speed.
   - What an agent did can be saved as a script and replayed without a model.
   - Programs written for Puppeteer can drive it.
   - A bot-check page is reported as an error, not handed over as content.
-- What it does: A browser without a window, written from scratch for agents and programs.
 - How an agent uses it: MCP, command line, skill, or Puppeteer
 - Price and licence: Free to run yourself; the cloud gives 10 free hours a month, or 300 for $19. Open source (AGPL); a commercial licence is sold too
 - Runs on: macOS, Linux; Windows through WSL2
@@ -107,11 +107,11 @@ https://lightpanda.io
 
 https://opencli.info
 
+- What it does: Turns well-known sites into ready-made commands, and lets an agent use the Chrome you are logged in to.
 - How it differs from the others here:
   - It ships ready-made commands for over 170 sites, so the agent need not look for the buttons each time.
   - It uses your own Chrome and its logins; cookies are not exported.
   - It has no model of its own and adds no token cost.
-- What it does: Turns well-known sites into ready-made commands, and lets an agent use the Chrome you are logged in to.
 - How an agent uses it: Command line, skills
 - Price and licence: No paid version mentioned. Open source (Apache-2.0)
 - Runs on: Needs Node.js 20.18.1 or newer and a browser extension
@@ -121,12 +121,12 @@ https://opencli.info
 
 https://github.com/microsoft/playwright-cli
 
+- What it does: A command-line program by Microsoft. It does what Playwright MCP does, but the agent types commands.
 - How it differs from the others here:
   - Microsoft says commands use fewer tokens than MCP, while MCP suits work that keeps state and studies one page for long.
   - A dashboard shows a person every open browser and lets them take over.
   - It can fake a site's answers, which helps to test your own pages.
   - A browser without a window closes itself after an hour without commands.
-- What it does: A command-line program by Microsoft. It does what Playwright MCP does, but the agent types commands.
 - How an agent uses it: Command line, skills
 - Price and licence: No paid version mentioned. Open source (Apache-2.0)
 - Runs on: Needs Node.js 20 or newer
@@ -136,11 +136,11 @@ https://github.com/microsoft/playwright-cli
 
 https://github.com/microsoft/playwright-mcp
 
+- What it does: An MCP server by Microsoft that gives an agent tools to open pages, click and type.
 - How it differs from the others here:
   - Microsoft itself says a coding agent may do better with Playwright CLI, because commands use fewer tokens.
   - It remembers logins by default, but one saved profile serves one browser at a time; more at once need an extra setting.
   - It can record what a person does in the browser as Playwright code.
-- What it does: An MCP server by Microsoft that gives an agent tools to open pages, click and type.
 - How an agent uses it: MCP
 - Price and licence: No paid version mentioned. Open source (Apache-2.0)
 - Runs on: Needs Node.js 20 or newer
@@ -150,13 +150,13 @@ https://github.com/microsoft/playwright-mcp
 
 https://www.skyvern.com
 
+- What it does: An AI looks at the page and does repeated work in the browser by itself.
 - How it differs from the others here:
   - It reads pages with a vision model, because scripts tied to fixed places break when a site changes.
   - Tasks can be chained into a workflow.
   - It brings its own AI; to run it yourself you need a model key.
   - It can take passwords from Bitwarden.
   - Its cloud version gets past bot checks and captchas; that part is not open source.
-- What it does: An AI looks at the page and does repeated work in the browser by itself.
 - How an agent uses it: SDK, MCP
 - Price and licence: The cloud starts at $29 a month after a 14-day free trial. The core is open source (AGPL-3.0); the part against bot checks is not
 - Runs on: macOS, Linux, Windows; needs Python 3.11 to 3.13
@@ -166,11 +166,11 @@ https://www.skyvern.com
 
 https://stagehand.dev
 
+- What it does: A kit for programmers. Your program says “find the email input” and an AI finds it on the page.
 - How it differs from the others here:
   - One program can mix fixed steps with steps that an AI works out.
   - The AI only finds the input box; the program fills in the password, so the model never sees it.
   - The same program runs on your computer or on Browserbase's cloud browsers.
-- What it does: A kit for programmers. Your program says “find the email input” and an AI finds it on the page.
 - How an agent uses it: SDK (TypeScript, Python, Go), command line, MCP, skill
 - Price and licence: Browserbase's cloud browsers cost $0.12 an hour. Open source (MIT)
 - Runs on: Works with Chrome, Edge, Arc, Brave and similar browsers

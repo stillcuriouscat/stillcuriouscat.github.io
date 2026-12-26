@@ -20,12 +20,12 @@ Look at two things: **where you want to manage them** (terminal, desktop app, ph
 
 https://cmux.com
 
+- What it does: A terminal app for the Mac. The pane of an agent that waits for you gets a blue ring.
 - How it differs from the others here:
   - Mac only, and a native Mac app rather than a web page in a frame.
   - A browser opens next to the terminal, and agents can drive it.
   - The helpers that an agent starts show up as panes of their own.
   - An iPhone app is in beta.
-- What it does: A terminal app for the Mac. The pane of an agent that waits for you gets a blue ring.
 - How an agent uses it: Command line, local socket API, skills
 - Price and licence: Free on your own Mac; agents in the cloud from $50 a month, billed monthly. The app is open source (GPL-3.0); the server part needs a licence for production use
 - Runs on: macOS only
@@ -35,12 +35,12 @@ https://cmux.com
 
 https://github.com/gastownhall/gastown
 
+- What it does: A command-line program. You tell an agent called the Mayor what you want; it splits the work and calls in other agents.
 - How it differs from the others here:
   - Finished code waits in a queue and is merged only after checks.
   - Work is kept in git, so it survives crashes and restarts.
   - It shows which agents are stuck.
   - Its makers now advise using it inside Gas City, where new work lands first.
-- What it does: A command-line program. You tell an agent called the Mayor what you want; it splits the work and calls in other agents.
 - How an agent uses it: Command line
 - Price and licence: No paid version mentioned. Open source (MIT)
 - Runs on: macOS, Linux; Windows through WSL. Needs several other programs, tmux and Claude Code among them
@@ -50,11 +50,11 @@ https://github.com/gastownhall/gastown
 
 https://happy.engineering
 
+- What it does: Goes on with the Claude Code or Codex on your computer from your phone.
 - How it differs from the others here:
   - Pick one model for a task, or put several on it.
   - You sign in with the Claude, Codex and Grok plans you already pay for.
   - The older command-line version handles only Claude Code and Codex; other models need the desktop app.
-- What it does: Goes on with the Claude Code or Codex on your computer from your phone.
 - How an agent uses it: Not stated
 - Price and licence: Adds no bill of its own; uses your plans. Open source (MIT)
 - Runs on: macOS, Linux, Windows, plus the phone app
@@ -64,12 +64,12 @@ https://happy.engineering
 
 https://herdr.dev
 
+- What it does: A terminal program that keeps all your agents in one place and shows which is working, which is waiting for you and which is idle.
 - How it differs from the others here:
   - It runs inside the terminal you already use; there is no separate desktop app to open.
   - Close the window or lose the connection and the agents go on. A restart stops them, but supported sessions can be resumed.
   - Agents on several machines show up in one window.
   - Agents can use it too: start other agents and send them messages.
-- What it does: A terminal program that keeps all your agents in one place and shows which is working, which is waiting for you and which is idle.
 - How an agent uses it: Command line, local socket API
 - Price and licence: No paid version mentioned. Open source (Apache-2.0)
 - Runs on: macOS, Linux, Windows
@@ -79,11 +79,11 @@ https://herdr.dev
 
 https://nimbalyst.com
 
+- What it does: A desktop app. Run several agents, and edit documents, diagrams and code together with them.
 - How it differs from the others here:
   - What an agent changed is marked red and green in the document; you accept or refuse each change.
   - It has a task list that agents can add to, edit and carry out.
   - Your iPhone is told when an agent is waiting.
-- What it does: A desktop app. Run several agents, and edit documents, diagrams and code together with them.
 - How an agent uses it: Agents inside the app get its built-in MCP tools; calling it from outside is not described
 - Price and licence: Free. Open source (MIT)
 - Runs on: macOS 13 or newer, Linux, Windows; phone app for iOS
@@ -93,12 +93,12 @@ https://nimbalyst.com
 
 https://orca.dev
 
+- What it does: A desktop app that runs many agents at once, and bots you can ask from Slack to fix a bug.
 - How it differs from the others here:
   - Ask from Slack, Linear or GitHub and get back a tested pull request.
   - Give one agent a big task; it splits the work and starts other agents.
   - Agents can run on a remote machine or in the cloud and go on when your laptop sleeps.
   - Any agent that runs in a terminal works.
-- What it does: A desktop app that runs many agents at once, and bots you can ask from Slack to fix a bug.
 - How an agent uses it: Command line
 - Price and licence: Free; it uses your own Claude Code or Codex. Open source (MIT)
 - Runs on: macOS, Linux, Windows; phone app for iOS and Android
@@ -108,12 +108,12 @@ https://orca.dev
 
 https://orchestrator.inc
 
+- What it does: A desktop app. You say what you want, a main agent plans it and starts one agent for each piece. Formerly Agent Orchestrator.
 - How it differs from the others here:
   - It follows the work until it is ready to merge: failed checks, review comments and conflicts go back to the agent that wrote the code.
   - It has a reviewer agent built in.
   - It works with 45 kinds of agent.
   - Your phone is told when an agent has a question, but the computer must be awake and within reach.
-- What it does: A desktop app. You say what you want, a main agent plans it and starts one agent for each piece. Formerly Agent Orchestrator.
 - How an agent uses it: Command line
 - Price and licence: Free and unlimited on your own machine; agents in the cloud from $20 a month. The desktop app is open source (Apache-2.0)
 - Runs on: macOS, Linux, Windows; phone apps for iOS and Android
@@ -123,12 +123,12 @@ https://orchestrator.inc
 
 https://stillcuriouscat.com/orchplay/
 
+- What it does: You talk to one lead agent. It gives the work to the other agents and sees it through.
 - How it differs from the others here:
   - Questions and reports come to Slack, so you can answer from a phone.
   - A second agent checks finished work against your own words and sends back what falls short.
   - It needs Herdr and Slack, and the lead agent must be Claude Code.
   - One setup serves one person, and nothing scheduled runs while the computer sleeps.
-- What it does: You talk to one lead agent. It gives the work to the other agents and sees it through.
 - How an agent uses it: Skills, command line
 - Price and licence: Free; it uses your own Claude Code or Codex plan. Open source (MIT)
 - Runs on: Linux only; needs Herdr and a Slack workspace
@@ -138,12 +138,12 @@ https://stillcuriouscat.com/orchplay/
 
 https://paseo.sh
 
+- What it does: Runs agents on your own machine; you manage them from a desktop app, phone, web page or command line.
 - How it differs from the others here:
   - Everything the app does can be done by command, and there is a kit for programmers.
   - Agents can start and talk to other agents, across makers.
   - No account is needed.
   - Notices are pushed to your phone.
-- What it does: Runs agents on your own machine; you manage them from a desktop app, phone, web page or command line.
 - How an agent uses it: Command line, MCP, SDK, skills
 - Price and licence: No account; it uses the agents you have installed and signed in to. Open source (Apache-2.0)
 - Runs on: Desktop, web, iOS, Android, command line
@@ -153,12 +153,12 @@ https://paseo.sh
 
 https://t3.codes
 
+- What it does: Runs agents on your own computer, and lets you direct them from a desktop app, the web or a phone.
 - How it differs from the others here:
   - One conversation can split its work among several agents, and Claude can hand a task to Codex.
   - The phone is only a remote control; the computer must stay on.
   - After you read the changes, one button commits them and opens a pull request.
   - It does not support local models.
-- What it does: Runs agents on your own computer, and lets you direct them from a desktop app, the web or a phone.
 - How an agent uses it: MCP
 - Price and licence: Free; its connection service is free for up to 3 computers. Open source (MIT)
 - Runs on: macOS, Linux, Windows; needs at least one agent installed and signed in
@@ -168,11 +168,11 @@ https://t3.codes
 
 https://www.vibekanban.com
 
+- What it does: A board of tasks. You write cards, and each card goes to an agent.
 - How it differs from the others here:
   - The company behind it announced in April 2026 that it was closing; the community keeps the software, and online features such as the board are to be removed.
   - The part on your own computer goes on working.
   - You hand out the work yourself; no lead agent is described.
-- What it does: A board of tasks. You write cards, and each card goes to an agent.
 - How an agent uses it: MCP, on the same computer only
 - Price and licence: Paid plans have ended. Open source (Apache-2.0)
 - Runs on: Started with npx, opened in the browser

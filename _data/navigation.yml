@@ -3,5 +3,7 @@ main:
     url: /orchplay/
   - title: "Projects"
     url: /projects/
+  - title: "Prompts"
+    url: /prompts/
   - title: "AI tools"
     url: /tools/

@@ -15,92 +15,92 @@ sitemap: true
 <ul><li>在终端里管：<a href="#herdr">Herdr</a>、<a href="#cmux">cmux</a>（只有 Mac）、<a href="#gas-town">Gas Town</a></li><li>用桌面软件管：<a href="#orca">Orca</a>、<a href="#t3-code">T3 Code</a>、<a href="#agent-orchestrator">Orchestrator.inc</a>、<a href="#paseo">Paseo</a>、<a href="#happy">Happy</a>、<a href="#nimbalyst">Nimbalyst</a></li><li>用网页管：<a href="#vibe-kanban">Vibe Kanban</a>（背后的公司已经关门）、<a href="#t3-code">T3 Code</a>、<a href="#paseo">Paseo</a></li><li>在 Slack 里管：<a href="#orchplay">OrchPlay</a>、<a href="#orca">Orca</a></li><li>有一个领头的 agent 替你拆活、派活：<a href="#orchplay">OrchPlay</a>、<a href="#orca">Orca</a>、<a href="#agent-orchestrator">Orchestrator.inc</a>、<a href="#gas-town">Gas Town</a></li></ul>
 <details class="tool-terms"><summary>表里常出现的几个词</summary><ul><li><strong>agent</strong>：能自己动手干活的 AI，比如 Claude Code、Codex。</li><li><strong>命令行</strong>：agent 打一条命令就能用。</li><li><strong>MCP</strong>：给 AI 接工具的一种通用接口，装上以后，agent 会多出一组新工具。</li><li><strong>skill</strong>：一份写给 agent 看的说明书，agent 读了就知道怎么用这个工具。</li><li><strong>开发包</strong>：给程序员的，要自己写程序来调用。</li><li><strong>token</strong>：AI 读和写的字数，用得越多越花钱。</li><li><strong>HTML</strong>：网页背后的代码，浏览器靠它显示网页。</li><li><strong>Markdown</strong>：一种纯文字，用简单的符号标出标题、列表和链接，人和 AI 都好读。</li><li><strong>JSON</strong>：一种给程序读的数据格式。</li><li><strong>合并请求（pull request）</strong>：把改好的代码交上去，等人看过、同意了，再并进项目里。</li><li><strong>虚拟机</strong>：在一台电脑里再开出一台隔开的电脑。</li><li><strong>WSL2</strong>：微软做的，让 Windows 能跑 Linux 程序。</li></ul></details>
 <table class="tools">
-<thead><tr><th scope="col" class="tool">工具</th><th scope="col" class="differs">跟表里别的比，不一样在哪</th><th scope="col" class="what">做什么</th><th scope="col" class="agent_use">agent 怎么用</th><th scope="col" class="price">要不要钱、开不开源</th><th scope="col" class="systems">在什么系统上跑</th></tr></thead>
+<thead><tr><th scope="col" class="tool">工具</th><th scope="col" class="what">做什么</th><th scope="col" class="differs">跟表里别的比，不一样在哪</th><th scope="col" class="agent_use">agent 怎么用</th><th scope="col" class="price">要不要钱、开不开源</th><th scope="col" class="systems">在什么系统上跑</th></tr></thead>
 <tbody>
 <tr id="cmux">
 <th scope="row"><a href="https://cmux.com">cmux</a><small>2.9 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>只有 Mac 版。是专门给 Mac 写的软件，不是拿网页包出来的。</li><li>终端旁边能开一个浏览器，agent 也能操作这个浏览器。</li><li>agent 自己开的小 agent，也会一个一个显示成窗口。</li><li>iPhone 版还在测试。</li></ul></td>
 <td class="what" data-label="做什么">给 Mac 用的终端软件。哪个 agent 在等你，哪个窗口就亮一圈蓝边。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>只有 Mac 版。是专门给 Mac 写的软件，不是拿网页包出来的。</li><li>终端旁边能开一个浏览器，agent 也能操作这个浏览器。</li><li>agent 自己开的小 agent，也会一个一个显示成窗口。</li><li>iPhone 版还在测试。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、本机接口（socket）、skill</td>
 <td class="price" data-label="要不要钱、开不开源">在自己电脑上用免费；想让 agent 在云上跑，每月 50 美元起（按月付的价）。软件开源（GPL-3.0），服务器那部分，正式用要另买许可</td>
 <td class="systems" data-label="在什么系统上跑">只有 macOS</td>
 </tr>
 <tr id="gas-town">
 <th scope="row"><a href="https://github.com/gastownhall/gastown">Gas Town</a><small>1.9 万星<br>2026-12-18 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>做完的代码先排队，检查过了才合并进主分支。</li><li>agent 干的活都存在 git 里，程序崩了、重启了也不会丢。</li><li>能看出哪个 agent 卡住了。</li><li>作者现在建议把它放在新做的 Gas City 里用，新功能也先出在那边。</li></ul></td>
 <td class="what" data-label="做什么">命令行程序。跟一个叫“市长”（Mayor）的 agent 说要做什么，“市长”拆活、叫来一批 agent 去做。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>做完的代码先排队，检查过了才合并进主分支。</li><li>agent 干的活都存在 git 里，程序崩了、重启了也不会丢。</li><li>能看出哪个 agent 卡住了。</li><li>作者现在建议把它放在新做的 Gas City 里用，新功能也先出在那边。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行</td>
 <td class="price" data-label="要不要钱、开不开源">没提收费版。开源（MIT）</td>
 <td class="systems" data-label="在什么系统上跑">macOS、Linux；Windows 要用 WSL。要先装好几样东西，包括 tmux 和 Claude Code</td>
 </tr>
 <tr id="happy">
 <th scope="row"><a href="https://happy.engineering">Happy</a><small>2.5 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>一件事可以挑一个模型做，也可以让几个模型一起做。</li><li>直接用你已经付了钱的 Claude、Codex、Grok 订阅登录。</li><li>老的命令行版只能用 Claude Code 和 Codex，要用别的模型得装桌面版。</li></ul></td>
 <td class="what" data-label="做什么">人不在电脑前时，用手机接着指挥电脑上的 Claude Code、Codex。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>一件事可以挑一个模型做，也可以让几个模型一起做。</li><li>直接用你已经付了钱的 Claude、Codex、Grok 订阅登录。</li><li>老的命令行版只能用 Claude Code 和 Codex，要用别的模型得装桌面版。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">说明书没写</td>
 <td class="price" data-label="要不要钱、开不开源">不另外收钱，用你自己的订阅。开源（MIT）</td>
 <td class="systems" data-label="在什么系统上跑">macOS、Linux、Windows，手机版另装</td>
 </tr>
 <tr id="herdr">
 <th scope="row"><a href="https://herdr.dev">Herdr</a><small>5.7 万星<br>2026-12-05 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>在你平时用的终端里跑，不用另外开一个桌面软件。</li><li>关掉窗口、断了网，agent 照样在后台干活。电脑重启以后，原来的 agent 会停下；Herdr 支持的那几种 agent，能接着上次的对话继续。</li><li>好几台电脑上的 agent 可以放在一个窗口里看。</li><li>agent 自己也能打命令，开新的 agent、给别的 agent 发消息。</li></ul></td>
 <td class="what" data-label="做什么">终端里的程序，把所有 agent 的窗口放在一起，看得出谁在干活、谁停下来等你、谁闲着。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>在你平时用的终端里跑，不用另外开一个桌面软件。</li><li>关掉窗口、断了网，agent 照样在后台干活。电脑重启以后，原来的 agent 会停下；Herdr 支持的那几种 agent，能接着上次的对话继续。</li><li>好几台电脑上的 agent 可以放在一个窗口里看。</li><li>agent 自己也能打命令，开新的 agent、给别的 agent 发消息。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、本机接口（socket）</td>
 <td class="price" data-label="要不要钱、开不开源">没提收费版。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">macOS、Linux、Windows</td>
 </tr>
 <tr id="nimbalyst">
 <th scope="row"><a href="https://nimbalyst.com">Nimbalyst</a><small>2,245 星<br>2026-12-25 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>agent 改了哪里，用红绿两色标在文档上，你一处一处点接受或者不要。</li><li>带一个任务表，agent 能自己加任务、改任务、做任务。</li><li>agent 在等你时，iPhone 会收到提醒。</li></ul></td>
 <td class="what" data-label="做什么">桌面软件。同时开几个 agent，人和 agent 一起改文档、图和代码。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>agent 改了哪里，用红绿两色标在文档上，你一处一处点接受或者不要。</li><li>带一个任务表，agent 能自己加任务、改任务、做任务。</li><li>agent 在等你时，iPhone 会收到提醒。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">软件里的 agent 能用软件自带的 MCP 工具；说明书没写软件外面的 agent 怎么用</td>
 <td class="price" data-label="要不要钱、开不开源">免费。开源（MIT）</td>
 <td class="systems" data-label="在什么系统上跑">macOS 13 以上、Linux、Windows；手机版只有 iOS</td>
 </tr>
 <tr id="orca">
 <th scope="row"><a href="https://orca.dev">Orca</a><small>21.4 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>能在 Slack、Linear、GitHub 里直接派活，机器人做完会交回一个测试过的合并请求（pull request）。</li><li>可以把一件大事交给一个 agent，由这个 agent 拆开，再派给别的 agent。</li><li>agent 可以放在远程机器或者云上跑，笔记本合上也不停。</li><li>凡是能在终端里跑的 agent 都能用。</li></ul></td>
 <td class="what" data-label="做什么">桌面软件，同时开很多个 agent，也能在 Slack 里喊一个机器人去修 bug。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>能在 Slack、Linear、GitHub 里直接派活，机器人做完会交回一个测试过的合并请求（pull request）。</li><li>可以把一件大事交给一个 agent，由这个 agent 拆开，再派给别的 agent。</li><li>agent 可以放在远程机器或者云上跑，笔记本合上也不停。</li><li>凡是能在终端里跑的 agent 都能用。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行</td>
 <td class="price" data-label="要不要钱、开不开源">免费，用你自己的 Claude Code 或 Codex。开源（MIT）</td>
 <td class="systems" data-label="在什么系统上跑">macOS、Linux、Windows；手机版有 iOS 和安卓</td>
 </tr>
 <tr id="agent-orchestrator">
 <th scope="row"><a href="https://orchestrator.inc">Orchestrator.inc</a><small>1.6 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>一直盯到代码可以合并为止。测试没过、别人提了意见、代码起了冲突，都会退回给当初写代码的那个 agent。</li><li>自带一个专门审查的 agent。</li><li>能接 45 种 agent。</li><li>agent 有问题时，手机会收到提醒。不过那台电脑要醒着，手机也要连得上。</li></ul></td>
 <td class="what" data-label="做什么">桌面软件。说清楚要做什么，一个主 agent 拆活，再给每一份活开一个 agent。原名 Agent Orchestrator。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>一直盯到代码可以合并为止。测试没过、别人提了意见、代码起了冲突，都会退回给当初写代码的那个 agent。</li><li>自带一个专门审查的 agent。</li><li>能接 45 种 agent。</li><li>agent 有问题时，手机会收到提醒。不过那台电脑要醒着，手机也要连得上。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行</td>
 <td class="price" data-label="要不要钱、开不开源">在自己电脑上跑免费、不限个数；想让 agent 在云上跑，每月 20 美元起。桌面软件开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">macOS、Linux、Windows；手机版有 iOS 和安卓</td>
 </tr>
 <tr id="orchplay">
 <th scope="row"><a href="https://stillcuriouscat.com/orchplay/">OrchPlay</a>（我们自己做的）<small>1 星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>要你拿主意的事和做完的报告都发到 Slack，在手机上回一句就行。</li><li>活做完以后，另一个 agent 拿你当初的原话来核对，不够就退回去重做。</li><li>要和 Herdr、Slack 一起用，总管只能是 Claude Code。</li><li>一套设置只给一个人用；电脑睡了，定时的活就不跑。</li></ul></td>
 <td class="what" data-label="做什么">你只跟一个“总管”agent 说话。总管把活派给别的 agent，盯着他们做完。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>要你拿主意的事和做完的报告都发到 Slack，在手机上回一句就行。</li><li>活做完以后，另一个 agent 拿你当初的原话来核对，不够就退回去重做。</li><li>要和 Herdr、Slack 一起用，总管只能是 Claude Code。</li><li>一套设置只给一个人用；电脑睡了，定时的活就不跑。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">skill、命令行</td>
 <td class="price" data-label="要不要钱、开不开源">免费，用你自己的 Claude Code、Codex 订阅。开源（MIT）</td>
 <td class="systems" data-label="在什么系统上跑">只能在 Linux 上跑，要先装 Herdr，还要有 Slack</td>
 </tr>
 <tr id="paseo">
 <th scope="row"><a href="https://paseo.sh">Paseo</a><small>2.9 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>软件里能做的事，打命令都能做，还给程序员留了开发包。</li><li>agent 能自己开新的 agent、跟别的 agent 说话，不同公司的 agent 也行。</li><li>不用注册账号。</li><li>提醒会推到手机上。</li></ul></td>
 <td class="what" data-label="做什么">在自己电脑上跑 agent，桌面、手机、网页、命令行四种方式都能管。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>软件里能做的事，打命令都能做，还给程序员留了开发包。</li><li>agent 能自己开新的 agent、跟别的 agent 说话，不同公司的 agent 也行。</li><li>不用注册账号。</li><li>提醒会推到手机上。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、MCP、开发包、skill</td>
 <td class="price" data-label="要不要钱、开不开源">不用注册账号，用你自己装好、登录好的 agent。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">桌面、网页、iOS、安卓、命令行</td>
 </tr>
 <tr id="t3-code">
 <th scope="row"><a href="https://t3.codes">T3 Code</a><small>11.3 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>一个对话可以拆给好几个 agent，也能让 Claude 把一件事交给 Codex 做。</li><li>手机只是遥控器，那台电脑得一直开着。</li><li>看完改动，点一个按钮就提交并开合并请求。</li><li>不支持本地模型。</li></ul></td>
 <td class="what" data-label="做什么">在自己电脑上跑 agent，用桌面软件、网页或者手机来看和指挥。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>一个对话可以拆给好几个 agent，也能让 Claude 把一件事交给 Codex 做。</li><li>手机只是遥控器，那台电脑得一直开着。</li><li>看完改动，点一个按钮就提交并开合并请求。</li><li>不支持本地模型。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">MCP</td>
 <td class="price" data-label="要不要钱、开不开源">免费；手机连电脑的服务，每个账号最多免费连 3 台电脑。开源（MIT）</td>
 <td class="systems" data-label="在什么系统上跑">macOS、Linux、Windows，要先装好并登录至少一个 agent</td>
 </tr>
 <tr id="vibe-kanban">
 <th scope="row"><a href="https://www.vibekanban.com">Vibe Kanban</a><small>2.9 万星<br>2026-12-05 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>背后的公司 2026 年 4 月宣布关门，软件交给社区维护。公司说，看板、评论这些要连网的功能会拿掉。</li><li>自己电脑上的部分还能用。</li><li>派活的是人，说明书没提有主 agent 替你拆活。</li></ul></td>
 <td class="what" data-label="做什么">一块任务看板。人把任务写成卡片，每张卡片交给一个 agent 去做。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>背后的公司 2026 年 4 月宣布关门，软件交给社区维护。公司说，看板、评论这些要连网的功能会拿掉。</li><li>自己电脑上的部分还能用。</li><li>派活的是人，说明书没提有主 agent 替你拆活。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">MCP，只能在本机连</td>
 <td class="price" data-label="要不要钱、开不开源">收费订阅已经停了。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">用 npx 启动，在浏览器里打开</td>

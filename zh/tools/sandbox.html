@@ -15,100 +15,100 @@ sitemap: true
 <ul><li>在自己电脑上，靠系统规则拦：<a href="#sandbox-runtime">Sandbox Runtime</a>、<a href="#nono">nono</a></li><li>在自己电脑上，开一台小虚拟机：<a href="#docker-sandboxes">Docker Sandboxes</a>、<a href="#microsandbox">microsandbox</a>、<a href="#smolvm">smolvm</a>（这三个也都有云上的版本）</li><li>在厂家的云上，要写程序调用：<a href="#e2b">E2B</a>、<a href="#daytona">Daytona</a>、<a href="#modal">Modal</a>、<a href="#vercel-sandbox">Vercel Sandbox</a>、<a href="#cloudflare-sandbox">Cloudflare Sandbox SDK</a></li><li>架在自己的服务器上，一次管很多个隔开的环境：<a href="#opensandbox">OpenSandbox</a>、<a href="#openshell">OpenShell</a></li></ul>
 <details class="tool-terms"><summary>表里常出现的几个词</summary><ul><li><strong>agent</strong>：能自己动手干活的 AI，比如 Claude Code、Codex。</li><li><strong>命令行</strong>：agent 打一条命令就能用。</li><li><strong>MCP</strong>：给 AI 接工具的一种通用接口，装上以后，agent 会多出一组新工具。</li><li><strong>skill</strong>：一份写给 agent 看的说明书，agent 读了就知道怎么用这个工具。</li><li><strong>开发包</strong>：给程序员的，要自己写程序来调用。</li><li><strong>token</strong>：AI 读和写的字数，用得越多越花钱。</li><li><strong>HTML</strong>：网页背后的代码，浏览器靠它显示网页。</li><li><strong>Markdown</strong>：一种纯文字，用简单的符号标出标题、列表和链接，人和 AI 都好读。</li><li><strong>JSON</strong>：一种给程序读的数据格式。</li><li><strong>合并请求（pull request）</strong>：把改好的代码交上去，等人看过、同意了，再并进项目里。</li><li><strong>虚拟机</strong>：在一台电脑里再开出一台隔开的电脑。</li><li><strong>WSL2</strong>：微软做的，让 Windows 能跑 Linux 程序。</li></ul></details>
 <table class="tools">
-<thead><tr><th scope="col" class="tool">工具</th><th scope="col" class="differs">跟表里别的比，不一样在哪</th><th scope="col" class="what">做什么</th><th scope="col" class="agent_use">agent 怎么用</th><th scope="col" class="price">要不要钱、开不开源</th><th scope="col" class="systems">在什么系统上跑</th></tr></thead>
+<thead><tr><th scope="col" class="tool">工具</th><th scope="col" class="what">做什么</th><th scope="col" class="differs">跟表里别的比，不一样在哪</th><th scope="col" class="agent_use">agent 怎么用</th><th scope="col" class="price">要不要钱、开不开源</th><th scope="col" class="systems">在什么系统上跑</th></tr></thead>
 <tbody>
 <tr id="cloudflare-sandbox">
 <th scope="row"><a href="https://developers.cloudflare.com/sandbox/">Cloudflare Sandbox SDK</a><small>1,184 星<br>2026-12-21 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>有两种可选：一台完整的 Linux，或者不带 Linux、只跑 JavaScript 和 Python 这类代码的环境。</li><li>Linux 那种默认不能上网。</li><li>密码可以不放进去。里面发出的请求经过外面的程序时，由外面的程序加上密码。</li><li>停了以后，没存过的文件就没了。官方也不保证一次能跑多久。</li></ul></td>
 <td class="what" data-label="做什么">Cloudflare 云上的一次性环境，给在 Cloudflare 上写程序的人用。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>有两种可选：一台完整的 Linux，或者不带 Linux、只跑 JavaScript 和 Python 这类代码的环境。</li><li>Linux 那种默认不能上网。</li><li>密码可以不放进去。里面发出的请求经过外面的程序时，由外面的程序加上密码。</li><li>停了以后，没存过的文件就没了。官方也不保证一次能跑多久。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">开发包，要在 Cloudflare 的程序里调用</td>
 <td class="price" data-label="要不要钱、开不开源">要开付费档，每月 5 美元起，里面含一部分用量。开发包开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">在 Cloudflare 的云上跑</td>
 </tr>
 <tr id="daytona">
 <th scope="row"><a href="https://www.daytona.io">Daytona</a><small>7.1 万星<br>仓库已停更</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>除了 Linux，还能要 Windows、macOS 的机器，也有带 GPU 的。</li><li>默认给的是容器，停下来以后文件还在，正在跑的程序没了。另有虚拟机可选，能暂停，正在跑的程序也留着。</li><li>2026 年 6 月起，新代码不再公开。GitHub 上那份开源的还能用，但没人更新了。</li><li>官方说不到 0.09 秒就能开好一台。</li></ul></td>
 <td class="what" data-label="做什么">在云上临时开一台电脑，给 AI 写的代码跑。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>除了 Linux，还能要 Windows、macOS 的机器，也有带 GPU 的。</li><li>默认给的是容器，停下来以后文件还在，正在跑的程序没了。另有虚拟机可选，能暂停，正在跑的程序也留着。</li><li>2026 年 6 月起，新代码不再公开。GitHub 上那份开源的还能用，但没人更新了。</li><li>官方说不到 0.09 秒就能开好一台。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">开发包、命令行、MCP、HTTP API</td>
 <td class="price" data-label="要不要钱、开不开源">送 200 美元额度，用完按秒收费。现在的版本不开源，只有 2026 年 6 月以前的旧代码是公开的</td>
 <td class="systems" data-label="在什么系统上跑">在云上跑，可以选美国或者欧洲</td>
 </tr>
 <tr id="docker-sandboxes">
 <th scope="row"><a href="https://docs.docker.com/sandboxes/">Docker Sandboxes</a><small>没有公开的仓库</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>为写代码的 agent 做的，十来种 agent 拿来就能用，不用自己写程序。</li><li>在你电脑上跑，也能挪到云上，电脑关了 agent 还在干活。</li><li>默认只能连放行过的网站；密码由外面加上，agent 看不到。</li><li>agent 可以在里面再开自己的 Docker，碰不到你电脑上的 Docker。</li></ul></td>
 <td class="what" data-label="做什么">Docker 公司做的。一条命令，把 Claude Code、Codex 这样的 agent 关进一台小虚拟机里干活。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>为写代码的 agent 做的，十来种 agent 拿来就能用，不用自己写程序。</li><li>在你电脑上跑，也能挪到云上，电脑关了 agent 还在干活。</li><li>默认只能连放行过的网站；密码由外面加上，agent 看不到。</li><li>agent 可以在里面再开自己的 Docker，碰不到你电脑上的 Docker。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、开发包、API</td>
 <td class="price" data-label="要不要钱、开不开源">在自己电脑上用免费；云上送 50 美元额度，或者每月 20 美元。开不开源没写</td>
 <td class="systems" data-label="在什么系统上跑">macOS 14 以上、Windows 11、Ubuntu 24.04 以上，不用先装 Docker</td>
 </tr>
 <tr id="e2b">
 <th scope="row"><a href="https://e2b.dev">E2B</a><small>1.5 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>能暂停：文件和正在跑的程序都存下来，约 1 秒就能接着跑。</li><li>一次最长连续跑 24 小时，免费档 1 小时。</li><li>没有 GPU。</li><li>也能装在自己的 Linux 机器上。</li></ul></td>
 <td class="what" data-label="做什么">云上的一次性电脑。你的程序要一台，AI 写的代码在里面跑。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>能暂停：文件和正在跑的程序都存下来，约 1 秒就能接着跑。</li><li>一次最长连续跑 24 小时，免费档 1 小时。</li><li>没有 GPU。</li><li>也能装在自己的 Linux 机器上。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">开发包（JavaScript、Python）、命令行、skill</td>
 <td class="price" data-label="要不要钱、开不开源">注册送 100 美元额度，用完按秒收费；专业档每月 150 美元，用量另算。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">在云上跑；自己装的话要一台 Linux</td>
 </tr>
 <tr id="microsandbox">
 <th scope="row"><a href="https://microsandbox.dev">microsandbox</a><small>9,599 星<br>2026-12-24 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>你的程序里直接就能开一台，不用另外装服务器，后台也没有东西一直开着。</li><li>正在跑的虚拟机可以存下来，也可以复制出好几台。</li><li>里面拿到的是假密码，连到放行过的网站时，外面才换成真的。</li><li>同一段程序也能改到官方的云上跑。官方说还在测试，会改动。</li></ul></td>
 <td class="what" data-label="做什么">在你自己的电脑上开小虚拟机，跑不放心的代码。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>你的程序里直接就能开一台，不用另外装服务器，后台也没有东西一直开着。</li><li>正在跑的虚拟机可以存下来，也可以复制出好几台。</li><li>里面拿到的是假密码，连到放行过的网站时，外面才换成真的。</li><li>同一段程序也能改到官方的云上跑。官方说还在测试，会改动。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、MCP、skill、开发包</td>
 <td class="price" data-label="要不要钱、开不开源">在自己电脑上用免费；云上送 10 美元额度，之后每月 20 美元起。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">macOS（苹果芯片）、Linux（要开 KVM）、Windows</td>
 </tr>
 <tr id="modal">
 <th scope="row"><a href="https://modal.com/docs/guide/sandboxes">Modal Sandboxes</a><small>547 星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>按实际用掉的 CPU 和内存收费。官方说，有的同类服务是你预订多少就收多少。</li><li>隔离有两种可选：gVisor（夹在代码和系统中间、替系统拦着的一层软件）和虚拟机。</li><li>能带 GPU。</li><li>默认 5 分钟就关，最长能设到 24 小时。要跑得更久，就先把文件存下来，再开一个环境接着跑。</li></ul></td>
 <td class="what" data-label="做什么">云服务。你用 Python 等语言写程序，要跑不放心的代码时，就向 Modal 要一个隔开的环境。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>按实际用掉的 CPU 和内存收费。官方说，有的同类服务是你预订多少就收多少。</li><li>隔离有两种可选：gVisor（夹在代码和系统中间、替系统拦着的一层软件）和虚拟机。</li><li>能带 GPU。</li><li>默认 5 分钟就关，最长能设到 24 小时。要跑得更久，就先把文件存下来，再开一个环境接着跑。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">开发包（Python、JavaScript、Go）、skill</td>
 <td class="price" data-label="要不要钱、开不开源">每月送 30 美元额度；默认大小平均每小时 0.02 美元左右。说明书只提到开发包的代码是公开的</td>
 <td class="systems" data-label="在什么系统上跑">在 Modal 的云上跑</td>
 </tr>
 <tr id="nono">
 <th scope="row"><a href="https://nono.sh">nono</a><small>5,614 星<br>2026-12-24 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>直接靠系统来拦，不用管理员权限。</li><li>连网能管得很细，比如某个网站只准读、不准改。</li><li>agent 改坏了文件，可以退回去（只限 nono 盯着的那些文件）。</li><li>API key 放在外面，由中间的程序替 agent 加上。</li></ul></td>
 <td class="what" data-label="做什么">一个小程序，把 Claude Code、Codex 这样的 agent 管起来：能碰什么、能连哪里，由系统来拦。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>直接靠系统来拦，不用管理员权限。</li><li>连网能管得很细，比如某个网站只准读、不准改。</li><li>agent 改坏了文件，可以退回去（只限 nono 盯着的那些文件）。</li><li>API key 放在外面，由中间的程序替 agent 加上。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、开发包</td>
 <td class="price" data-label="要不要钱、开不开源">没提收费版。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">macOS、Linux；Windows 要用 WSL2</td>
 </tr>
 <tr id="opensandbox">
 <th scope="row"><a href="https://open-sandbox.ai">OpenSandbox</a><small>1.9 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>自己架在自己的机器上，先在一台机器上用 Docker 试，再搬到 Kubernetes（管很多台服务器的系统）上。</li><li>隔离有轻有重：普通容器，或者每个环境一台虚拟机。</li><li>里面可以跑代码、浏览器，也可以是一整个桌面。</li><li>没人用时自动暂停，有人来用时再接着跑。</li></ul></td>
 <td class="what" data-label="做什么">一套可以装在自己服务器上的系统，给很多个 AI 程序各开一个隔开的环境。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>自己架在自己的机器上，先在一台机器上用 Docker 试，再搬到 Kubernetes（管很多台服务器的系统）上。</li><li>隔离有轻有重：普通容器，或者每个环境一台虚拟机。</li><li>里面可以跑代码、浏览器，也可以是一整个桌面。</li><li>没人用时自动暂停，有人来用时再接着跑。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、MCP、开发包、HTTP API</td>
 <td class="price" data-label="要不要钱、开不开源">没提收费版。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">在自己电脑上试，要先装 Docker；按说明书的快速上手做，还要 Python 3.10 以上</td>
 </tr>
 <tr id="openshell">
 <th scope="row"><a href="https://docs.nvidia.com/openshell/latest/">OpenShell</a><small>2.3 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>agent 每次要连网，都先照规定查一遍，准了才放出去。</li><li>agent 看不到真密码，只有发给放行过的地方时才加上去。</li><li>底下用 Docker、Podman 还是虚拟机，由你选。</li><li>默认会收集匿名的使用数据，可以关掉。</li></ul></td>
 <td class="what" data-label="做什么">写一份规定，说清 agent 能碰哪些文件、能连哪些网站，由系统照着拦。现在归开源基金会 CNCF 管。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>agent 每次要连网，都先照规定查一遍，准了才放出去。</li><li>agent 看不到真密码，只有发给放行过的地方时才加上去。</li><li>底下用 Docker、Podman 还是虚拟机，由你选。</li><li>默认会收集匿名的使用数据，可以关掉。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、skill、开发包</td>
 <td class="price" data-label="要不要钱、开不开源">没提收费版。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">macOS（苹果芯片）、Linux，Windows 要用 WSL2，还在试验；要先装 Docker 或 Podman，或者用虚拟机</td>
 </tr>
 <tr id="sandbox-runtime">
 <th scope="row"><a href="https://github.com/anthropics/sandbox-runtime">Sandbox Runtime</a><small>8,602 星<br>2026-12-23 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>不用虚拟机，也不用 Docker，用的是 macOS、Linux 系统自带的限制。</li><li>默认什么网站都连不上，要一个一个放行。</li><li>可以只给程序一个假密码，发出去的时候才换成真的。</li><li>官方说还是早期试用版，以后会改。</li></ul></td>
 <td class="what" data-label="做什么">Anthropic 做的，给一条命令划定范围：能碰哪些文件、能连哪些网站，范围以外的都不行。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>不用虚拟机，也不用 Docker，用的是 macOS、Linux 系统自带的限制。</li><li>默认什么网站都连不上，要一个一个放行。</li><li>可以只给程序一个假密码，发出去的时候才换成真的。</li><li>官方说还是早期试用版，以后会改。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、JavaScript 库</td>
 <td class="price" data-label="要不要钱、开不开源">没提收费版。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">macOS；Linux 要先装 bubblewrap 等三个程序；Windows 版还很早期</td>
 </tr>
 <tr id="smolvm">
 <th scope="row"><a href="https://smolmachines.com">smolvm</a><small>7,494 星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>跑到一半可以存下来，以后回到存的那一刻；也可以复制成好几台，从同一处接着跑。</li><li>默认不能上网。</li><li>能用显卡，也能在浏览器里看到里面的桌面。</li><li>重启以后，虚拟机里的东西还在。</li></ul></td>
 <td class="what" data-label="做什么">在自己电脑上开小虚拟机的程序，也能装进你自己写的软件里。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>跑到一半可以存下来，以后回到存的那一刻；也可以复制成好几台，从同一处接着跑。</li><li>默认不能上网。</li><li>能用显卡，也能在浏览器里看到里面的桌面。</li><li>重启以后，虚拟机里的东西还在。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、skill、开发包</td>
 <td class="price" data-label="要不要钱、开不开源">在自己电脑上用免费；云上的按用量收费。本机版开源（Apache-2.0），云服务收费</td>
 <td class="systems" data-label="在什么系统上跑">macOS（苹果芯片）、Linux（要开 KVM）、Windows</td>
 </tr>
 <tr id="vercel-sandbox">
 <th scope="row"><a href="https://vercel.com/docs/sandbox">Vercel Sandbox</a><small>250 星<br>2026-12-25 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>默认会把文件存下来，下次打开接着上次的样子。</li><li>里面能装 Docker、VPN 这类要管理员权限的东西。</li><li>默认 5 分钟就关。免费档一次最长 45 分钟，付费档 24 小时。</li></ul></td>
 <td class="what" data-label="做什么">网站托管公司 Vercel 做的云上一次性电脑，用来跑不放心的代码，也可以给 agent 当干活的地方。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>默认会把文件存下来，下次打开接着上次的样子。</li><li>里面能装 Docker、VPN 这类要管理员权限的东西。</li><li>默认 5 分钟就关。免费档一次最长 45 分钟，付费档 24 小时。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">开发包（JavaScript、Python）、命令行、skill</td>
 <td class="price" data-label="要不要钱、开不开源">免费档有限量，用完要等下个月；Pro 档每月有 20 美元额度，用完按量收。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">在 Vercel 的云上跑</td>

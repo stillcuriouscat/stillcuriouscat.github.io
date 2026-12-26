@@ -15,92 +15,92 @@ sitemap: true
 <ul><li>要用你自己的、已经登录的浏览器：<a href="#opencli">OpenCLI</a>、<a href="#browserskill">BrowserSkill</a></li><li>默认另开一个浏览器，也能接到你正开着的浏览器上：<a href="#agent-browser">agent-browser</a>、<a href="#browser-use">Browser Use</a>、<a href="#playwright-mcp">Playwright MCP</a>、<a href="#playwright-cli">Playwright CLI</a>、<a href="#chrome-devtools-mcp">Chrome DevTools MCP</a></li><li>给程序员写进自己程序里的：<a href="#stagehand">Stagehand</a></li><li>本身就是一个新的浏览器：<a href="#ego-lite">ego lite</a>（人和 agent 一起用）、<a href="#lightpanda">Lightpanda</a>（没有窗口，给程序用）</li><li>自带 AI，说一句话就去做：<a href="#browser-use">Browser Use</a>、<a href="#skyvern">Skyvern</a></li></ul>
 <details class="tool-terms"><summary>表里常出现的几个词</summary><ul><li><strong>agent</strong>：能自己动手干活的 AI，比如 Claude Code、Codex。</li><li><strong>命令行</strong>：agent 打一条命令就能用。</li><li><strong>MCP</strong>：给 AI 接工具的一种通用接口，装上以后，agent 会多出一组新工具。</li><li><strong>skill</strong>：一份写给 agent 看的说明书，agent 读了就知道怎么用这个工具。</li><li><strong>开发包</strong>：给程序员的，要自己写程序来调用。</li><li><strong>token</strong>：AI 读和写的字数，用得越多越花钱。</li><li><strong>HTML</strong>：网页背后的代码，浏览器靠它显示网页。</li><li><strong>Markdown</strong>：一种纯文字，用简单的符号标出标题、列表和链接，人和 AI 都好读。</li><li><strong>JSON</strong>：一种给程序读的数据格式。</li><li><strong>合并请求（pull request）</strong>：把改好的代码交上去，等人看过、同意了，再并进项目里。</li><li><strong>虚拟机</strong>：在一台电脑里再开出一台隔开的电脑。</li><li><strong>WSL2</strong>：微软做的，让 Windows 能跑 Linux 程序。</li></ul></details>
 <table class="tools">
-<thead><tr><th scope="col" class="tool">工具</th><th scope="col" class="differs">跟表里别的比，不一样在哪</th><th scope="col" class="what">做什么</th><th scope="col" class="agent_use">agent 怎么用</th><th scope="col" class="price">要不要钱、开不开源</th><th scope="col" class="systems">在什么系统上跑</th></tr></thead>
+<thead><tr><th scope="col" class="tool">工具</th><th scope="col" class="what">做什么</th><th scope="col" class="differs">跟表里别的比，不一样在哪</th><th scope="col" class="agent_use">agent 怎么用</th><th scope="col" class="price">要不要钱、开不开源</th><th scope="col" class="systems">在什么系统上跑</th></tr></thead>
 <tbody>
 <tr id="agent-browser">
 <th scope="row"><a href="https://agent-browser.dev">agent-browser</a><small>5.7 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>网页会整理成一段短短的文字，每个按钮和输入框都带一个编号，agent 说编号就能点到。</li><li>可以同时开好几个浏览器，让几个 agent 各用各的。</li><li>默认用它自己下载的 Chrome，也能接到你正开着的 Chrome 上。</li><li>按钮被别的东西挡住、点不到时会报错，不会说“点好了”。</li></ul></td>
 <td class="what" data-label="做什么">命令行程序。agent 打一条命令，浏览器做一步，比如打开网页、点按钮、填表。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>网页会整理成一段短短的文字，每个按钮和输入框都带一个编号，agent 说编号就能点到。</li><li>可以同时开好几个浏览器，让几个 agent 各用各的。</li><li>默认用它自己下载的 Chrome，也能接到你正开着的 Chrome 上。</li><li>按钮被别的东西挡住、点不到时会报错，不会说“点好了”。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、MCP、skill</td>
 <td class="price" data-label="要不要钱、开不开源">没提收费版。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">macOS、Linux、Windows。第一次用要下载一个 Chrome</td>
 </tr>
 <tr id="browser-use">
 <th scope="row"><a href="https://browser-use.com">Browser Use</a><small>12.4 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>自带一个 agent，不过要你另外接一个模型。也可以不用自带的，让你平时写代码的 agent（比如 Claude Code）打命令去操作浏览器。</li><li>AI 不是一次点一下，而是写一段 Python 代码去操作浏览器。</li><li>可以开一个干净的新浏览器，也可以用你正开着、已经登录的 Chrome。</li><li>另有收费的云浏览器，会自动过验证码。</li></ul></td>
 <td class="what" data-label="做什么">你说一句话，比如“订最早的一场路考”，AI 就自己在浏览器里做完。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>自带一个 agent，不过要你另外接一个模型。也可以不用自带的，让你平时写代码的 agent（比如 Claude Code）打命令去操作浏览器。</li><li>AI 不是一次点一下，而是写一段 Python 代码去操作浏览器。</li><li>可以开一个干净的新浏览器，也可以用你正开着、已经登录的 Chrome。</li><li>另有收费的云浏览器，会自动过验证码。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、MCP、Python 库</td>
 <td class="price" data-label="要不要钱、开不开源">Python 库免费；云浏览器每小时 0.06 美元，用谷歌、GitHub 等账号注册送 1 美元。开源（MIT）</td>
 <td class="systems" data-label="在什么系统上跑">要先装 Python 3.11 以上</td>
 </tr>
 <tr id="browserskill">
 <th scope="row"><a href="https://github.com/Tencent/BrowserSkill">BrowserSkill</a><small>1.1 万星<br>2026-12-24 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>Chrome、Edge、Firefox 都支持。</li><li>agent 在单独的一个窗口里干活，你看得见。碰到要登录、要验证的地方，agent 可以叫你来帮忙。</li><li>能记下网页发出了哪些请求、报了什么错，帮你查网站的毛病。还能把过程录成视频。</li></ul></td>
 <td class="what" data-label="做什么">腾讯做的。让 agent 用你平时用的浏览器，连同里面的登录。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>Chrome、Edge、Firefox 都支持。</li><li>agent 在单独的一个窗口里干活，你看得见。碰到要登录、要验证的地方，agent 可以叫你来帮忙。</li><li>能记下网页发出了哪些请求、报了什么错，帮你查网站的毛病。还能把过程录成视频。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行加浏览器扩展</td>
 <td class="price" data-label="要不要钱、开不开源">没提收费版。开源（MIT）</td>
 <td class="systems" data-label="在什么系统上跑">macOS、Linux、Windows</td>
 </tr>
 <tr id="chrome-devtools-mcp">
 <th scope="row"><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">Chrome DevTools MCP</a><small>6.5 万星<br>2026-12-25 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>能录下网页加载的过程，找出慢在哪里。</li><li>能给网页做体检（Lighthouse），查三样：网页快不快、搜索引擎好不好收录、残障人士能不能用。</li><li>可以自己开一个 Chrome，也可以接到已经开着的 Chrome 上。官方只保证 Chrome 能用。</li></ul></td>
 <td class="what" data-label="做什么">谷歌 Chrome 团队做的。让 agent 用上 Chrome 的“开发者工具”，查网页为什么慢、为什么出错。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>能录下网页加载的过程，找出慢在哪里。</li><li>能给网页做体检（Lighthouse），查三样：网页快不快、搜索引擎好不好收录、残障人士能不能用。</li><li>可以自己开一个 Chrome，也可以接到已经开着的 Chrome 上。官方只保证 Chrome 能用。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">MCP、命令行、skill</td>
 <td class="price" data-label="要不要钱、开不开源">没提收费版。开源（BSD-3-Clause）</td>
 <td class="systems" data-label="在什么系统上跑">要先装 Node.js 和 Chrome</td>
 </tr>
 <tr id="ego-lite">
 <th scope="row"><a href="https://lite.ego.app">ego lite</a><small>3.0 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>本身就是浏览器。agent-browser、Browser Use 这些要另外接一个浏览器才能用。</li><li>每个 agent 有自己的一块地方（Space），几个 agent 同时干活，也不会抢走你正在用的窗口。</li><li>agent 能用你在这个浏览器里的登录。</li></ul></td>
 <td class="what" data-label="做什么">一个新的浏览器，人和 agent 一起用：你看你的网页，agent 在旁边干自己的活。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>本身就是浏览器。agent-browser、Browser Use 这些要另外接一个浏览器才能用。</li><li>每个 agent 有自己的一块地方（Space），几个 agent 同时干活，也不会抢走你正在用的窗口。</li><li>agent 能用你在这个浏览器里的登录。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">skill、命令行</td>
 <td class="price" data-label="要不要钱、开不开源">浏览器免费下载。仓库里的内容开源（MIT）；浏览器要另外下载</td>
 <td class="systems" data-label="在什么系统上跑">macOS、Windows；Linux 版还没有</td>
 </tr>
 <tr id="lightpanda">
 <th scope="row"><a href="https://lightpanda.io">Lightpanda</a><small>4.4 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>不是拿 Chrome 改的，从头写了一个新的。官方说内存只用 Chrome 的十六分之一，速度快 9 倍。</li><li>agent 做过一遍的事可以存成脚本，下次照着重放，不再花模型的 token。</li><li>原来用 Puppeteer（程序员用来操作 Chrome 的工具）写的程序，可以接到 Lightpanda 上用。</li><li>碰到机器人检查的网页会直接报错，不会把拦截页当成正文交给 agent。</li></ul></td>
 <td class="what" data-label="做什么">从零写的浏览器，没有窗口，专门给 agent 和程序用。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>不是拿 Chrome 改的，从头写了一个新的。官方说内存只用 Chrome 的十六分之一，速度快 9 倍。</li><li>agent 做过一遍的事可以存成脚本，下次照着重放，不再花模型的 token。</li><li>原来用 Puppeteer（程序员用来操作 Chrome 的工具）写的程序，可以接到 Lightpanda 上用。</li><li>碰到机器人检查的网页会直接报错，不会把拦截页当成正文交给 agent。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">MCP、命令行、skill，也能用 Puppeteer 连</td>
 <td class="price" data-label="要不要钱、开不开源">自己装免费；云端每月有 10 小时免费，每月付 19 美元有 300 小时。开源（AGPL）；不想受 AGPL 约束，可以另买商业许可</td>
 <td class="systems" data-label="在什么系统上跑">macOS、Linux；Windows 要用 WSL2</td>
 </tr>
 <tr id="opencli">
 <th scope="row"><a href="https://opencli.info">OpenCLI</a><small>3.4 万星<br>2026-12-23 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>带了 170 多个网站的现成命令，agent 不用每次重新找按钮在哪。</li><li>用的是你自己的 Chrome 和里面的登录，不用把登录信息（cookie）导出来。</li><li>自己不带模型，不另外花 token。</li></ul></td>
 <td class="what" data-label="做什么">把常用网站变成一条条现成的命令，也能让 agent 直接操作你已经登录的 Chrome。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>带了 170 多个网站的现成命令，agent 不用每次重新找按钮在哪。</li><li>用的是你自己的 Chrome 和里面的登录，不用把登录信息（cookie）导出来。</li><li>自己不带模型，不另外花 token。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、skill</td>
 <td class="price" data-label="要不要钱、开不开源">没提收费版。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">要先装 Node.js 20.18.1 以上，还要在浏览器里装一个扩展</td>
 </tr>
 <tr id="playwright-cli">
 <th scope="row"><a href="https://github.com/microsoft/playwright-cli">Playwright CLI</a><small>1.6 万星<br>2026-12-21 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>微软说，打命令比用 MCP 省 token。要长时间记着网页状态、反复琢磨同一个网页的活，还是 MCP 合适。</li><li>有一个给人看的面板，能看到所有正在开着的浏览器，也能接手操作。</li><li>能假装是网站的后台，替后台回话，方便测试自己写的网页。</li><li>一小时没有新命令，看不见窗口的浏览器会自己关掉。</li></ul></td>
 <td class="what" data-label="做什么">微软做的命令行程序，让 agent 操作浏览器。和 Playwright MCP 做的是同一件事，只是 agent 改用打命令的方式。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>微软说，打命令比用 MCP 省 token。要长时间记着网页状态、反复琢磨同一个网页的活，还是 MCP 合适。</li><li>有一个给人看的面板，能看到所有正在开着的浏览器，也能接手操作。</li><li>能假装是网站的后台，替后台回话，方便测试自己写的网页。</li><li>一小时没有新命令，看不见窗口的浏览器会自己关掉。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、skill</td>
 <td class="price" data-label="要不要钱、开不开源">没提收费版。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">要先装 Node.js 20 以上</td>
 </tr>
 <tr id="playwright-mcp">
 <th scope="row"><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a><small>4.1 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>微软自己说：写代码的 agent 可能更适合用他们的另一个工具 Playwright CLI，因为打命令用的 token 更少。</li><li>默认会记住登录状态，下次打开还在。不过同一份登录状态，一次只能给一个浏览器用，要同时开几个就得另外设置。</li><li>能把人在浏览器里的操作录成 Playwright 代码。</li></ul></td>
 <td class="what" data-label="做什么">微软做的 MCP 服务器。装上以后，agent 就多了一组“打开网页、点击、输入”的工具。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>微软自己说：写代码的 agent 可能更适合用他们的另一个工具 Playwright CLI，因为打命令用的 token 更少。</li><li>默认会记住登录状态，下次打开还在。不过同一份登录状态，一次只能给一个浏览器用，要同时开几个就得另外设置。</li><li>能把人在浏览器里的操作录成 Playwright 代码。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">MCP</td>
 <td class="price" data-label="要不要钱、开不开源">没提收费版。开源（Apache-2.0）</td>
 <td class="systems" data-label="在什么系统上跑">要先装 Node.js 20 以上</td>
 </tr>
 <tr id="skyvern">
 <th scope="row"><a href="https://www.skyvern.com">Skyvern</a><small>2.4 万星<br>2026-12-26 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>用能看图的模型来认网页。照着网页代码写死的脚本，网站一改版就失灵，Skyvern 就是为了解决这件事做的。</li><li>可以把几个任务串成一条流程，从头跑到尾。</li><li>自己带 AI。装在自己电脑上时，要填一个模型的密钥（API key）。</li><li>能从 Bitwarden 里取密码去登录。</li><li>云端版能自动过验证码，这部分代码不开源。</li></ul></td>
 <td class="what" data-label="做什么">让 AI 像人一样看着网页，把要在浏览器里反复做的活自动做完。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>用能看图的模型来认网页。照着网页代码写死的脚本，网站一改版就失灵，Skyvern 就是为了解决这件事做的。</li><li>可以把几个任务串成一条流程，从头跑到尾。</li><li>自己带 AI。装在自己电脑上时，要填一个模型的密钥（API key）。</li><li>能从 Bitwarden 里取密码去登录。</li><li>云端版能自动过验证码，这部分代码不开源。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">开发包、MCP</td>
 <td class="price" data-label="要不要钱、开不开源">云端版每月 29 美元起，先免费试用 14 天。主体开源（AGPL-3.0），过机器人检查的部分不开源</td>
 <td class="systems" data-label="在什么系统上跑">macOS、Linux、Windows，要先装 Python 3.11 到 3.13</td>
 </tr>
 <tr id="stagehand">
 <th scope="row"><a href="https://stagehand.dev">Stagehand</a><small>2.6 万星<br>2026-12-24 更新</small></th>
-<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>一段程序里，固定的步骤写死，会变的步骤才交给 AI。</li><li>AI 只负责找到输入框，密码由程序填进去，模型看不到。</li><li>同一段程序可以在自己电脑上跑，也可以搬到 Browserbase 的云浏览器上跑。</li></ul></td>
 <td class="what" data-label="做什么">给程序员用的开发包。在自己的程序里写一句“找到邮箱输入框”，AI 就去网页上找。</td>
+<td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>一段程序里，固定的步骤写死，会变的步骤才交给 AI。</li><li>AI 只负责找到输入框，密码由程序填进去，模型看不到。</li><li>同一段程序可以在自己电脑上跑，也可以搬到 Browserbase 的云浏览器上跑。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">开发包（TypeScript、Python、Go）、命令行、MCP、skill</td>
 <td class="price" data-label="要不要钱、开不开源">Browserbase 的云浏览器每小时 0.12 美元。开源（MIT）</td>
 <td class="systems" data-label="在什么系统上跑">能用 Chrome、Edge、Arc、Brave 这类浏览器</td>
