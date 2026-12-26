@@ -895,12 +895,20 @@
      ]
     },
     {
-     "zh": "要和 Herdr、Slack 一起用，总管只能是 Claude Code。",
-     "en": "It needs Herdr and Slack, and the lead agent must be Claude Code.",
+     "zh": "要和 Herdr、Slack 一起用。总管可以是 Claude Code，也可以是 Codex，有一个就行。",
+     "en": "It needs Herdr and Slack. The lead agent can be Claude Code or Codex; you do not need both.",
      "sources": [
       {
-       "url": "https://stillcuriouscat.com/orchplay/",
-       "quote": "You need Linux, Python 3, a Slack workspace and Herdr TUI. The orchestrator also needs Claude Code."
+       "url": "https://github.com/stillcuriouscat/orchplay",
+       "quote": "Claude Code or Codex, installed and logged in: the orchestrator is one of the two. You do not need both."
+      },
+      {
+       "url": "https://github.com/stillcuriouscat/orchplay",
+       "quote": "Herdr TUI, a terminal app for coding agents. Your agents run inside it."
+      },
+      {
+       "url": "https://github.com/stillcuriouscat/orchplay",
+       "quote": "A Slack workspace where you can add an app."
       }
      ]
     },

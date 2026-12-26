@@ -127,7 +127,7 @@ https://stillcuriouscat.com/orchplay/
 - 跟表里别的比，不一样在哪：
   - 要你拿主意的事和做完的报告都发到 Slack，在手机上回一句就行。
   - 活做完以后，另一个 agent 拿你当初的原话来核对，不够就退回去重做。
-  - 要和 Herdr、Slack 一起用，总管只能是 Claude Code。
+  - 要和 Herdr、Slack 一起用。总管可以是 Claude Code，也可以是 Codex，有一个就行。
   - 一套设置只给一个人用；电脑睡了，定时的活就不跑。
 - agent 怎么用：skill、命令行
 - 要不要钱、开不开源：免费，用你自己的 Claude Code、Codex 订阅。开源（MIT）

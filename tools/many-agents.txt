@@ -127,7 +127,7 @@ https://stillcuriouscat.com/orchplay/
 - How it differs from the others here:
   - Questions and reports come to Slack, so you can answer from a phone.
   - A second agent checks finished work against your own words and sends back what falls short.
-  - It needs Herdr and Slack, and the lead agent must be Claude Code.
+  - It needs Herdr and Slack. The lead agent can be Claude Code or Codex; you do not need both.
   - One setup serves one person, and nothing scheduled runs while the computer sleeps.
 - How an agent uses it: Skills, command line
 - Price and licence: Free; it uses your own Claude Code or Codex plan. Open source (MIT)
