@@ -1,7 +1,7 @@
 ---
 layout: single
-title: "orchplay: one agent manages your other coding agents"
-description: "orchplay is a free, open-source Linux tool by StillCuriousCat. One Claude Code or Codex agent manages your other AI coding agents and asks you on Slack."
+title: "orchplay: run several Claude Code and Codex sessions, one agent manages them"
+description: "Run several Claude Code and Codex sessions, and let one agent manage them. It asks you on Slack. orchplay is free and open source, for Linux."
 permalink: /orchplay/
 author_profile: true
 header:
@@ -16,9 +16,9 @@ software:
   keywords: [Claude Code, Codex, omp, coding agents, multi-agent, orchestrator, Slack, Herdr]
 ---
 
-**orchplay** is a free, open-source tool made by [StillCuriousCat](/). With orchplay, one AI agent manages your AI
-coding agents. A coding agent is an AI program that writes code, such as Claude Code or Codex. The manager is also an
-agent. It gives out tasks and checks finished work. It asks you on Slack when a decision is yours.
+**Run several Claude Code and Codex sessions, and let one agent manage them.** That agent gives out tasks, checks
+finished work and asks you on Slack when a decision is yours. You answer from your phone. **orchplay** is the free,
+open-source tool that does this on Linux, made by [StillCuriousCat](/).
 
 [Get orchplay on GitHub](https://github.com/stillcuriouscat/orchplay){: .btn .btn--primary}
 [Install it](https://github.com/stillcuriouscat/orchplay#install){: .btn .btn--inverse}
@@ -55,6 +55,28 @@ This command starts a new agent on a project:
   --project ~/code/app --name app-fix \
   --prompt "Fix the failing login test"
 ```
+
+## Which tool should I use to run several coding agents?
+
+| Tool | Who manages the agents | Where it runs | When you are away | Agents | Price |
+|---|---|---|---|---|---|
+| **orchplay** | One agent, a Claude Code or a Codex | A terminal on Linux, inside Herdr | Questions come to Slack; you answer there | Claude Code, Codex, omp | Free, MIT |
+| [Orchestrator.inc](https://orchestrator.inc) (was Agent Orchestrator) | A main agent plans and hands out the work | Desktop app for macOS, Windows, Linux | Its iPhone and Android app: push and reply | More than 35 | Free on your machine; cloud from $20 a month |
+| [Cezar](https://cezar.run) | You, or a "Manager" agent you chat with | Web page or desktop app, on your computer or a server | Phone browser, or its app; notifications on Android, not yet on iPhone | Claude Code, Codex, OpenCode and 8 more | Free, MIT |
+| [Ordewell](https://ordewell.ai) | A planner splits your goal into tasks; you run the plan | Desktop app, terminal, VS Code | Its iPhone app, not in the App Store yet | Claude Code, Codex and 12 more | Free, Apache-2.0 |
+| [T3 Code](https://t3.codes) | You; an agent can also hand work to others | Desktop, web, iPhone, Android | Its phone app; alerts need a free T3 Connect sign-in | Claude Code, Codex and more | Free, MIT |
+| [Agent view](https://code.claude.com/docs/en/agent-view) in Claude Code | You | `claude agents`, in a terminal | Its page does not mention a phone; Claude Code's [Remote Control](https://code.claude.com/docs/en/remote-control) does this | Claude Code | Comes with Claude Code |
+| [tmux](https://github.com/tmux/tmux/wiki) | You | Any terminal | You connect to the computer and look | Any program | Free |
+
+Pick by what you want:
+
+- **A desktop app, also on macOS or Windows:** Orchestrator.inc. It follows each change until it is ready to merge.
+- **A web page on your own server, with workflows:** Cezar.
+- **A plan you can edit before any agent starts:** Ordewell.
+- **A phone app where you drive each agent yourself:** T3 Code.
+- **Only Claude Code, nothing to install:** agent view.
+- **Only terminals that stay open:** tmux.
+- **A terminal on Linux, one agent that does the managing, and its questions in Slack:** orchplay.
 
 ## How can a coding agent ask me a question on Slack?
 

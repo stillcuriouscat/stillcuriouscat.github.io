@@ -1,7 +1,7 @@
 ---
 layout: single
-title: "orchplay：让一个 agent 替你管其他编程 agent"
-description: "orchplay 是 StillCuriousCat 做的免费开源工具，在 Linux 上运行。一个 Claude Code 或 Codex agent 管你的其他 AI 编程 agent，该你决定的事在 Slack 上问你。"
+title: "orchplay：同时开好几个 Claude Code 和 Codex，让一个 agent 替你管"
+description: "同时开好几个 Claude Code 和 Codex，让一个 agent 替你管，该你决定的事在 Slack 上问你。orchplay 免费开源，在 Linux 上运行。"
 permalink: /zh/orchplay/
 header:
   og_image: /assets/images/orchplay-demo.jpg
@@ -10,7 +10,7 @@ en: /orchplay/
 
 {% include zh-nav.html %}
 
-**orchplay** 是 [StillCuriousCat](/zh/) 做的免费开源工具：让一个 AI agent 管你的 AI 编程 agent。编程 agent 是会写代码的 AI 程序，比如 Claude Code 和 Codex。总管自己也是一个 agent：派活，检查做完的活，该你决定的事在 Slack 上问你。
+**同时开好几个 Claude Code 和 Codex，让一个 agent 替你管。** 这个 agent 派活，检查做完的活，该你决定的事在 Slack 上问你，你用手机回就行。**orchplay** 就是做这件事的工具，在 Linux 上运行，免费开源，是 [StillCuriousCat](/zh/) 做的。
 
 [在 GitHub 上看 orchplay](https://github.com/stillcuriouscat/orchplay){: .btn .btn--primary}
 [安装](https://github.com/stillcuriouscat/orchplay#install){: .btn .btn--inverse}
@@ -47,6 +47,28 @@ orchplay 把这个 agent 叫作**总管**（orchestrator）。总管可以是一
   --project ~/code/app --name app-fix \
   --prompt "Fix the failing login test"
 ```
+
+## 同时开好几个编程 agent，该用哪个工具？
+
+| 工具 | 谁来管这些 agent | 在哪里用 | 人不在电脑前 | 能用哪些 agent | 要不要钱 |
+|---|---|---|---|---|---|
+| **orchplay** | 一个 agent 替你管，可以是 Claude Code，也可以是 Codex | Linux 的终端，要装 Herdr | 问题发到 Slack，在 Slack 里回 | Claude Code、Codex、omp | 免费，MIT 许可证 |
+| [Orchestrator.inc](https://orchestrator.inc)（原名 Agent Orchestrator） | 一个主 agent 拆活、派活 | macOS、Windows、Linux 的桌面软件 | 它的 iPhone 和安卓应用：有提醒，能回话 | 35 种以上 | 在自己电脑上免费；用它的云，每月 20 美元起 |
+| [Cezar](https://cezar.run) | 你自己，或者一个叫 Manager 的 agent，你跟它聊天 | 网页或桌面软件，装在自己电脑或服务器上 | 手机浏览器，或它的手机应用；安卓有通知，iPhone 还没有 | Claude Code、Codex、OpenCode 等 11 种 | 免费，MIT |
+| [Ordewell](https://ordewell.ai) | 一个负责做计划的 agent 把目标拆成任务，你来开始执行 | 桌面软件、终端、VS Code | 它的 iPhone 应用，还没上架 | Claude Code、Codex 等 14 种 | 免费，Apache-2.0 |
+| [T3 Code](https://t3.codes) | 你自己；一个 agent 也能把活分给别的 agent | 电脑、网页、iPhone、安卓 | 它的手机应用；要收提醒，得登录免费的 T3 Connect | Claude Code、Codex 等 | 免费，MIT |
+| Claude Code 自带的 [agent view](https://code.claude.com/docs/en/agent-view) | 你自己 | 终端里敲 `claude agents` | 它的说明没提手机；Claude Code 的 [Remote Control](https://code.claude.com/docs/en/remote-control) 能用手机 | Claude Code | Claude Code 自带 |
+| [tmux](https://github.com/tmux/tmux/wiki) | 你自己 | 任何终端 | 你自己连回那台电脑看 | 任何程序 | 免费 |
+
+按你要什么来挑：
+
+- **想要桌面软件，或者用 macOS、Windows：** Orchestrator.inc。它会一直盯到代码可以合并。
+- **想要一个装在自己服务器上的网页，还能排流程：** Cezar。
+- **想在 agent 开工前先看计划、改计划：** Ordewell。
+- **想在手机应用里亲自指挥每个 agent：** T3 Code。
+- **只用 Claude Code，不想装别的：** agent view。
+- **只想让终端窗口一直开着：** tmux。
+- **在 Linux 终端里干活，想让一个 agent 替你管，问题发到 Slack：** orchplay。
 
 ## 编程 agent 怎么在 Slack 上问我问题？
 
