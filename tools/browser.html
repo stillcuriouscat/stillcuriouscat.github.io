@@ -1,21 +1,26 @@
 ---
 layout: single
-title: "Let an agent use the web"
-description: "An agent can only read text and type commands. To look things up on sites, fill in forms, download files or check a page you have just built, it needs a browser."
+title: "Browser tools for Claude Code and Codex: Playwright MCP, Chrome DevTools MCP and 9 more compared"
+description: "To let an agent use sites you are logged in to, use OpenCLI or BrowserSkill: both work in your own browser. To let Claude Code or Codex open pages, click and fill in forms, use Playwright CLI, Playwright MCP or agent-browser. Microsoft says Playwright CLI uses fewer tokens than Playwright MCP. To find out why a page is slow or broken, use Chrome DevTools MCP. To give a task in one sentence and let an AI do it, use Browser Use or Skyvern. To build it into your own program, use Stagehand."
 permalink: /tools/browser/
 zh: /zh/tools/browser/
+last_modified_at: 2026-12-27
+classes: tool-page
 ---
 {% raw %}
+<p class="tool-foot">Updated 2026-12-27</p>
+<p>To let an agent use sites you are logged in to, use OpenCLI or BrowserSkill: both work in your own browser. To let Claude Code or Codex open pages, click and fill in forms, use Playwright CLI, Playwright MCP or agent-browser. Microsoft says Playwright CLI uses fewer tokens than Playwright MCP. To find out why a page is slow or broken, use Chrome DevTools MCP. To give a task in one sentence and let an AI do it, use Browser Use or Skyvern. To build it into your own program, use Stagehand.</p>
 <p>An agent can only read text and type commands. To look things up on sites, fill in forms, download files or check a page you have just built, it needs a browser.</p>
 <p>The first thing to look at is <strong>whose browser the agent uses</strong>. If it must use accounts you are logged in to, pick a tool that connects to your own Chrome. If you would rather keep it away from them, pick one that opens a clean browser.</p>
 <p>Click a name to jump to that tool:</p>
 <ul><li>Uses your own browser, logged in: <a href="#opencli">OpenCLI</a>, <a href="#browserskill">BrowserSkill</a></li><li>Opens its own, or connects to one you have open: <a href="#agent-browser">agent-browser</a>, <a href="#browser-use">Browser Use</a>, <a href="#playwright-mcp">Playwright MCP</a>, <a href="#playwright-cli">Playwright CLI</a>, <a href="#chrome-devtools-mcp">Chrome DevTools MCP</a></li><li>Built into a program you write: <a href="#stagehand">Stagehand</a></li><li>Is a new browser itself: <a href="#ego-lite">ego lite</a> (shared with you), <a href="#lightpanda">Lightpanda</a> (no window, for programs)</li><li>Brings its own AI and takes a task in plain words: <a href="#browser-use">Browser Use</a>, <a href="#skyvern">Skyvern</a></li></ul>
 <details class="tool-terms"><summary>Words you will meet in the tables</summary><ul><li><strong>agent</strong>: an AI that does the work itself, such as Claude Code or Codex.</li><li><strong>command line</strong>: the agent uses the tool by typing a command.</li><li><strong>MCP</strong>: a common way to plug tools into an AI. Once added, the agent has new tools to use.</li><li><strong>skill</strong>: a guide written for an agent. The agent reads it and knows how to use the tool.</li><li><strong>SDK</strong>: a kit for programmers. You write a program that calls the tool.</li><li><strong>token</strong>: a small piece of text that an AI reads or writes. More tokens cost more money.</li><li><strong>HTML</strong>: the code behind a web page. A browser reads it to show the page.</li><li><strong>Markdown</strong>: plain text with simple marks for headings, lists and links. Easy to read for people and AI.</li><li><strong>JSON</strong>: a data format made for programs to read.</li><li><strong>pull request</strong>: a request to add your code changes to a project. Someone checks them first.</li><li><strong>virtual machine</strong>: a separate computer that runs inside your computer.</li><li><strong>WSL2</strong>: a Microsoft tool that lets Windows run Linux programs.</li></ul></details>
+
 <table class="tools">
 <thead><tr><th scope="col" class="tool">Tool</th><th scope="col" class="what">What it does</th><th scope="col" class="differs">How it differs from the others here</th><th scope="col" class="agent_use">How an agent uses it</th><th scope="col" class="price">Price and licence</th><th scope="col" class="systems">Runs on</th></tr></thead>
 <tbody>
 <tr id="agent-browser">
-<th scope="row"><a href="https://agent-browser.dev">agent-browser</a><small>56,853 stars<br>updated 2026-12-26</small></th>
+<th scope="row"><a href="https://agent-browser.dev">agent-browser</a><small>56,869 stars<br>updated 2026-12-26</small></th>
 <td class="what" data-label="What it does">A command-line program. The agent types one command and the browser does one step: open a page, click, fill in a form.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>The page comes back as short text in which every element has a number, and the agent clicks by number.</li><li>Every session has a browser of its own, so several agents can work at once.</li><li>It uses a Chrome of its own by default, and can attach to one you have open.</li><li>A click on something hidden or covered fails; it is not reported as done.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Command line, MCP, skills</td>
@@ -23,7 +28,7 @@ zh: /zh/tools/browser/
 <td class="systems" data-label="Runs on">macOS, Linux, Windows. It downloads a Chrome the first time</td>
 </tr>
 <tr id="browser-use">
-<th scope="row"><a href="https://browser-use.com">Browser Use</a><small>124,376 stars<br>updated 2026-12-26</small></th>
+<th scope="row"><a href="https://browser-use.com">Browser Use</a><small>124,405 stars<br>updated 2026-12-26</small></th>
 <td class="what" data-label="What it does">Give it a task in one sentence, such as “book the earliest driving test”, and an AI does it in a browser.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>It has an agent of its own, which needs a model. A coding agent you already have can also drive it by command.</li><li>The AI writes Python that drives the browser, instead of clicking one thing at a time.</li><li>It starts a clean browser, or uses the Chrome you have open with your logins.</li><li>Its paid cloud browsers solve captchas by themselves.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Command line, MCP, Python library</td>
@@ -31,7 +36,7 @@ zh: /zh/tools/browser/
 <td class="systems" data-label="Runs on">Needs Python 3.11 or newer</td>
 </tr>
 <tr id="browserskill">
-<th scope="row"><a href="https://github.com/Tencent/BrowserSkill">BrowserSkill</a><small>11,238 stars<br>updated 2026-12-24</small></th>
+<th scope="row"><a href="https://github.com/Tencent/BrowserSkill">BrowserSkill</a><small>11,242 stars<br>updated 2026-12-24</small></th>
 <td class="what" data-label="What it does">By Tencent. It lets an agent use your everyday browser with its logins.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>It supports Chrome, Edge and Firefox.</li><li>The agent works in a separate window that you can see, and can ask you to handle a login or a check.</li><li>It captures requests and errors to debug a site, and can record the work as a video.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Command line plus a browser extension</td>
@@ -39,7 +44,7 @@ zh: /zh/tools/browser/
 <td class="systems" data-label="Runs on">macOS, Linux, Windows</td>
 </tr>
 <tr id="chrome-devtools-mcp">
-<th scope="row"><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">Chrome DevTools MCP</a><small>64,757 stars<br>updated 2026-12-25</small></th>
+<th scope="row"><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">Chrome DevTools MCP</a><small>64,777 stars<br>updated 2026-12-25</small></th>
 <td class="what" data-label="What it does">By Google's Chrome team. It gives an agent Chrome's developer tools, to find out why a page is slow or broken.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>It records how a page loads and finds what makes it slow.</li><li>It runs Lighthouse audits for speed, search engines and accessibility.</li><li>It starts a Chrome or connects to one that is open. Only Chrome is officially supported.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">MCP, command line, skills</td>
@@ -47,7 +52,7 @@ zh: /zh/tools/browser/
 <td class="systems" data-label="Runs on">Needs Node.js and Chrome</td>
 </tr>
 <tr id="ego-lite">
-<th scope="row"><a href="https://lite.ego.app">ego lite</a><small>29,854 stars<br>updated 2026-12-26</small></th>
+<th scope="row"><a href="https://lite.ego.app">ego lite</a><small>29,883 stars<br>updated 2026-12-26</small></th>
 <td class="what" data-label="What it does">A browser that a person and their agents share: you browse while they work beside you.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>It is a browser itself; tools such as agent-browser and Browser Use need a separate one to drive.</li><li>Each agent gets a Space of its own, so several work at once without taking your window.</li><li>Agents can use your logins in that browser.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Skill, command line</td>
@@ -55,7 +60,7 @@ zh: /zh/tools/browser/
 <td class="systems" data-label="Runs on">macOS and Windows; not yet Linux</td>
 </tr>
 <tr id="lightpanda">
-<th scope="row"><a href="https://lightpanda.io">Lightpanda</a><small>43,872 stars<br>updated 2026-12-26</small></th>
+<th scope="row"><a href="https://lightpanda.io">Lightpanda</a><small>43,877 stars<br>updated 2026-12-26</small></th>
 <td class="what" data-label="What it does">A browser without a window, written from scratch for agents and programs.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>It is not made from Chrome but is a new engine. Its makers claim 16 times less memory and 9 times the speed.</li><li>What an agent did can be saved as a script and replayed without a model.</li><li>Programs written for Puppeteer can drive it.</li><li>A bot-check page is reported as an error, not handed over as content.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">MCP, command line, skill, or Puppeteer</td>
@@ -63,7 +68,7 @@ zh: /zh/tools/browser/
 <td class="systems" data-label="Runs on">macOS, Linux; Windows through WSL2</td>
 </tr>
 <tr id="opencli">
-<th scope="row"><a href="https://opencli.info">OpenCLI</a><small>33,819 stars<br>updated 2026-12-23</small></th>
+<th scope="row"><a href="https://opencli.info">OpenCLI</a><small>33,831 stars<br>updated 2026-12-23</small></th>
 <td class="what" data-label="What it does">Turns well-known sites into ready-made commands, and lets an agent use the Chrome you are logged in to.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>It ships ready-made commands for over 170 sites, so the agent need not look for the buttons each time.</li><li>It uses your own Chrome and its logins; cookies are not exported.</li><li>It has no model of its own and adds no token cost.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Command line, skills</td>
@@ -71,7 +76,7 @@ zh: /zh/tools/browser/
 <td class="systems" data-label="Runs on">Needs Node.js 20.18.1 or newer and a browser extension</td>
 </tr>
 <tr id="playwright-cli">
-<th scope="row"><a href="https://github.com/microsoft/playwright-cli">Playwright CLI</a><small>16,218 stars<br>updated 2026-12-21</small></th>
+<th scope="row"><a href="https://github.com/microsoft/playwright-cli">Playwright CLI</a><small>16,224 stars<br>updated 2026-12-21</small></th>
 <td class="what" data-label="What it does">A command-line program by Microsoft. It does what Playwright MCP does, but the agent types commands.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>Microsoft says commands use fewer tokens than MCP, while MCP suits work that keeps state and studies one page for long.</li><li>A dashboard shows a person every open browser and lets them take over.</li><li>It can fake a site's answers, which helps to test your own pages.</li><li>A browser without a window closes itself after an hour without commands.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Command line, skills</td>
@@ -79,7 +84,7 @@ zh: /zh/tools/browser/
 <td class="systems" data-label="Runs on">Needs Node.js 20 or newer</td>
 </tr>
 <tr id="playwright-mcp">
-<th scope="row"><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a><small>41,478 stars<br>updated 2026-12-26</small></th>
+<th scope="row"><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a><small>41,487 stars<br>updated 2026-12-26</small></th>
 <td class="what" data-label="What it does">An MCP server by Microsoft that gives an agent tools to open pages, click and type.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>Microsoft itself says a coding agent may do better with Playwright CLI, because commands use fewer tokens.</li><li>It remembers logins by default, but one saved profile serves one browser at a time; more at once need an extra setting.</li><li>It can record what a person does in the browser as Playwright code.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">MCP</td>
@@ -87,7 +92,7 @@ zh: /zh/tools/browser/
 <td class="systems" data-label="Runs on">Needs Node.js 20 or newer</td>
 </tr>
 <tr id="skyvern">
-<th scope="row"><a href="https://www.skyvern.com">Skyvern</a><small>23,758 stars<br>updated 2026-12-26</small></th>
+<th scope="row"><a href="https://www.skyvern.com">Skyvern</a><small>23,759 stars<br>updated 2026-12-26</small></th>
 <td class="what" data-label="What it does">An AI looks at the page and does repeated work in the browser by itself.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>It reads pages with a vision model, because scripts tied to fixed places break when a site changes.</li><li>Tasks can be chained into a workflow.</li><li>It brings its own AI; to run it yourself you need a model key.</li><li>It can take passwords from Bitwarden.</li><li>Its cloud version gets past bot checks and captchas; that part is not open source.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">SDK, MCP</td>
@@ -95,7 +100,7 @@ zh: /zh/tools/browser/
 <td class="systems" data-label="Runs on">macOS, Linux, Windows; needs Python 3.11 to 3.13</td>
 </tr>
 <tr id="stagehand">
-<th scope="row"><a href="https://stagehand.dev">Stagehand</a><small>26,423 stars<br>updated 2026-12-24</small></th>
+<th scope="row"><a href="https://stagehand.dev">Stagehand</a><small>26,422 stars<br>updated 2026-12-24</small></th>
 <td class="what" data-label="What it does">A kit for programmers. Your program says “find the email input” and an AI finds it on the page.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>One program can mix fixed steps with steps that an AI works out.</li><li>The AI only finds the input box; the program fills in the password, so the model never sees it.</li><li>The same program runs on your computer or on Browserbase's cloud browsers.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">SDK (TypeScript, Python, Go), command line, MCP, skill</td>
@@ -105,5 +110,5 @@ zh: /zh/tools/browser/
 </tbody>
 </table>
 <p class="tool-foot"><a href="/tools/browser.json">Data for agents (JSON)</a></p>
-<p><a href="/tools/">See all 5 classes of tools</a></p>
+<p><a href="/tools/">See all 6 classes of tools</a></p>
 {% endraw %}

@@ -1,11 +1,12 @@
 {
+ "updated": "2026-12-27",
  "title": {
-  "zh": "一个人管很多个 agent",
-  "en": "One person, many agents"
+  "zh": "同时开好几个 Claude Code、Codex，用什么工具管理：Orca、T3 Code 等 11 个对比",
+  "en": "Tools to manage several Claude Code and Codex sessions at once: Orca, T3 Code and 9 more compared"
  },
  "intro": {
-  "zh": "同时开着五六个 agent 时，最头疼的是不知道哪个做完了、哪个停在那里等你回话。这类工具把所有 agent 放在一个地方，哪个在等你，一眼看得出来。\n\n挑的时候先看两点：**你想在哪里管**（终端、桌面软件、手机、Slack）；**活由谁来分**（你自己一个一个派，还是交给一个领头的 agent 去拆、去派）。",
-  "en": "With five or six agents open, the hard part is knowing which has finished and which is waiting for you. These tools put them all in one place and show who needs an answer.\n\nLook at two things: **where you want to manage them** (terminal, desktop app, phone, Slack), and **who hands out the work** (you, one by one, or a lead agent that splits it)."
+  "zh": "想在终端里看哪个 agent 在等你，用 Herdr；用 Mac 的话，也可以用 cmux。想在电脑和手机上都能管，用 Orca、T3 Code 或 Paseo。人在外面，想用手机接着指挥电脑上的 Claude Code、Codex，用 Happy。想让一个领头的 agent 去拆活、派活，用 Orca、Orchestrator.inc、Gas Town 或 OrchPlay。想在 Slack 里回答 agent 的问题，用 OrchPlay（我们自己做的）。Orca 也能在 Slack 里派活。\n\n同时开着五六个 agent 时，最头疼的是不知道哪个做完了、哪个停在那里等你回话。这类工具把所有 agent 放在一个地方，哪个在等你，一眼看得出来。\n\n挑的时候先看两点：**你想在哪里管**（终端、桌面软件、手机、Slack）；**活由谁来分**（你自己一个一个派，还是交给一个领头的 agent 去拆、去派）。",
+  "en": "To see in the terminal which agent is waiting for you, use Herdr, or cmux on a Mac. To manage your agents from both a computer and a phone, use Orca, T3 Code or Paseo. To go on with Claude Code or Codex from your phone when you are away, use Happy. To let one lead agent split the work and hand it to the others, use Orca, Orchestrator.inc, Gas Town or OrchPlay. To answer your agents' questions in Slack, use OrchPlay (made by us). Orca can take tasks from Slack too.\n\nWith five or six agents open, the hard part is knowing which has finished and which is waiting for you. These tools put them all in one place and show who needs an answer.\n\nLook at two things: **where you want to manage them** (terminal, desktop app, phone, Slack), and **who hands out the work** (you, one by one, or a lead agent that splits it)."
  },
  "groups": [
   {
@@ -29,7 +30,7 @@
    "en": "A lead agent splits the work and hands it out: OrchPlay, Orca, Orchestrator.inc, Gas Town"
   }
  ],
- "read_from_github": "2026-12-26",
+ "read_from_github": "2026-12-27",
  "tools": [
   {
    "name": "cmux",
@@ -169,7 +170,7 @@
     "license": "NOASSERTION",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 29328
+    "stars": 29330
    }
   },
   {
@@ -376,7 +377,7 @@
     "license": "MIT",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 25201
+    "stars": 25204
    }
   },
   {
@@ -477,7 +478,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-05",
     "read": "2026-12-26",
-    "stars": 56516
+    "stars": 56542
    }
   },
   {
@@ -584,7 +585,7 @@
     "license": "MIT",
     "pushed": "2026-12-25",
     "read": "2026-12-26",
-    "stars": 2245
+    "stars": 2246
    }
   },
   {
@@ -709,7 +710,7 @@
     "license": "MIT",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 214130
+    "stars": 214818
    }
   },
   {
@@ -846,7 +847,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 16206
+    "stars": 16212
    }
   },
   {
@@ -1101,7 +1102,7 @@
     "license": "NOASSERTION",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 28937
+    "stars": 28957
    }
   },
   {
@@ -1225,7 +1226,7 @@
     "license": "MIT",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 112666
+    "stars": 112983
    }
   },
   {
@@ -1340,7 +1341,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-05",
     "read": "2026-12-26",
-    "stars": 29082
+    "stars": 29081
    }
   }
  ]

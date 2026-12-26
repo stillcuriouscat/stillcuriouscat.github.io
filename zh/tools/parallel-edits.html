@@ -1,19 +1,24 @@
 ---
 layout: single
-title: "几个 agent 同时改一个项目，互不打架"
-description: "两个 agent 在同一个文件夹里改代码，一个会盖掉另一个写的东西。最常见的办法是给每个 agent 一份单独的项目文件夹，改完再合到一起。这种文件夹在 git 里叫 worktree。"
+title: "几个 Claude Code、Codex 同时改一个项目，怎么不冲突：Worktrunk、Claude Squad 等 11 个对比"
+description: "最常见的办法是给每个 agent 一份单独的项目文件夹，在 git 里叫 worktree。只用 Claude Code 的话，启动时加上 --worktree 就行，不用另外装东西。想用几条短命令来开文件夹、合并、删掉，用 Worktrunk。想在终端里连 agent 一起启动，用 Claude Squad、workmux 或 dmux。想用桌面软件，用 Paradev、Emdash Classic 或 Parallel Code。不想复制项目，用 GitButler，几个 agent 在同一个文件夹里改，改动会分到不同的分支上。"
 permalink: /zh/tools/parallel-edits/
 en: /tools/parallel-edits/
+last_modified_at: 2026-12-27
+classes: tool-page
 noindex: false
 sitemap: true
 ---
 {% include zh-nav.html %}
 {% raw %}
+<p class="tool-foot">更新于 2026-12-27</p>
+<p>最常见的办法是给每个 agent 一份单独的项目文件夹，在 git 里叫 worktree。只用 Claude Code 的话，启动时加上 --worktree 就行，不用另外装东西。想用几条短命令来开文件夹、合并、删掉，用 Worktrunk。想在终端里连 agent 一起启动，用 Claude Squad、workmux 或 dmux。想用桌面软件，用 Paradev、Emdash Classic 或 Parallel Code。不想复制项目，用 GitButler，几个 agent 在同一个文件夹里改，改动会分到不同的分支上。</p>
 <p>两个 agent 在同一个文件夹里改代码，一个会盖掉另一个写的东西。最常见的办法是给每个 agent 一份单独的项目文件夹，改完再合到一起。这种文件夹在 git 里叫 worktree。</p>
 <p>挑的时候先看两点：<strong>新文件夹能不能马上开工</strong>（依赖包、.env 会不会一起带过去）；<strong>改完怎么合回来</strong>（一条命令、点按钮，还是走合并请求）。“一个人管很多个 agent”那一类里的 Orca、Paseo、T3 Code、Orchestrator.inc 等，也会给每个 agent 单独的文件夹。</p>
 <p>想看哪个工具，点名字就能跳过去：</p>
 <ul><li>只管文件夹，agent 你自己启动：<a href="#worktrunk">Worktrunk</a>、<a href="#treehouse">Treehouse</a></li><li>在终端里，连 agent 一起启动：<a href="#workmux">workmux</a>、<a href="#claude-squad">Claude Squad</a>、<a href="#dmux">dmux</a>，还有 <a href="#claude-code-worktree">Claude Code 自带的 --worktree</a></li><li>桌面软件，连 agent 一起启动：<a href="#paradev">Paradev</a>、<a href="#emdash">Emdash Classic</a>、<a href="#parallel-code">Parallel Code</a></li><li>不复制项目，几个 agent 在同一个文件夹里改：<a href="#gitbutler">GitButler</a>、<a href="#mcp-agent-mail">MCP Agent Mail</a></li></ul>
 <details class="tool-terms"><summary>表里常出现的几个词</summary><ul><li><strong>agent</strong>：能自己动手干活的 AI，比如 Claude Code、Codex。</li><li><strong>命令行</strong>：agent 打一条命令就能用。</li><li><strong>MCP</strong>：给 AI 接工具的一种通用接口，装上以后，agent 会多出一组新工具。</li><li><strong>skill</strong>：一份写给 agent 看的说明书，agent 读了就知道怎么用这个工具。</li><li><strong>开发包</strong>：给程序员的，要自己写程序来调用。</li><li><strong>token</strong>：AI 读和写的字数，用得越多越花钱。</li><li><strong>HTML</strong>：网页背后的代码，浏览器靠它显示网页。</li><li><strong>Markdown</strong>：一种纯文字，用简单的符号标出标题、列表和链接，人和 AI 都好读。</li><li><strong>JSON</strong>：一种给程序读的数据格式。</li><li><strong>合并请求（pull request）</strong>：把改好的代码交上去，等人看过、同意了，再并进项目里。</li><li><strong>虚拟机</strong>：在一台电脑里再开出一台隔开的电脑。</li><li><strong>WSL2</strong>：微软做的，让 Windows 能跑 Linux 程序。</li></ul></details>
+
 <table class="tools">
 <thead><tr><th scope="col" class="tool">工具</th><th scope="col" class="what">做什么</th><th scope="col" class="differs">跟表里别的比，不一样在哪</th><th scope="col" class="agent_use">agent 怎么用</th><th scope="col" class="price">要不要钱、开不开源</th><th scope="col" class="systems">在什么系统上跑</th></tr></thead>
 <tbody>
@@ -26,7 +31,7 @@ sitemap: true
 <td class="systems" data-label="在什么系统上跑">macOS、Linux、Windows</td>
 </tr>
 <tr id="claude-squad">
-<th scope="row"><a href="https://github.com/smtg-ai/claude-squad">Claude Squad</a><small>9,024 星<br>2026-11-13 更新</small></th>
+<th scope="row"><a href="https://github.com/smtg-ai/claude-squad">Claude Squad</a><small>9,025 星<br>2026-11-13 更新</small></th>
 <td class="what" data-label="做什么">终端里的程序，一个窗口管好几个 agent，每个 agent 在自己的一份文件夹里干活。</td>
 <td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>按一个键就能做一件事：提交并传到 GitHub，暂停一个 agent，或者删掉一个 agent。</li><li>先看 agent 改了什么，再决定要不要这些改动。</li><li>默认用 Claude Code，也能换成 Codex、Gemini、Aider。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">说明书没写</td>
@@ -34,7 +39,7 @@ sitemap: true
 <td class="systems" data-label="在什么系统上跑">要先装 tmux 和 gh（GitHub 的命令行）</td>
 </tr>
 <tr id="dmux">
-<th scope="row"><a href="https://dmux.ai">dmux</a><small>1,837 星<br>2026-08-16 更新</small></th>
+<th scope="row"><a href="https://dmux.ai">dmux</a><small>1,836 星<br>2026-08-16 更新</small></th>
 <td class="what" data-label="做什么">终端里的程序。按 n 写一句要做什么，程序就开好文件夹和分支，把 agent 叫起来。</td>
 <td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>同一件事可以一次叫好几个 agent 来做。</li><li>在菜单里点一下“合并”，提交、合并、清理一次做完。</li><li>可以另接一个模型，替你给任务起名、写小结，不接也能用。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">HTTP API，只在本机用</td>
@@ -108,5 +113,5 @@ sitemap: true
 </tbody>
 </table>
 <p class="tool-foot"><a href="/tools/parallel-edits.json">给 agent 用的数据（JSON）</a></p>
-<p><a href="/zh/tools/">看全部 5 类工具</a></p>
+<p><a href="/zh/tools/">看全部 6 类工具</a></p>
 {% endraw %}

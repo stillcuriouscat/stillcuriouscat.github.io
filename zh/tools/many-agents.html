@@ -1,19 +1,24 @@
 ---
 layout: single
-title: "一个人管很多个 agent"
-description: "同时开着五六个 agent 时，最头疼的是不知道哪个做完了、哪个停在那里等你回话。这类工具把所有 agent 放在一个地方，哪个在等你，一眼看得出来。"
+title: "同时开好几个 Claude Code、Codex，用什么工具管理：Orca、T3 Code 等 11 个对比"
+description: "想在终端里看哪个 agent 在等你，用 Herdr；用 Mac 的话，也可以用 cmux。想在电脑和手机上都能管，用 Orca、T3 Code 或 Paseo。人在外面，想用手机接着指挥电脑上的 Claude Code、Codex，用 Happy。想让一个领头的 agent 去拆活、派活，用 Orca、Orchestrator.inc、Gas Town 或 OrchPlay。想在 Slack 里回答 agent 的问题，用 OrchPlay（我们自己做的）。Orca 也能在 Slack 里派活。"
 permalink: /zh/tools/many-agents/
 en: /tools/many-agents/
+last_modified_at: 2026-12-27
+classes: tool-page
 noindex: false
 sitemap: true
 ---
 {% include zh-nav.html %}
 {% raw %}
+<p class="tool-foot">更新于 2026-12-27</p>
+<p>想在终端里看哪个 agent 在等你，用 Herdr；用 Mac 的话，也可以用 cmux。想在电脑和手机上都能管，用 Orca、T3 Code 或 Paseo。人在外面，想用手机接着指挥电脑上的 Claude Code、Codex，用 Happy。想让一个领头的 agent 去拆活、派活，用 Orca、Orchestrator.inc、Gas Town 或 OrchPlay。想在 Slack 里回答 agent 的问题，用 OrchPlay（我们自己做的）。Orca 也能在 Slack 里派活。</p>
 <p>同时开着五六个 agent 时，最头疼的是不知道哪个做完了、哪个停在那里等你回话。这类工具把所有 agent 放在一个地方，哪个在等你，一眼看得出来。</p>
 <p>挑的时候先看两点：<strong>你想在哪里管</strong>（终端、桌面软件、手机、Slack）；<strong>活由谁来分</strong>（你自己一个一个派，还是交给一个领头的 agent 去拆、去派）。</p>
 <p>想看哪个工具，点名字就能跳过去：</p>
 <ul><li>在终端里管：<a href="#herdr">Herdr</a>、<a href="#cmux">cmux</a>（只有 Mac）、<a href="#gas-town">Gas Town</a></li><li>用桌面软件管：<a href="#orca">Orca</a>、<a href="#t3-code">T3 Code</a>、<a href="#agent-orchestrator">Orchestrator.inc</a>、<a href="#paseo">Paseo</a>、<a href="#happy">Happy</a>、<a href="#nimbalyst">Nimbalyst</a></li><li>用网页管：<a href="#vibe-kanban">Vibe Kanban</a>（背后的公司已经关门）、<a href="#t3-code">T3 Code</a>、<a href="#paseo">Paseo</a></li><li>在 Slack 里管：<a href="#orchplay">OrchPlay</a>、<a href="#orca">Orca</a></li><li>有一个领头的 agent 替你拆活、派活：<a href="#orchplay">OrchPlay</a>、<a href="#orca">Orca</a>、<a href="#agent-orchestrator">Orchestrator.inc</a>、<a href="#gas-town">Gas Town</a></li></ul>
 <details class="tool-terms"><summary>表里常出现的几个词</summary><ul><li><strong>agent</strong>：能自己动手干活的 AI，比如 Claude Code、Codex。</li><li><strong>命令行</strong>：agent 打一条命令就能用。</li><li><strong>MCP</strong>：给 AI 接工具的一种通用接口，装上以后，agent 会多出一组新工具。</li><li><strong>skill</strong>：一份写给 agent 看的说明书，agent 读了就知道怎么用这个工具。</li><li><strong>开发包</strong>：给程序员的，要自己写程序来调用。</li><li><strong>token</strong>：AI 读和写的字数，用得越多越花钱。</li><li><strong>HTML</strong>：网页背后的代码，浏览器靠它显示网页。</li><li><strong>Markdown</strong>：一种纯文字，用简单的符号标出标题、列表和链接，人和 AI 都好读。</li><li><strong>JSON</strong>：一种给程序读的数据格式。</li><li><strong>合并请求（pull request）</strong>：把改好的代码交上去，等人看过、同意了，再并进项目里。</li><li><strong>虚拟机</strong>：在一台电脑里再开出一台隔开的电脑。</li><li><strong>WSL2</strong>：微软做的，让 Windows 能跑 Linux 程序。</li></ul></details>
+
 <table class="tools">
 <thead><tr><th scope="col" class="tool">工具</th><th scope="col" class="what">做什么</th><th scope="col" class="differs">跟表里别的比，不一样在哪</th><th scope="col" class="agent_use">agent 怎么用</th><th scope="col" class="price">要不要钱、开不开源</th><th scope="col" class="systems">在什么系统上跑</th></tr></thead>
 <tbody>
@@ -50,7 +55,7 @@ sitemap: true
 <td class="systems" data-label="在什么系统上跑">macOS、Linux、Windows</td>
 </tr>
 <tr id="nimbalyst">
-<th scope="row"><a href="https://nimbalyst.com">Nimbalyst</a><small>2,245 星<br>2026-12-25 更新</small></th>
+<th scope="row"><a href="https://nimbalyst.com">Nimbalyst</a><small>2,246 星<br>2026-12-25 更新</small></th>
 <td class="what" data-label="做什么">桌面软件。同时开几个 agent，人和 agent 一起改文档、图和代码。</td>
 <td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>agent 改了哪里，用红绿两色标在文档上，你一处一处点接受或者不要。</li><li>带一个任务表，agent 能自己加任务、改任务、做任务。</li><li>agent 在等你时，iPhone 会收到提醒。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">软件里的 agent 能用软件自带的 MCP 工具；说明书没写软件外面的 agent 怎么用</td>
@@ -58,7 +63,7 @@ sitemap: true
 <td class="systems" data-label="在什么系统上跑">macOS 13 以上、Linux、Windows；手机版只有 iOS</td>
 </tr>
 <tr id="orca">
-<th scope="row"><a href="https://orca.dev">Orca</a><small>21.4 万星<br>2026-12-26 更新</small></th>
+<th scope="row"><a href="https://orca.dev">Orca</a><small>21.5 万星<br>2026-12-26 更新</small></th>
 <td class="what" data-label="做什么">桌面软件，同时开很多个 agent，也能在 Slack 里喊一个机器人去修 bug。</td>
 <td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>能在 Slack、Linear、GitHub 里直接派活，机器人做完会交回一个测试过的合并请求（pull request）。</li><li>可以把一件大事交给一个 agent，由这个 agent 拆开，再派给别的 agent。</li><li>agent 可以放在远程机器或者云上跑，笔记本合上也不停。</li><li>凡是能在终端里跑的 agent 都能用。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行</td>
@@ -108,5 +113,5 @@ sitemap: true
 </tbody>
 </table>
 <p class="tool-foot"><a href="/tools/many-agents.json">给 agent 用的数据（JSON）</a></p>
-<p><a href="/zh/tools/">看全部 5 类工具</a></p>
+<p><a href="/zh/tools/">看全部 6 类工具</a></p>
 {% endraw %}

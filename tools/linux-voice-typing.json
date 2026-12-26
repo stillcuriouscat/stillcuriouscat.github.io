@@ -1,0 +1,1747 @@
+{
+ "updated": "2026-12-27",
+ "title": {
+  "zh": "Linux 语音输入用哪个工具：VocoType-linux、Handy 等 11 个对比",
+  "en": "Voice typing and dictation software for Linux (speech to text): Handy, Vocalinux and 9 more compared"
+ },
+ "intro": {
+  "zh": "想说中文，或者说中文时夹着英文，用 VocoType-linux：中英文混着说也认得，不用显卡。桌面是 Wayland 的，可以用 Voxtype、hyprwhspr 或 Vocalinux。Linux、macOS、Windows 都要用，选 Handy、Hex 或 OpenWhispr。想装在输入法里，跟拼音一起用，选 VocoType-linux 或 Vinput。除了听写，还想让电脑念字、做翻译，用 Speech Note。只想要一条命令，好写进自己的脚本，用 nerd-dictation。VoType（我们自己做的）也认得中英文混着说的话，但只能在 X11 桌面上用。\n\n对着电脑说话，电脑把你的话变成字，打进你正在用的窗口。这里的工具都能在 Linux 上用。\n\n挑的时候先看两点：**会不会你说的那种话**（很多工具默认的模型只会英文和欧洲的语言，说中文要换模型）；**你的桌面是 Wayland 还是 X11**。这是 Linux 显示窗口的新旧两套办法，在终端里打 echo $XDG_SESSION_TYPE，就能看到你用的是哪一套。",
+  "en": "To speak Chinese, or Chinese with English words in it, use VocoType-linux: it understands the two mixed and needs no graphics card. On a Wayland desktop, use Voxtype, hyprwhspr or Vocalinux. If you want one tool for Linux, macOS and Windows, use Handy, Hex or OpenWhispr. To have it inside your input method, use VocoType-linux or Vinput. If the computer should also read text aloud and translate, use Speech Note. If you want a plain command for your own scripts, use nerd-dictation. VoType (made by us) also understands Chinese and English mixed, but it only works on X11 desktops.\n\nYou speak, and the computer types your words into the window you are in. All the tools here run on Linux.\n\nLook at two things: **whether it knows your language** (the default model of many tools knows only English and other European languages, so Chinese needs another model), and **whether your desktop is Wayland or X11**. These are the new and the old way in which Linux shows windows. Type echo $XDG_SESSION_TYPE in a terminal to see which one you have."
+ },
+ "groups": [
+  {
+   "zh": "写明了中英文能混着说：VocoType-linux、VoType",
+   "en": "Says that Chinese and English can be mixed: VocoType-linux, VoType"
+  },
+  {
+   "zh": "写明了能在 Wayland 桌面上用：Voxtype、hyprwhspr、Vocalinux、Hex、OpenWhispr、nerd-dictation、Speech Note、Handy（支持得不全）",
+   "en": "Says that it works on Wayland: Voxtype, hyprwhspr, Vocalinux, Hex, OpenWhispr, nerd-dictation, Speech Note, Handy (with limits)"
+  },
+  {
+   "zh": "Linux、macOS、Windows 都能用：Handy、Hex、OpenWhispr",
+   "en": "Runs on Linux, macOS and Windows: Handy, Hex, OpenWhispr"
+  },
+  {
+   "zh": "装在输入法里用：VocoType-linux、Vinput",
+   "en": "Lives in your input method: VocoType-linux, Vinput"
+  },
+  {
+   "zh": "也能念字、做翻译：Speech Note",
+   "en": "Also reads aloud and translates: Speech Note"
+  }
+ ],
+ "columns": [
+  {
+   "key": "chinese",
+   "zh": "能不能说中文",
+   "en": "Chinese"
+  },
+  {
+   "key": "mixed",
+   "zh": "中文英文能不能混着说",
+   "en": "Chinese and English mixed"
+  },
+  {
+   "key": "offline",
+   "zh": "要不要联网",
+   "en": "Needs the Internet"
+  },
+  {
+   "key": "wayland",
+   "zh": "Wayland 上能不能用",
+   "en": "Works on Wayland"
+  },
+  {
+   "key": "gpu",
+   "zh": "要不要显卡",
+   "en": "Needs a graphics card"
+  }
+ ],
+ "read_from_github": "2026-12-27",
+ "tools": [
+  {
+   "name": "Handy",
+   "category": "linux-voice-typing",
+   "url": "https://handy.computer",
+   "repo": "cjpais/Handy",
+   "pages": [
+    "https://github.com/cjpais/Handy",
+    "https://handy.computer",
+    "https://handy.computer/docs/models",
+    "https://handy.computer/docs/linux"
+   ],
+   "what": {
+    "zh": "按住快捷键说话，松开以后，字就出现在你正在用的输入框里。",
+    "en": "Hold a shortcut and speak. When you let go, the words appear in the text field you are in.",
+    "sources": [
+     {
+      "url": "https://github.com/cjpais/Handy",
+      "quote": "Press a shortcut, speak, and have your words appear in any text field."
+     },
+     {
+      "url": "https://github.com/cjpais/Handy",
+      "quote": "hold it to record and release to stop"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "Linux、macOS、Windows 都有，换电脑也能接着用。",
+     "en": "It runs on Linux, macOS and Windows, so you can use it on all your computers.",
+     "sources": [
+      {
+       "url": "https://github.com/cjpais/Handy",
+       "quote": "Works on Windows, macOS, and Linux"
+      }
+     ]
+    },
+    {
+     "zh": "带好几个识别模型，自己挑：Parakeet 快，Whisper 认得的语言多，有 99 种以上。",
+     "en": "It has several models to choose from: Parakeet is fast, and Whisper knows over 99 languages.",
+     "sources": [
+      {
+       "url": "https://handy.computer/docs/models",
+       "quote": "support 99+ languages and optional translation to English"
+      },
+      {
+       "url": "https://handy.computer/docs/models",
+       "quote": "It’s fast, accurate, and supports 25 languages."
+      }
+     ]
+    },
+    {
+     "zh": "字贴进去之前，可以先交给你自己写的脚本改一遍。",
+     "en": "Your own script can change the text before it is pasted.",
+     "sources": [
+      {
+       "url": "https://github.com/cjpais/Handy",
+       "quote": "Handy writes the text to its stdin, after any LLM post-processing, and pastes its stdout."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行",
+    "en": "Command line",
+    "sources": [
+     {
+      "url": "https://github.com/cjpais/Handy",
+      "quote": "Handy supports command-line flags for controlling a running instance and customizing startup behavior."
+     }
+    ]
+   },
+   "price": {
+    "zh": "免费",
+    "en": "Free",
+    "sources": [
+     {
+      "url": "https://github.com/cjpais/Handy",
+      "quote": "Accessibility tooling belongs in everyone's hands, not behind a paywall"
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "Linux、macOS、Windows",
+    "en": "Linux, macOS, Windows",
+    "sources": [
+     {
+      "url": "https://github.com/cjpais/Handy",
+      "quote": "Works on Windows, macOS, and Linux"
+     }
+    ]
+   },
+   "columns": {
+    "chinese": {
+     "zh": "能，要选 SenseVoice、Whisper 或 Cohere 的模型",
+     "en": "Yes, with the SenseVoice, Whisper or Cohere model",
+     "sources": [
+      {
+       "url": "https://handy.computer/docs/models",
+       "quote": "SenseVoice Supported Languages"
+      },
+      {
+       "url": "https://handy.computer/docs/models",
+       "quote": "Whisper Supported Languages"
+      },
+      {
+       "url": "https://handy.computer/docs/models",
+       "quote": "Cohere Transcribe Supported Languages"
+      },
+      {
+       "url": "https://handy.computer/docs/models",
+       "quote": "ChineseEnglishJapaneseKoreanCantonese"
+      },
+      {
+       "url": "https://handy.computer/docs/models",
+       "quote": "EnglishChinese (Simplified)Chinese (Traditional)"
+      },
+      {
+       "url": "https://handy.computer/docs/models",
+       "quote": "ArabicJapaneseChineseVietnameseKorean"
+      }
+     ]
+    },
+    "mixed": null,
+    "offline": {
+     "zh": "不用，在自己电脑上识别",
+     "en": "No, it runs on your own computer",
+     "sources": [
+      {
+       "url": "https://github.com/cjpais/Handy",
+       "quote": "This happens on your own computer without sending any information to the cloud."
+      }
+     ]
+    },
+    "wayland": {
+     "zh": "能用，但支持得不全：要另外装 ydotool 或 wtype，快捷键要自己在桌面设置里加",
+     "en": "Yes, with limits: install ydotool or wtype, and add the shortcut in your desktop's settings",
+     "sources": [
+      {
+       "url": "https://github.com/cjpais/Handy",
+       "quote": "Limited support for Wayland display server"
+      },
+      {
+       "url": "https://handy.computer/docs/linux",
+       "quote": "Instead, add a shortcut in your desktop’s settings that runs this command"
+      },
+      {
+       "url": "https://handy.computer/docs/linux",
+       "quote": "| Wayland on GNOME or KDE | `ydotool` and `wl-clipboard` |"
+      },
+      {
+       "url": "https://handy.computer/docs/linux",
+       "quote": "`wtype` and `wl-clipboard`"
+      }
+     ]
+    },
+    "gpu": {
+     "zh": "不用。Parakeet V3 用处理器就跑得快，Whisper 有显卡会更快",
+     "en": "No. Parakeet V3 is made for the processor; Whisper uses a graphics card when there is one",
+     "sources": [
+      {
+       "url": "https://github.com/cjpais/Handy",
+       "quote": "CPU-optimized model with excellent performance"
+      },
+      {
+       "url": "https://github.com/cjpais/Handy",
+       "quote": "with GPU acceleration when available"
+      }
+     ]
+    }
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-22",
+    "read": "2026-12-27",
+    "stars": 43945
+   }
+  },
+  {
+   "name": "Hex",
+   "category": "linux-voice-typing",
+   "url": "https://github.com/anomalyco/hex",
+   "repo": "anomalyco/hex",
+   "pages": [
+    "https://github.com/anomalyco/hex",
+    "https://raw.githubusercontent.com/anomalyco/hex/HEAD/docs/linux.md"
+   ],
+   "what": {
+    "zh": "按住快捷键说话，松开，字就贴进你正在用的软件。",
+    "en": "Hold a shortcut and speak, let go, and the text is pasted into the app you are in.",
+    "sources": [
+     {
+      "url": "https://github.com/anomalyco/hex",
+      "quote": "Hold a key, speak"
+     },
+     {
+      "url": "https://github.com/anomalyco/hex",
+      "quote": "Hex transcribes on your device and pastes into whatever app you're in"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "有的模型边听边写，你一松手字就好了。",
+     "en": "Some models write while you talk, so the text is ready when you let go.",
+     "sources": [
+      {
+       "url": "https://github.com/anomalyco/hex",
+       "quote": "writes while you talk, so the text is ready when you let go"
+      }
+     ]
+    },
+    {
+     "zh": "可以定几个步骤，每次写出来的字都照着改一遍，比如换掉某些词。",
+     "en": "You can set steps that every text goes through, such as replacing words.",
+     "sources": [
+      {
+       "url": "https://github.com/anomalyco/hex",
+       "quote": "runs every dictation through steps you choose (word replacements,"
+      }
+     ]
+    },
+    {
+     "zh": "能把会议通话写成文字，这个功能要自己打开。",
+     "en": "It can write down meetings; you have to turn this on.",
+     "sources": [
+      {
+       "url": "https://github.com/anomalyco/hex",
+       "quote": "records a call and writes the transcript on macOS, Windows and Linux (off by default)"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、MCP、开发包、本机上的 API",
+    "en": "Command line, MCP, SDK, an API on your own computer",
+    "sources": [
+     {
+      "url": "https://github.com/anomalyco/hex",
+      "quote": "Hex includes a built-in local Model Context Protocol (MCP) server."
+     },
+     {
+      "url": "https://github.com/anomalyco/hex",
+      "quote": "an authenticated local API and the TypeScript SDK"
+     },
+     {
+      "url": "https://github.com/anomalyco/hex",
+      "quote": "`hex transcribe meeting.m4a` prints a recording's transcript"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "Linux、macOS、Windows",
+    "en": "Linux, macOS, Windows",
+    "sources": [
+     {
+      "url": "https://github.com/anomalyco/hex",
+      "quote": "Hex is local voice dictation for Mac, Windows and Linux."
+     }
+    ]
+   },
+   "columns": {
+    "chinese": {
+     "zh": "能，用 Qwen3-ASR 模型",
+     "en": "Yes, with the Qwen3-ASR model",
+     "sources": [
+      {
+       "url": "https://github.com/anomalyco/hex",
+       "quote": "Qwen3-ASR 0.6B: Chinese and 29 more, and it reads your vocabulary"
+      }
+     ]
+    },
+    "mixed": null,
+    "offline": {
+     "zh": "不用。只有第一次要下载模型",
+     "en": "No, except to download a model the first time",
+     "sources": [
+      {
+       "url": "https://github.com/anomalyco/hex",
+       "quote": "after that nothing leaves your machine"
+      }
+     ]
+    },
+    "wayland": {
+     "zh": "能",
+     "en": "Yes",
+     "sources": [
+      {
+       "url": "https://raw.githubusercontent.com/anomalyco/hex/HEAD/docs/linux.md",
+       "quote": "Paste on Wayland uses `wtype` where the compositor offers the virtual keyboard protocol (wlroots compositors, niri) and the desktop's RemoteDesktop portal elsewhere (KDE, GNOME)."
+      }
+     ]
+    },
+    "gpu": {
+     "zh": "不用，不过要装 Vulkan 显示驱动",
+     "en": "No, but it needs a Vulkan graphics driver",
+     "sources": [
+      {
+       "url": "https://raw.githubusercontent.com/anomalyco/hex/HEAD/docs/linux.md",
+       "quote": "Inference uses Vulkan when available and can fall back to the CPU."
+      },
+      {
+       "url": "https://raw.githubusercontent.com/anomalyco/hex/HEAD/docs/linux.md",
+       "quote": "The window still needs a Vulkan driver, even with CPU inference"
+      }
+     ]
+    }
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-26",
+    "read": "2026-12-27",
+    "stars": 11933
+   }
+  },
+  {
+   "name": "hyprwhspr",
+   "category": "linux-voice-typing",
+   "url": "https://hyprwhspr.com",
+   "repo": "goodroot/hyprwhspr",
+   "pages": [
+    "https://github.com/goodroot/hyprwhspr",
+    "https://hyprwhspr.com/docs/",
+    "https://hyprwhspr.com/docs/backends/qwen3-asr/"
+   ],
+   "what": {
+    "zh": "给 Linux 做的语音输入。按一次快捷键开始说，再按一次，字就贴进当前窗口。",
+    "en": "Voice typing made for Linux. Press a shortcut to start and again to stop, and the text is pasted into the current window.",
+    "sources": [
+     {
+      "url": "https://github.com/goodroot/hyprwhspr",
+      "quote": "Native speech-to-text for Linux"
+     },
+     {
+      "url": "https://github.com/goodroot/hyprwhspr",
+      "quote": "Press `Super+Alt+D` to start recording"
+     },
+     {
+      "url": "https://github.com/goodroot/hyprwhspr",
+      "quote": "Text in the focused app, with per-app rules and optional auto-submit."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "五种录法可以选，比如按住说、一直听、录一长段中间能暂停。",
+     "en": "Five ways to record, such as hold to talk, always on, or long recordings you can pause.",
+     "sources": [
+      {
+       "url": "https://github.com/goodroot/hyprwhspr",
+       "quote": "Toggle, push-to-talk, auto, continuous and long-form with pause and save."
+      }
+     ]
+    },
+    {
+     "zh": "不同的软件可以设不同的贴法，还能贴完就自动发送。",
+     "en": "You can set how it pastes for each program, and let it send at once.",
+     "sources": [
+      {
+       "url": "https://github.com/goodroot/hyprwhspr",
+       "quote": "Text in the focused app, with per-app rules and optional auto-submit."
+      }
+     ]
+    },
+    {
+     "zh": "能把你说的外语直接写成英文。",
+     "en": "It can write what you say in another language as English.",
+     "sources": [
+      {
+       "url": "https://github.com/goodroot/hyprwhspr",
+       "quote": "Translate speech to English with a compatible Whisper model."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行",
+    "en": "Command line",
+    "sources": [
+     {
+      "url": "https://github.com/goodroot/hyprwhspr",
+      "quote": "Transcribe a WAV or MP3 file to stdout"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "Linux：Arch、Debian、Ubuntu、Fedora、openSUSE、NixOS。要先装 Python 3.11 到 3.15",
+    "en": "Linux: Arch, Debian, Ubuntu, Fedora, openSUSE, NixOS; needs Python 3.11 to 3.15",
+    "sources": [
+     {
+      "url": "https://github.com/goodroot/hyprwhspr",
+      "quote": "(Arch, Debian, Ubuntu, Fedora, openSUSE, NixOS etc.)"
+     },
+     {
+      "url": "https://github.com/goodroot/hyprwhspr",
+      "quote": "Python 3.11-3.15"
+     }
+    ]
+   },
+   "columns": {
+    "chinese": {
+     "zh": "能，用 Qwen3-ASR，写明会 22 种中文方言",
+     "en": "Yes, with Qwen3-ASR, which knows 22 Chinese dialects",
+     "sources": [
+      {
+       "url": "https://hyprwhspr.com/docs/backends/qwen3-asr/",
+       "quote": "Qwen3-ASR, local through a pinned llama.cpp sidecar."
+      },
+      {
+       "url": "https://hyprwhspr.com/docs/backends/qwen3-asr/",
+       "quote": "Best for Chinese, Japanese and Korean. Thirty languages; 22 Chinese dialects."
+      }
+     ]
+    },
+    "mixed": null,
+    "offline": {
+     "zh": "不用；云服务可以选",
+     "en": "No; a cloud is optional",
+     "sources": [
+      {
+       "url": "https://github.com/goodroot/hyprwhspr",
+       "quote": "Local transcription stays on your machine. Cloud is optional."
+      }
+     ]
+    },
+    "wayland": {
+     "zh": "能",
+     "en": "Yes",
+     "sources": [
+      {
+       "url": "https://github.com/goodroot/hyprwhspr",
+       "quote": "Hyprland, Niri, Sway, GNOME, KDE Plasma, XFCE and more."
+      }
+     ]
+    },
+    "gpu": {
+     "zh": "不用。选 Cohere 的小模型，用处理器就行",
+     "en": "No. The small Cohere model runs on the processor",
+     "sources": [
+      {
+       "url": "https://github.com/goodroot/hyprwhspr",
+       "quote": "Cohere Transcribe 2.0 Nano for CPU dictation; CUDA/Vulkan/NVIDIA where supported."
+      }
+     ]
+    }
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-26",
+    "read": "2026-12-27",
+    "stars": 1314
+   }
+  },
+  {
+   "name": "nerd-dictation",
+   "category": "linux-voice-typing",
+   "url": "https://github.com/ideasman42/nerd-dictation",
+   "repo": "ideasman42/nerd-dictation",
+   "pages": [
+    "https://github.com/ideasman42/nerd-dictation",
+    "https://alphacephei.com/vosk/models"
+   ],
+   "what": {
+    "zh": "一个小命令。打一条命令开始听，再打一条停下，字就打进当前窗口。",
+    "en": "A small command. One command starts listening, another stops it, and the text is typed into the current window.",
+    "sources": [
+     {
+      "url": "https://github.com/ideasman42/nerd-dictation",
+      "quote": "Dictation is accessed manually with begin/end commands."
+     },
+     {
+      "url": "https://github.com/ideasman42/nerd-dictation",
+      "quote": "Output can simulate keystroke events (default) or simply print to the standard output."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "默认边说边出字。",
+     "en": "By default the text appears while you speak.",
+     "sources": [
+      {
+       "url": "https://github.com/ideasman42/nerd-dictation",
+       "quote": "This prevents text being typed during speech"
+      },
+      {
+       "url": "https://github.com/ideasman42/nerd-dictation",
+       "quote": "Recording and speech to text is performed in parallel."
+      }
+     ]
+    },
+    {
+     "zh": "认出来的字想怎么改，就自己写一段 Python 脚本。",
+     "en": "You can change the text in any way with a Python script of your own.",
+     "sources": [
+      {
+       "url": "https://github.com/ideasman42/nerd-dictation",
+       "quote": "User configuration is just a Python script which can be used to manipulate text using Python's full feature set."
+      }
+     ]
+    },
+    {
+     "zh": "快捷键要自己设：把开始和停下两条命令绑到按键上。",
+     "en": "You set the shortcuts yourself, by binding the start and stop commands to keys.",
+     "sources": [
+      {
+       "url": "https://github.com/ideasman42/nerd-dictation",
+       "quote": "It is suggested to bind begin/end/cancel to shortcut keys."
+      }
+     ]
+    },
+    {
+     "zh": "后台不留程序，所以每次开头要等一下，硬盘慢的电脑更明显。",
+     "en": "Nothing stays running in the background, so each start takes a moment, more so with a slow disk.",
+     "sources": [
+      {
+       "url": "https://github.com/ideasman42/nerd-dictation",
+       "quote": "As this relies on manual activation there are no background processes."
+      },
+      {
+       "url": "https://github.com/ideasman42/nerd-dictation",
+       "quote": "the delay in start up may be noticeable on systems with slower hard disks"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行，能把认出来的字直接交给别的程序",
+    "en": "Command line; it can hand the text to another program",
+    "sources": [
+     {
+      "url": "https://github.com/ideasman42/nerd-dictation",
+      "quote": "Output can simulate keystroke events (default) or simply print to the standard output."
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "只有 Linux 版。要先装 Python 3.6 以上",
+    "en": "Linux only; needs Python 3.6 or newer",
+    "sources": [
+     {
+      "url": "https://github.com/ideasman42/nerd-dictation",
+      "quote": "Offline Speech to Text for Desktop Linux."
+     },
+     {
+      "url": "https://github.com/ideasman42/nerd-dictation",
+      "quote": "Possibly support Windows & macOS."
+     },
+     {
+      "url": "https://github.com/ideasman42/nerd-dictation",
+      "quote": "Python 3.6 (or newer)."
+     }
+    ]
+   },
+   "columns": {
+    "chinese": {
+     "zh": "能，要另外下载中文模型",
+     "en": "Yes, with a Chinese model that you download",
+     "sources": [
+      {
+       "url": "https://alphacephei.com/vosk/models",
+       "quote": "Big generic Chinese model for server processing"
+      }
+     ]
+    },
+    "mixed": null,
+    "offline": {
+     "zh": "不用",
+     "en": "No",
+     "sources": [
+      {
+       "url": "https://github.com/ideasman42/nerd-dictation",
+       "quote": "Offline Speech to Text for Desktop Linux."
+      }
+     ]
+    },
+    "wayland": {
+     "zh": "能，要换成 dotool、ydotool 或 wtype 来打字",
+     "en": "Yes, if you let dotool, ydotool or wtype do the typing",
+     "sources": [
+      {
+       "url": "https://github.com/ideasman42/nerd-dictation",
+       "quote": "``DOTOOL`` Compatible with all Linux distributions and Wayland."
+      },
+      {
+       "url": "https://github.com/ideasman42/nerd-dictation",
+       "quote": "``YDOTOOL`` Compatible with all Linux distributions and Wayland but requires some setup."
+      },
+      {
+       "url": "https://github.com/ideasman42/nerd-dictation",
+       "quote": "``WTYPE`` Compatible with Wayland."
+      }
+     ]
+    },
+    "gpu": {
+     "zh": "用处理器跑，最大的模型要快一点的处理器",
+     "en": "It runs on the processor; the largest models want a fast one",
+     "sources": [
+      {
+       "url": "https://alphacephei.com/vosk/models",
+       "quote": "Ideally you run them on some high-end servers like i7 or latest AMD Ryzen."
+      }
+     ]
+    }
+   },
+   "github": {
+    "archived": false,
+    "license": "GPL-3.0",
+    "pushed": "2025-10-10",
+    "read": "2026-12-27",
+    "stars": 1953
+   }
+  },
+  {
+   "name": "OpenWhispr",
+   "category": "linux-voice-typing",
+   "url": "https://openwhispr.com",
+   "repo": "OpenWhispr/openwhispr",
+   "pages": [
+    "https://github.com/OpenWhispr/openwhispr",
+    "https://openwhispr.com",
+    "https://docs.openwhispr.com/quickstart",
+    "https://openwhispr.com/pricing",
+    "https://docs.openwhispr.com/platform/linux.md",
+    "https://docs.openwhispr.com/platform/system-requirements.md"
+   ],
+   "what": {
+    "zh": "桌面软件。按快捷键说话，字就出现在光标那里。还能让 AI 把话理顺、记会议。",
+    "en": "A desktop app. Press a hotkey and speak, and the words appear at your cursor. An AI can tidy the text, and it takes meeting notes.",
+    "sources": [
+     {
+      "url": "https://github.com/OpenWhispr/openwhispr",
+      "quote": "Press a hotkey, speak, and your words appear at your cursor."
+     },
+     {
+      "url": "https://openwhispr.com",
+      "quote": "Dictation, AI cleanup, offline mode, and 100+ languages."
+     },
+     {
+      "url": "https://github.com/OpenWhispr/openwhispr",
+      "quote": "auto-detect Zoom, Teams, and FaceTime calls"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "自己会发现你在开 Zoom、Teams 会议，把会议写成文字。",
+     "en": "It notices a Zoom or Teams call by itself and writes it down.",
+     "sources": [
+      {
+       "url": "https://github.com/OpenWhispr/openwhispr",
+       "quote": "**Meeting transcription** — auto-detect Zoom, Teams, and FaceTime calls"
+      }
+     ]
+    },
+    {
+     "zh": "你改过的人名、行话，它会记住。",
+     "en": "It learns the names and terms that you correct.",
+     "sources": [
+      {
+       "url": "https://openwhispr.com",
+       "quote": "Names, jargon, and terms the AI might miss — auto-learned from your corrections"
+      }
+     ]
+    },
+    {
+     "zh": "用官方的云服务也行，免费版每周 2000 字。",
+     "en": "You can also use its cloud; the free plan has 2,000 words a week.",
+     "sources": [
+      {
+       "url": "https://github.com/OpenWhispr/openwhispr",
+       "quote": "The free Cloud allowance is 2,000 words/week"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、MCP、HTTP API；免费版不含 MCP 和 API",
+    "en": "Command line, MCP, HTTP API; the free plan has no MCP or API",
+    "sources": [
+     {
+      "url": "https://openwhispr.com/pricing",
+      "quote": "Manage notes and transcribe from the terminal."
+     },
+     {
+      "url": "https://github.com/OpenWhispr/openwhispr",
+      "quote": "connect your AI assistant via the MCP server"
+     },
+     {
+      "url": "https://github.com/OpenWhispr/openwhispr",
+      "quote": "the remaining Cloud features in the third column require a paid plan"
+     },
+     {
+      "url": "https://github.com/OpenWhispr/openwhispr",
+      "quote": "Personal API access and MCP integration"
+     }
+    ]
+   },
+   "price": {
+    "zh": "在自己电脑上跑的全免费；Pro 版每月 8 美元，按年付每月 6.67 美元",
+    "en": "Free for all that runs on your computer; Pro is $8 a month, or $6.67 a month paid yearly",
+    "sources": [
+     {
+      "url": "https://github.com/OpenWhispr/openwhispr",
+      "quote": "Everything that runs on your device is free, with no account and no word limit"
+     },
+     {
+      "url": "https://openwhispr.com/pricing",
+      "quote": "$6.67/user/mo ($80/yr) vs. $8/mo on Pro"
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "Linux、macOS、Windows",
+    "en": "Linux, macOS, Windows",
+    "sources": [
+     {
+      "url": "https://github.com/OpenWhispr/openwhispr",
+      "quote": "Cross-platform for macOS, Windows, and Linux."
+     }
+    ]
+   },
+   "columns": {
+    "chinese": {
+     "zh": "能",
+     "en": "Yes",
+     "sources": [
+      {
+       "url": "https://openwhispr.com",
+       "quote": "🇨🇳中文"
+      }
+     ]
+    },
+    "mixed": {
+     "zh": "官方说，说到一半换语言也跟得上",
+     "en": "The makers say you can switch language in the middle",
+     "sources": [
+      {
+       "url": "https://openwhispr.com",
+       "quote": "Switch mid-conversation, we keep up."
+      }
+     ]
+    },
+    "offline": {
+     "zh": "不用；想用云服务也行",
+     "en": "No; its cloud is optional",
+     "sources": [
+      {
+       "url": "https://github.com/OpenWhispr/openwhispr",
+       "quote": "Choose between fully private offline transcription with local speech-to-text models"
+      }
+     ]
+    },
+    "wayland": {
+     "zh": "能。在 GNOME、KDE 上最好装上 ydotool",
+     "en": "Yes. On GNOME and KDE it is best to install ydotool",
+     "sources": [
+      {
+       "url": "https://docs.openwhispr.com/platform/linux.md",
+       "quote": "| GNOME, KDE and other Wayland sessions | `xdotool` for XWayland apps, or `ydotool` with the `ydotoold` daemon running"
+      }
+     ]
+    },
+    "gpu": {
+     "zh": "不用。有显卡就用显卡，用不了就换成处理器",
+     "en": "No. It uses a graphics card if it can, and the processor if not",
+     "sources": [
+      {
+       "url": "https://docs.openwhispr.com/platform/system-requirements.md",
+       "quote": "back to CPU automatically if blocked or unsupported"
+      }
+     ]
+    }
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-25",
+    "read": "2026-12-27",
+    "stars": 14201
+   }
+  },
+  {
+   "name": "Speech Note",
+   "category": "linux-voice-typing",
+   "url": "https://github.com/mkiol/dsnote",
+   "repo": "mkiol/dsnote",
+   "pages": [
+    "https://github.com/mkiol/dsnote",
+    "https://raw.githubusercontent.com/mkiol/dsnote/main/LANGUAGES.md"
+   ],
+   "what": {
+    "zh": "一个桌面软件：把你说的话写成笔记，也能把字念出来、做翻译。",
+    "en": "A desktop app that writes down what you say as notes, reads text aloud and translates.",
+    "sources": [
+     {
+      "url": "https://github.com/mkiol/dsnote",
+      "quote": "Linux desktop and Sailfish OS app for note taking, reading and translating with offline Speech to Text, Text to Speech and Machine Translation"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "听写、朗读、翻译三件事都在自己电脑上做，不用联网。",
+     "en": "It writes, reads aloud and translates on your own computer, without a network.",
+     "sources": [
+      {
+       "url": "https://github.com/mkiol/dsnote",
+       "quote": "Text and voice processing take place entirely offline, locally on your computer, without using a network connection."
+      }
+     ]
+    },
+    {
+     "zh": "字先进软件里的笔记本。设好快捷键，也能直接打进别的窗口。",
+     "en": "The text goes into its own notepad. With a shortcut it can also go straight into another window.",
+     "sources": [
+      {
+       "url": "https://github.com/mkiol/dsnote",
+       "quote": "Using global keyboard shortcuts or command-line actions, you can directly start listening and insert the decoded text into any window that is currently in focus"
+      }
+     ]
+    },
+    {
+     "zh": "能把录音变成字幕文件（SRT）。",
+     "en": "It can turn a recording into a subtitle file (SRT).",
+     "sources": [
+      {
+       "url": "https://github.com/mkiol/dsnote",
+       "quote": "you can also convert audio to subtitles instead of text. The supported format is SRT."
+      }
+     ]
+    },
+    {
+     "zh": "安装包很大，装好以后也占很多硬盘。",
+     "en": "The download is large, and so is the disk space it needs.",
+     "sources": [
+      {
+       "url": "https://github.com/mkiol/dsnote",
+       "quote": "the size of the packages and the space required after installation are significant"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行",
+    "en": "Command line",
+    "sources": [
+     {
+      "url": "https://github.com/mkiol/dsnote",
+      "quote": "flatpak run net.mkiol.SpeechNote --action start-listening"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "Linux（用 Flatpak 安装）、Sailfish OS 手机系统",
+    "en": "Linux (installed with Flatpak) and Sailfish OS, a phone system",
+    "sources": [
+     {
+      "url": "https://github.com/mkiol/dsnote",
+      "quote": "The app distributed via Flatpak (published on Flathub)"
+     },
+     {
+      "url": "https://github.com/mkiol/dsnote",
+      "quote": "Linux desktop and Sailfish OS app"
+     }
+    ]
+   },
+   "columns": {
+    "chinese": {
+     "zh": "能，要在软件里下载中文模型",
+     "en": "Yes, with a Chinese model downloaded in the app",
+     "sources": [
+      {
+       "url": "https://raw.githubusercontent.com/mkiol/dsnote/main/LANGUAGES.md",
+       "quote": "| zh          | Chinese "
+      },
+      {
+       "url": "https://raw.githubusercontent.com/mkiol/dsnote/main/LANGUAGES.md",
+       "quote": "The following languages and models are supported and available for download from the app"
+      }
+     ]
+    },
+    "mixed": null,
+    "offline": {
+     "zh": "不用",
+     "en": "No",
+     "sources": [
+      {
+       "url": "https://github.com/mkiol/dsnote",
+       "quote": "No data is sent to the Internet."
+      }
+     ]
+    },
+    "wayland": {
+     "zh": "能。要另外装 ydotool；快捷键只在新版的 KDE Plasma 和 GNOME 上能用",
+     "en": "Yes. Install ydotool; shortcuts work only on the latest KDE Plasma and GNOME",
+     "sources": [
+      {
+       "url": "https://github.com/mkiol/dsnote",
+       "quote": "Under Wayland, the external `ydotool` daemon must be installed and running for it to work."
+      },
+      {
+       "url": "https://github.com/mkiol/dsnote",
+       "quote": "Currently, `GlobalShortcuts` is supported only in the latest KDE Plasma and GNOME desktops."
+      }
+     ]
+    },
+    "gpu": {
+     "zh": "不用。有 AMD 或 NVIDIA 显卡，装一个附加包会更快",
+     "en": "No. With an AMD or NVIDIA card, an add-on makes it faster",
+     "sources": [
+      {
+       "url": "https://github.com/mkiol/dsnote",
+       "quote": "Add-ons add the capability of GPU acceleration, which speeds up some operations in the application."
+      },
+      {
+       "url": "https://github.com/mkiol/dsnote",
+       "quote": "Optional add-on for AMD graphics card"
+      },
+      {
+       "url": "https://github.com/mkiol/dsnote",
+       "quote": "Optional add-on for NVIDIA graphics card"
+      }
+     ]
+    }
+   },
+   "github": {
+    "archived": false,
+    "license": "MPL-2.0",
+    "pushed": "2026-12-23",
+    "read": "2026-12-27",
+    "stars": 1743
+   }
+  },
+  {
+   "name": "Vinput (fcitx5-vinput)",
+   "category": "linux-voice-typing",
+   "url": "https://vinput-universe.github.io/",
+   "repo": "vinput-universe/vinput",
+   "pages": [
+    "https://github.com/vinput-universe/vinput",
+    "https://vinput-universe.github.io/asr/",
+    "https://vinput-universe.github.io/registry/",
+    "https://vinput-universe.github.io/install/",
+    "https://vinput-universe.github.io/zh-cn/"
+   ],
+   "what": {
+    "zh": "装在 Linux 输入法里的语音输入，Fcitx5、Fcitx4、IBus 都能用。按住一个键说话，松开就出字。",
+    "en": "Voice typing that lives in your Linux input method: Fcitx5, Fcitx4 or IBus. Hold a key and speak, and let go for the text.",
+    "sources": [
+     {
+      "url": "https://github.com/vinput-universe/vinput",
+      "quote": "Voice input for Linux desktops (Fcitx5, Fcitx4, IBus)"
+     },
+     {
+      "url": "https://github.com/vinput-universe/vinput",
+      "quote": "tap to toggle recording, or hold to push-to-talk"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "可以在自己电脑上识别，也可以换成豆包、阿里百炼、ElevenLabs 的云服务。",
+     "en": "It can recognise speech on your computer, or use a cloud such as Doubao, Aliyun Bailian or ElevenLabs.",
+     "sources": [
+      {
+       "url": "https://github.com/vinput-universe/vinput",
+       "quote": "offline sherpa-onnx models or cloud providers (Doubao, Aliyun Bailian, ElevenLabs, OpenAI-compatible)"
+      }
+     ]
+    },
+    {
+     "zh": "选中一段字，说出要怎么改，这段字就会照着改。",
+     "en": "Select some text and say how to change it, and it is changed.",
+     "sources": [
+      {
+       "url": "https://github.com/vinput-universe/vinput",
+       "quote": "select text, speak an instruction, release to apply"
+      }
+     ]
+    },
+    {
+     "zh": "银河麒麟、统信 UOS 这两个国产系统上也能用。",
+     "en": "It also runs on Kylin and UOS, two Linux systems made in China.",
+     "sources": [
+      {
+       "url": "https://vinput-universe.github.io/zh-cn/",
+       "quote": "银河麒麟 / 统信 UOS / Debian 11"
+      }
+     ]
+    },
+    {
+     "zh": "可以让大模型帮你改错字、整理格式、翻译。",
+     "en": "An AI model can correct, format or translate the text.",
+     "sources": [
+      {
+       "url": "https://github.com/vinput-universe/vinput",
+       "quote": "error correction, formatting, translation via scenes"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行",
+    "en": "Command line",
+    "sources": [
+     {
+      "url": "https://github.com/vinput-universe/vinput",
+      "quote": "and `vinput` CLI"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "Linux：Arch、Fedora、openSUSE、Ubuntu、Debian、Nix",
+    "en": "Linux: Arch, Fedora, openSUSE, Ubuntu, Debian, Nix",
+    "sources": [
+     {
+      "url": "https://github.com/vinput-universe/vinput",
+      "quote": "Arch, Fedora, openSUSE, Ubuntu/Debian, Nix, Flatpak"
+     }
+    ]
+   },
+   "columns": {
+    "chinese": {
+     "zh": "能，比如用 SenseVoice 模型",
+     "en": "Yes, for example with the SenseVoice model",
+     "sources": [
+      {
+       "url": "https://vinput-universe.github.io/asr/",
+       "quote": "model.sherpa-onnx.sense-voice-zh-en-ja-ko-yue-int8"
+      }
+     ]
+    },
+    "mixed": null,
+    "offline": {
+     "zh": "不用；换成云服务才要",
+     "en": "No, unless you choose a cloud service",
+     "sources": [
+      {
+       "url": "https://vinput-universe.github.io/asr/",
+       "quote": "No network required, privacy-friendly, low latency."
+      },
+      {
+       "url": "https://vinput-universe.github.io/asr/",
+       "quote": "Typically better accuracy, but requires network and API keys."
+      }
+     ]
+    },
+    "wayland": null,
+    "gpu": null
+   },
+   "github": {
+    "archived": false,
+    "license": "GPL-3.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-27",
+    "stars": 706
+   }
+  },
+  {
+   "name": "Vocalinux",
+   "category": "linux-voice-typing",
+   "url": "https://vocalinux.com",
+   "repo": "VocaHQ/vocalinux",
+   "pages": [
+    "https://github.com/VocaHQ/vocalinux",
+    "https://vocalinux.com",
+    "https://vocalinux.com/languages/"
+   ],
+   "what": {
+    "zh": "Linux 桌面软件。按住右边的 Alt 键说话，字就打进你正在用的窗口。",
+    "en": "A Linux desktop app. Hold the right Alt key and speak, and the text is typed into the window you are in.",
+    "sources": [
+     {
+      "url": "https://github.com/VocaHQ/vocalinux",
+      "quote": "Vocalinux turns speech into typed text in whatever app has focus."
+     },
+     {
+      "url": "https://github.com/VocaHQ/vocalinux",
+      "quote": "New installs default to hold Right Alt"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "五种识别程序可以换着用：whisper.cpp、Whisper、Faster Whisper、VOSK、Parakeet。",
+     "en": "You can switch between five recognition engines: whisper.cpp, Whisper, Faster Whisper, VOSK and Parakeet.",
+     "sources": [
+      {
+       "url": "https://github.com/VocaHQ/vocalinux",
+       "quote": "local engines (whisper.cpp by default, plus OpenAI Whisper, Faster Whisper, VOSK, and Parakeet)"
+      }
+     ]
+    },
+    {
+     "zh": "能用说话来加标点和换行。",
+     "en": "You can say punctuation and line breaks.",
+     "sources": [
+      {
+       "url": "https://github.com/VocaHQ/vocalinux",
+       "quote": "punctuation / line-break phrases in that language are also recognized"
+      }
+     ]
+    },
+    {
+     "zh": "字打出来之前，可以先交给你自己写的脚本改一遍。",
+     "en": "Your own script can change the text before it is typed.",
+     "sources": [
+      {
+       "url": "https://github.com/VocaHQ/vocalinux",
+       "quote": "to an executable to transform each transcription result (stdin → stdout) before it is injected"
+      }
+     ]
+    }
+   ],
+   "agent_use": null,
+   "price": {
+    "zh": "免费，不用注册",
+    "en": "Free, no account",
+    "sources": [
+     {
+      "url": "https://github.com/VocaHQ/vocalinux",
+      "quote": "It is a free, AGPL-3.0-licensed desktop app for X11 and Wayland."
+     },
+     {
+      "url": "https://github.com/VocaHQ/vocalinux",
+      "quote": "No Voca account is required."
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "Linux：Ubuntu 24.04、Debian 12、Fedora 42 以上，Arch，openSUSE",
+    "en": "Linux: Ubuntu 24.04, Debian 12, Fedora 42 or newer, Arch, openSUSE",
+    "sources": [
+     {
+      "url": "https://github.com/VocaHQ/vocalinux",
+      "quote": "Ubuntu 24.04+, Debian 12+, Fedora 42+, Arch, openSUSE Tumbleweed"
+     }
+    ]
+   },
+   "columns": {
+    "chinese": {
+     "zh": "能，用 Whisper 或 VOSK",
+     "en": "Yes, with Whisper or VOSK",
+     "sources": [
+      {
+       "url": "https://vocalinux.com/languages/",
+       "quote": "Mandarin Chinese voice dictation support"
+      },
+      {
+       "url": "https://vocalinux.com/languages/",
+       "quote": "whisper.cppWhisperFaster WhisperVOSK"
+      }
+     ]
+    },
+    "mixed": null,
+    "offline": {
+     "zh": "不用，在自己电脑上识别",
+     "en": "No, it runs on your own computer",
+     "sources": [
+      {
+       "url": "https://github.com/VocaHQ/vocalinux",
+       "quote": "run speech-to-text on your machine"
+      }
+     ]
+    },
+    "wayland": {
+     "zh": "能",
+     "en": "Yes",
+     "sources": [
+      {
+       "url": "https://github.com/VocaHQ/vocalinux",
+       "quote": "It is a free, AGPL-3.0-licensed desktop app for X11 and Wayland."
+      }
+     ]
+    },
+    "gpu": {
+     "zh": "不用。用默认的 whisper.cpp 时，AMD、Intel、NVIDIA 显卡都能让它快一点",
+     "en": "No. With the default whisper.cpp, an AMD, Intel or NVIDIA card makes it faster",
+     "sources": [
+      {
+       "url": "https://github.com/VocaHQ/vocalinux",
+       "quote": "GPU optional (Vulkan)"
+      },
+      {
+       "url": "https://github.com/VocaHQ/vocalinux",
+       "quote": "Vulkan for AMD, Intel, and NVIDIA with whisper.cpp"
+      }
+     ]
+    }
+   },
+   "github": {
+    "archived": false,
+    "license": "AGPL-3.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-27",
+    "stars": 1092
+   }
+  },
+  {
+   "name": "VocoType-linux",
+   "category": "linux-voice-typing",
+   "url": "https://github.com/LeonardNJU/VocoType-linux",
+   "repo": "LeonardNJU/VocoType-linux",
+   "pages": [
+    "https://github.com/LeonardNJU/VocoType-linux",
+    "https://vocotype-linux.lsamc.website/docs/"
+   ],
+   "what": {
+    "zh": "给中文做的语音输入。按住 F9 说话，松开就出字。",
+    "en": "Voice typing made for Chinese. Hold F9 and speak; the text comes when you let go.",
+    "sources": [
+     {
+      "url": "https://github.com/LeonardNJU/VocoType-linux",
+      "quote": "VoCoType-linux** 是面向 Linux 与 macOS 的开源语音输入工具。"
+     },
+     {
+      "url": "https://github.com/LeonardNJU/VocoType-linux",
+      "quote": "中文输入优化"
+     },
+     {
+      "url": "https://github.com/LeonardNJU/VocoType-linux",
+      "quote": "| `F9` | 按住录音；可选实时预览，松开后由完整离线识别提交最终文字"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "和输入法合在一起用。在 Fcitx 5 里，拼音、Rime 照样能打字。",
+     "en": "It works inside your input method. In Fcitx 5 you can go on typing with Pinyin or Rime.",
+     "sources": [
+      {
+       "url": "https://github.com/LeonardNJU/VocoType-linux",
+       "quote": "全局 Module，可继续使用 Rime / 拼音 / Mozc"
+      }
+     ]
+    },
+    {
+     "zh": "能用说话来改字：替换、改写、翻译、撤销。",
+     "en": "You can edit by voice: replace, rewrite, translate or undo.",
+     "sources": [
+      {
+       "url": "https://github.com/LeonardNJU/VocoType-linux",
+       "quote": "理解替换、改写、翻译、导航、LaTeX与撤销重做指令"
+      }
+     ]
+    },
+    {
+     "zh": "说出来的日期、时间、金额，会写成平常的数字格式。",
+     "en": "Spoken dates, times and amounts are written as numbers.",
+     "sources": [
+      {
+       "url": "https://github.com/LeonardNJU/VocoType-linux",
+       "quote": "可将口语中的日期、时间、距离和金额转换为适合书写的格式"
+      }
+     ]
+    },
+    {
+     "zh": "可以另外接一个大模型，把长句子改顺。",
+     "en": "You can connect an AI model to smooth out long sentences.",
+     "sources": [
+      {
+       "url": "https://github.com/LeonardNJU/VocoType-linux",
+       "quote": "可选连接本机、局域网或云端的 OpenAI-compatible API，对长句进行润色"
+      }
+     ]
+    }
+   ],
+   "agent_use": null,
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "Linux（Debian、Ubuntu、Fedora、Arch，要有 Fcitx 5 或 IBus）；macOS 13 以上，苹果芯片",
+    "en": "Linux (Debian, Ubuntu, Fedora, Arch, with Fcitx 5 or IBus); macOS 13 or newer on Apple chips",
+    "sources": [
+     {
+      "url": "https://github.com/LeonardNJU/VocoType-linux",
+      "quote": "Debian、Ubuntu、Fedora、Arch等主流发行版，使用 Fcitx 5或 IBus"
+     },
+     {
+      "url": "https://github.com/LeonardNJU/VocoType-linux",
+      "quote": "macOS 13+，Apple Silicon arm64"
+     }
+    ]
+   },
+   "columns": {
+    "chinese": {
+     "zh": "能",
+     "en": "Yes",
+     "sources": [
+      {
+       "url": "https://github.com/LeonardNJU/VocoType-linux",
+       "quote": "中文输入优化"
+      }
+     ]
+    },
+    "mixed": {
+     "zh": "能",
+     "en": "Yes",
+     "sources": [
+      {
+       "url": "https://github.com/LeonardNJU/VocoType-linux",
+       "quote": "支持中英混合识别"
+      }
+     ]
+    },
+    "offline": {
+     "zh": "不用，断网也能用",
+     "en": "No, it works without a network",
+     "sources": [
+      {
+       "url": "https://github.com/LeonardNJU/VocoType-linux",
+       "quote": "语音默认不离开设备，断网也能输入"
+      }
+     ]
+    },
+    "wayland": null,
+    "gpu": {
+     "zh": "不用，普通笔记本就行",
+     "en": "No, an ordinary laptop is enough",
+     "sources": [
+      {
+       "url": "https://github.com/LeonardNJU/VocoType-linux",
+       "quote": "普通笔记本和台式机即可运行，无需独立显卡"
+      }
+     ]
+    }
+   },
+   "github": {
+    "archived": false,
+    "license": "GPL-3.0",
+    "pushed": "2026-12-17",
+    "read": "2026-12-27",
+    "stars": 321
+   }
+  },
+  {
+   "name": "VoType",
+   "category": "linux-voice-typing",
+   "url": "https://github.com/stillcuriouscat/votype",
+   "repo": "stillcuriouscat/votype",
+   "ours": true,
+   "pages": [
+    "https://github.com/stillcuriouscat/votype"
+   ],
+   "what": {
+    "zh": "Linux 上的语音输入。按一次快捷键开始说，再按一次停，字就打在光标那里。",
+    "en": "Voice typing for Linux. Press a hotkey to start and again to stop, and the text is typed at your cursor.",
+    "sources": [
+     {
+      "url": "https://github.com/stillcuriouscat/votype",
+      "quote": "Global voice typing for Linux -- speak and text appears at your cursor in any application."
+     },
+     {
+      "url": "https://github.com/stillcuriouscat/votype",
+      "quote": "recording stops, speech is transcribed, and the result is typed at your cursor position"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "四个识别模型可以换，默认用的 SenseVoice 会认中英文混着说的话。",
+     "en": "You can switch between four models; the default, SenseVoice, understands Chinese and English mixed.",
+     "sources": [
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "`sensevoice` (default) | Chinese-English mixed, multilingual"
+      },
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "| `firered-asr` |"
+      },
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "| `fun-asr-nano` |"
+      },
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "| `paraformer` |"
+      }
+     ]
+    },
+    {
+     "zh": "在终端里和在别的软件里，粘贴的按键不一样，VoType 会自己换。",
+     "en": "Terminals and other programs paste with different keys, and VoType picks the right one.",
+     "sources": [
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "auto-detects terminal vs GUI for correct paste method"
+      }
+     ]
+    },
+    {
+     "zh": "可以让 Claude 帮着改错字，改过的词会记下来。",
+     "en": "Claude can correct the text, and the corrections are remembered.",
+     "sources": [
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "sends ASR output to Claude Haiku via SSH for error correction"
+      },
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "automatically learns from Haiku corrections"
+      }
+     ]
+    },
+    {
+     "zh": "第一次启动要等 20 到 30 秒。",
+     "en": "The first start takes 20 to 30 seconds.",
+     "sources": [
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "first launch takes ~20-30s to load the model"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行",
+    "en": "Command line",
+    "sources": [
+     {
+      "url": "https://github.com/stillcuriouscat/votype",
+      "quote": "Toggle recording (auto-starts daemon if needed)"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "Ubuntu 22.04 以上。要先装 Python 3.8 以上",
+    "en": "Ubuntu 22.04 or newer; needs Python 3.8 or newer",
+    "sources": [
+     {
+      "url": "https://github.com/stillcuriouscat/votype",
+      "quote": "Ubuntu 22.04+ with X11 session"
+     },
+     {
+      "url": "https://github.com/stillcuriouscat/votype",
+      "quote": "Python 3.8+"
+     }
+    ]
+   },
+   "columns": {
+    "chinese": {
+     "zh": "能",
+     "en": "Yes",
+     "sources": [
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "Chinese-English mixed language"
+      }
+     ]
+    },
+    "mixed": {
+     "zh": "能",
+     "en": "Yes",
+     "sources": [
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "(supports Chinese-English mixed speech)"
+      }
+     ]
+    },
+    "offline": {
+     "zh": "不用",
+     "en": "No",
+     "sources": [
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "Powered by offline ASR models, no cloud needed."
+      }
+     ]
+    },
+    "wayland": {
+     "zh": "不能，要用 X11 桌面",
+     "en": "No, it needs an X11 desktop",
+     "sources": [
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "Ubuntu 22.04+ with X11 session"
+      }
+     ]
+    },
+    "gpu": {
+     "zh": "最好有 NVIDIA 显卡；没有也能改成用处理器",
+     "en": "An NVIDIA card is recommended; without one you can set it to use the processor",
+     "sources": [
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "NVIDIA GPU recommended (CUDA support for faster inference)"
+      },
+      {
+       "url": "https://github.com/stillcuriouscat/votype",
+       "quote": "If you do not have an NVIDIA GPU or encounter CUDA errors"
+      }
+     ]
+    }
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-23",
+    "read": "2026-12-27",
+    "stars": 1
+   }
+  },
+  {
+   "name": "Voxtype",
+   "category": "linux-voice-typing",
+   "url": "https://voxtype.io",
+   "repo": "peteonrails/voxtype",
+   "pages": [
+    "https://github.com/peteonrails/voxtype",
+    "https://voxtype.io"
+   ],
+   "what": {
+    "zh": "按住一个键说话，松开，字就打在光标那里。先照着 Wayland 桌面做的。",
+    "en": "Hold a key and speak, let go, and the text is typed at your cursor. Made for Wayland first.",
+    "sources": [
+     {
+      "url": "https://github.com/peteonrails/voxtype",
+      "quote": "release to transcribe and output the text at your cursor position"
+     },
+     {
+      "url": "https://github.com/peteonrails/voxtype",
+      "quote": "Wayland-first typing via wtype with full CJK support"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "有开会模式：一直记，分得出是谁在说，能存成字幕或 Markdown。",
+     "en": "It has a meeting mode that keeps recording, tells speakers apart and saves subtitles or Markdown.",
+     "sources": [
+      {
+       "url": "https://github.com/peteonrails/voxtype",
+       "quote": "Continuous transcription with chunked processing, speaker attribution, and export to Markdown, JSON, SRT, or VTT."
+      }
+     ]
+    },
+    {
+     "zh": "带一份 skill，让 Claude Code、Codex 照着你的电脑替你设置好。",
+     "en": "It brings a skill with which Claude Code or Codex sets it up for your computer.",
+     "sources": [
+      {
+       "url": "https://github.com/peteonrails/voxtype",
+       "quote": "If you use a coding agent such as Claude Code or Codex, run `voxtype setup skill`"
+      },
+      {
+       "url": "https://github.com/peteonrails/voxtype",
+       "quote": "then ask the agent to set up voxtype for your machine"
+      }
+     ]
+    },
+    {
+     "zh": "九种识别程序在自己电脑上跑，另有两种云服务可以选。",
+     "en": "Nine recognition engines run on your computer, and two cloud services are optional.",
+     "sources": [
+      {
+       "url": "https://github.com/peteonrails/voxtype",
+       "quote": "Whisper, Parakeet, Moonshine, SenseVoice, Paraformer, Dolphin, Omnilingual, Cohere, and OpenVINO Whisper run locally; Deepgram and Soniox are built-in cloud options"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、skill",
+    "en": "Command line, skill",
+    "sources": [
+     {
+      "url": "https://github.com/peteonrails/voxtype",
+      "quote": "Control recording from external sources"
+     },
+     {
+      "url": "https://github.com/peteonrails/voxtype",
+      "quote": "run `voxtype setup skill`"
+     }
+    ]
+   },
+   "price": {
+    "zh": "不用订阅",
+    "en": "No subscription",
+    "sources": [
+     {
+      "url": "https://github.com/peteonrails/voxtype",
+      "quote": "no subscription, no telemetry"
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "Linux：Ubuntu 24.04、Fedora 39 以上，Arch，Debian Trixie；macOS",
+    "en": "Linux: Ubuntu 24.04, Fedora 39 or newer, Arch, Debian Trixie; macOS",
+    "sources": [
+     {
+      "url": "https://github.com/peteonrails/voxtype",
+      "quote": "Ubuntu 24.04+, Fedora 39+, Arch, Debian Trixie+"
+     },
+     {
+      "url": "https://voxtype.io",
+      "quote": "Universal binary: Apple Silicon and Intel."
+     }
+    ]
+   },
+   "columns": {
+    "chinese": {
+     "zh": "能，用 SenseVoice 或 Paraformer",
+     "en": "Yes, with SenseVoice or Paraformer",
+     "sources": [
+      {
+       "url": "https://github.com/peteonrails/voxtype",
+       "quote": "| **SenseVoice** | zh, en, ja, ko, yue"
+      },
+      {
+       "url": "https://github.com/peteonrails/voxtype",
+       "quote": "| **Paraformer** | zh+en, zh+yue+en"
+      }
+     ]
+    },
+    "mixed": {
+     "zh": "Paraformer 两种话都会。能不能在一句里混着说，没写",
+     "en": "Paraformer knows both; the pages do not say if you can mix them in one sentence",
+     "sources": [
+      {
+       "url": "https://github.com/peteonrails/voxtype",
+       "quote": "| **Paraformer** | zh+en, zh+yue+en | Non-autoregressive (ONNX) | Chinese-English bilingual"
+      }
+     ]
+    },
+    "offline": {
+     "zh": "不用；云服务可以选",
+     "en": "No; cloud services are optional",
+     "sources": [
+      {
+       "url": "https://github.com/peteonrails/voxtype",
+       "quote": "Deepgram and Soniox are optional cloud engines"
+      }
+     ]
+    },
+    "wayland": {
+     "zh": "能。Hyprland、Niri、Sway、GNOME、KDE 都写明能用",
+     "en": "Yes, on Hyprland, Niri, Sway, GNOME and KDE",
+     "sources": [
+      {
+       "url": "https://github.com/peteonrails/voxtype",
+       "quote": "Hyprland, Niri, Sway, River, GNOME, KDE."
+      }
+     ]
+    },
+    "gpu": {
+     "zh": "不用，有显卡会快很多",
+     "en": "No, but a graphics card makes it much faster",
+     "sources": [
+      {
+       "url": "https://github.com/peteonrails/voxtype",
+       "quote": "Voxtype supports optional GPU acceleration for significantly faster inference."
+      }
+     ]
+    }
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-26",
+    "read": "2026-12-27",
+    "stars": 1935
+   }
+  }
+ ]
+}

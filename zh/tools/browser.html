@@ -1,19 +1,24 @@
 ---
 layout: single
-title: "让 agent 上网、点网页"
-description: "agent 自己只会读字、打命令。要它去网站上查东西、填表、下载文件，或者打开你刚写好的网页看看对不对，就要给它接上一个浏览器。"
+title: "让 Claude Code、Codex 操作浏览器，用哪个工具：Playwright MCP、Chrome DevTools MCP 等 11 个对比"
+description: "想让 agent 用你已经登录的账号，用 OpenCLI 或 BrowserSkill，这两个用的就是你自己的浏览器。想让 Claude Code、Codex 打开网页、点按钮、填表，用 Playwright CLI、Playwright MCP 或 agent-browser。微软说，Playwright CLI 比 Playwright MCP 省 token。想查网页为什么慢、为什么出错，用 Chrome DevTools MCP。想说一句话就让 AI 自己做完，用 Browser Use 或 Skyvern。想写进自己的程序里，用 Stagehand。"
 permalink: /zh/tools/browser/
 en: /tools/browser/
+last_modified_at: 2026-12-27
+classes: tool-page
 noindex: false
 sitemap: true
 ---
 {% include zh-nav.html %}
 {% raw %}
+<p class="tool-foot">更新于 2026-12-27</p>
+<p>想让 agent 用你已经登录的账号，用 OpenCLI 或 BrowserSkill，这两个用的就是你自己的浏览器。想让 Claude Code、Codex 打开网页、点按钮、填表，用 Playwright CLI、Playwright MCP 或 agent-browser。微软说，Playwright CLI 比 Playwright MCP 省 token。想查网页为什么慢、为什么出错，用 Chrome DevTools MCP。想说一句话就让 AI 自己做完，用 Browser Use 或 Skyvern。想写进自己的程序里，用 Stagehand。</p>
 <p>agent 自己只会读字、打命令。要它去网站上查东西、填表、下载文件，或者打开你刚写好的网页看看对不对，就要给它接上一个浏览器。</p>
 <p>挑的时候先看一点：<strong>agent 用的是谁的浏览器</strong>。要用你已经登录的账号，就挑能接你自己 Chrome 的；怕 agent 乱动你的账号，就挑会另开一个干净浏览器的。</p>
 <p>想看哪个工具，点名字就能跳过去：</p>
 <ul><li>要用你自己的、已经登录的浏览器：<a href="#opencli">OpenCLI</a>、<a href="#browserskill">BrowserSkill</a></li><li>默认另开一个浏览器，也能接到你正开着的浏览器上：<a href="#agent-browser">agent-browser</a>、<a href="#browser-use">Browser Use</a>、<a href="#playwright-mcp">Playwright MCP</a>、<a href="#playwright-cli">Playwright CLI</a>、<a href="#chrome-devtools-mcp">Chrome DevTools MCP</a></li><li>给程序员写进自己程序里的：<a href="#stagehand">Stagehand</a></li><li>本身就是一个新的浏览器：<a href="#ego-lite">ego lite</a>（人和 agent 一起用）、<a href="#lightpanda">Lightpanda</a>（没有窗口，给程序用）</li><li>自带 AI，说一句话就去做：<a href="#browser-use">Browser Use</a>、<a href="#skyvern">Skyvern</a></li></ul>
 <details class="tool-terms"><summary>表里常出现的几个词</summary><ul><li><strong>agent</strong>：能自己动手干活的 AI，比如 Claude Code、Codex。</li><li><strong>命令行</strong>：agent 打一条命令就能用。</li><li><strong>MCP</strong>：给 AI 接工具的一种通用接口，装上以后，agent 会多出一组新工具。</li><li><strong>skill</strong>：一份写给 agent 看的说明书，agent 读了就知道怎么用这个工具。</li><li><strong>开发包</strong>：给程序员的，要自己写程序来调用。</li><li><strong>token</strong>：AI 读和写的字数，用得越多越花钱。</li><li><strong>HTML</strong>：网页背后的代码，浏览器靠它显示网页。</li><li><strong>Markdown</strong>：一种纯文字，用简单的符号标出标题、列表和链接，人和 AI 都好读。</li><li><strong>JSON</strong>：一种给程序读的数据格式。</li><li><strong>合并请求（pull request）</strong>：把改好的代码交上去，等人看过、同意了，再并进项目里。</li><li><strong>虚拟机</strong>：在一台电脑里再开出一台隔开的电脑。</li><li><strong>WSL2</strong>：微软做的，让 Windows 能跑 Linux 程序。</li></ul></details>
+
 <table class="tools">
 <thead><tr><th scope="col" class="tool">工具</th><th scope="col" class="what">做什么</th><th scope="col" class="differs">跟表里别的比，不一样在哪</th><th scope="col" class="agent_use">agent 怎么用</th><th scope="col" class="price">要不要钱、开不开源</th><th scope="col" class="systems">在什么系统上跑</th></tr></thead>
 <tbody>
@@ -108,5 +113,5 @@ sitemap: true
 </tbody>
 </table>
 <p class="tool-foot"><a href="/tools/browser.json">给 agent 用的数据（JSON）</a></p>
-<p><a href="/zh/tools/">看全部 5 类工具</a></p>
+<p><a href="/zh/tools/">看全部 6 类工具</a></p>
 {% endraw %}

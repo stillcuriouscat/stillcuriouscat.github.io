@@ -1,10 +1,14 @@
 ---
-title: "Turn web pages into clean text for an AI"
+title: "Tools that turn web pages into Markdown for AI agents: Firecrawl, Jina Reader and 9 more compared"
 permalink: /tools/page-to-text.md
 tools_in: en
 sitemap: false
 ---
-{% raw %}# Turn web pages into clean text for an AI
+{% raw %}# Tools that turn web pages into Markdown for AI agents: Firecrawl, Jina Reader and 9 more compared
+
+Updated 2026-12-27
+
+If you have an address, use Jina Reader: put https://r.jina.ai/ in front of it and you get the page as clean text, with nothing to install. To read a whole site, use Firecrawl, Crawl4AI or webclaw. If you already have the HTML, use Readability.js to keep only the article, or Turndown or mdream to turn it into Markdown. If you write Python, Trafilatura downloads a page and takes out the text, author and date, but it does not run JavaScript. For PDF, Word and Excel files, use MarkItDown.
 
 Besides the text, a web page holds menus, ads, footers and a lot of code. Giving all of it to an AI costs money and leads to mistakes. These tools clean the page first.
 
@@ -29,7 +33,7 @@ https://crawl4ai.com
 - How an agent uses it: Python library, MCP, HTTP API
 - Price and licence: Free to run yourself; the cloud gives 1,000 free credits a month, plans from $10 a month. The library is open source (Apache-2.0); the cloud is a separate product
 - Runs on: Python or Docker
-- GitHub: 89,443 stars, updated 2026-12-25
+- GitHub: 89,455 stars, updated 2026-12-25
 
 ## Defuddle
 
@@ -44,7 +48,7 @@ https://defuddle.md
 - How an agent uses it: Command line, JavaScript library
 - Price and licence: No paid version mentioned. Open source (MIT)
 - Runs on: In Node.js it needs a DOM library as well
-- GitHub: 10,587 stars, updated 2026-12-26
+- GitHub: 10,592 stars, updated 2026-12-26
 
 ## Firecrawl
 
@@ -58,7 +62,7 @@ https://www.firecrawl.dev
 - How an agent uses it: MCP, command line, HTTP API
 - Price and licence: The cloud gives 1,000 free credits a month; plans start at $19 a month. Mostly AGPL-3.0; the SDKs are MIT
 - Runs on: The local version needs Rust and a C compiler
-- GitHub: 224,116 stars, updated 2026-12-26
+- GitHub: 224,206 stars, updated 2026-12-26
 
 ## Jina Reader
 
@@ -73,7 +77,7 @@ https://jina.ai/reader
 - How an agent uses it: HTTP (just an address), MCP
 - Price and licence: Usable without a key; a new key comes with 10M free tokens, then pay by use. Search needs a key. Open source (Apache-2.0), without the storage layer of the hosted service
 - Runs on: Any system for the hosted service; a Docker image to host it yourself
-- GitHub: 12,358 stars, updated 2026-12-23
+- GitHub: 12,359 stars, updated 2026-12-23
 
 ## MarkItDown
 
@@ -87,7 +91,7 @@ https://github.com/microsoft/markitdown
 - How an agent uses it: Command line, Python library, MCP
 - Price and licence: The built-in converters run locally; only the optional Azure services cost money. Open source (MIT)
 - Runs on: Needs Python 3.10 to 3.14
-- GitHub: 204,490 stars, updated 2026-12-14
+- GitHub: 204,561 stars, updated 2026-12-14
 
 ## mdream
 
@@ -115,7 +119,7 @@ https://github.com/mozilla/readability
 - How an agent uses it: JavaScript library, called from your own code
 - Price and licence: No paid version mentioned. Open source (Apache-2.0)
 - Runs on: Works in browsers; in Node.js it needs a library such as jsdom
-- GitHub: 11,595 stars, updated 2026-08-04
+- GitHub: 11,596 stars, updated 2026-08-04
 
 ## Scrapling
 
@@ -130,7 +134,7 @@ https://scrapling.readthedocs.io
 - How an agent uses it: Command line, Python library, MCP, skill
 - Price and licence: No paid version mentioned. Open source (BSD-3-Clause)
 - Runs on: Needs Python 3.10 or newer, and a browser install for browser features
-- GitHub: 110,600 stars, updated 2026-12-25
+- GitHub: 110,628 stars, updated 2026-12-26
 
 ## Trafilatura
 
@@ -146,7 +150,7 @@ https://trafilatura.readthedocs.io
 - How an agent uses it: Command line, Python library
 - Price and licence: No paid version mentioned. Open source (Apache-2.0)
 - Runs on: Installed with pip; no system is named
-- GitHub: 7,381 stars, updated 2026-12-22
+- GitHub: 7,382 stars, updated 2026-12-22
 
 ## Turndown
 

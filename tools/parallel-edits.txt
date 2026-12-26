@@ -1,10 +1,14 @@
 ---
-title: "Several agents on one project without clashes"
+title: "Run Claude Code and Codex in parallel on one repo without conflicts: Worktrunk, Claude Squad and 9 more compared"
 permalink: /tools/parallel-edits.md
 tools_in: en
 sitemap: false
 ---
-{% raw %}# Several agents on one project without clashes
+{% raw %}# Run Claude Code and Codex in parallel on one repo without conflicts: Worktrunk, Claude Squad and 9 more compared
+
+Updated 2026-12-27
+
+The usual way is to give each agent its own copy of the project, which git calls a worktree. If you only use Claude Code, start it with --worktree; there is nothing else to install. To make, merge and remove copies with a few short commands, use Worktrunk. To start the agents too, from a terminal, use Claude Squad, workmux or dmux. For a desktop app, use Paradev, Emdash Classic or Parallel Code. If you do not want copies, use GitButler: the agents work in one folder, and it sorts their changes into separate branches.
 
 When two agents edit in the same folder, one overwrites the other. The usual answer is a separate copy of the project for each agent, merged at the end. Git calls such a copy a worktree.
 
@@ -42,7 +46,7 @@ https://github.com/smtg-ai/claude-squad
 - How an agent uses it: Not stated
 - Price and licence: No paid version mentioned. Open source (AGPL-3.0)
 - Runs on: Needs tmux and gh, GitHub's command line
-- GitHub: 9,024 stars, updated 2026-11-13
+- GitHub: 9,025 stars, updated 2026-11-13
 
 ## dmux
 
@@ -56,7 +60,7 @@ https://dmux.ai
 - How an agent uses it: HTTP API, on the same computer only
 - Price and licence: No paid version mentioned. Open source (MIT)
 - Runs on: Needs tmux 3.0, Node.js 18 and Git 2.20 or newer
-- GitHub: 1,837 stars, updated 2026-08-16
+- GitHub: 1,836 stars, updated 2026-08-16
 
 ## Emdash Classic
 
@@ -115,7 +119,7 @@ https://paradev.com
 - How an agent uses it: Command line, MCP, SDK, skills
 - Price and licence: Free on your own computer; paid plans with cloud workspaces from $20 per person, billed monthly. Open source (MIT)
 - Runs on: macOS; Linux is experimental; no Windows
-- GitHub: 17,716 stars, updated 2026-12-26
+- GitHub: 17,723 stars, updated 2026-12-26
 
 ## Parallel Code
 
@@ -175,7 +179,7 @@ https://worktrunk.dev
 - How an agent uses it: Command line, with plugins for Claude Code and Codex
 - Price and licence: No paid version mentioned. Open source (Apache-2.0)
 - Runs on: macOS, Linux, Windows; needs Git 2.43 or newer
-- GitHub: 13,148 stars, updated 2026-12-26
+- GitHub: 13,150 stars, updated 2026-12-26
 
 Data for agents (JSON): https://stillcuriouscat.com/tools/parallel-edits.json{% endraw %}
 

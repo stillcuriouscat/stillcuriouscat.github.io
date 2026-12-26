@@ -1,0 +1,131 @@
+---
+layout: single
+title: "Voice typing and dictation software for Linux (speech to text): Handy, Vocalinux and 9 more compared"
+description: "To speak Chinese, or Chinese with English words in it, use VocoType-linux: it understands the two mixed and needs no graphics card. On a Wayland desktop, use Voxtype, hyprwhspr or Vocalinux. If you want one tool for Linux, macOS and Windows, use Handy, Hex or OpenWhispr. To have it inside your input method, use VocoType-linux or Vinput. If the computer should also read text aloud and translate, use Speech Note. If you want a plain command for your own scripts, use nerd-dictation. VoType (made by us) also understands Chinese and English mixed, but it only works on X11 desktops."
+permalink: /tools/linux-voice-typing/
+zh: /zh/tools/linux-voice-typing/
+last_modified_at: 2026-12-27
+classes: tool-page
+---
+{% raw %}
+<p class="tool-foot">Updated 2026-12-27</p>
+<p>To speak Chinese, or Chinese with English words in it, use VocoType-linux: it understands the two mixed and needs no graphics card. On a Wayland desktop, use Voxtype, hyprwhspr or Vocalinux. If you want one tool for Linux, macOS and Windows, use Handy, Hex or OpenWhispr. To have it inside your input method, use VocoType-linux or Vinput. If the computer should also read text aloud and translate, use Speech Note. If you want a plain command for your own scripts, use nerd-dictation. VoType (made by us) also understands Chinese and English mixed, but it only works on X11 desktops.</p>
+<p>You speak, and the computer types your words into the window you are in. All the tools here run on Linux.</p>
+<p>Look at two things: <strong>whether it knows your language</strong> (the default model of many tools knows only English and other European languages, so Chinese needs another model), and <strong>whether your desktop is Wayland or X11</strong>. These are the new and the old way in which Linux shows windows. Type echo $XDG_SESSION_TYPE in a terminal to see which one you have.</p>
+<p>Click a name to jump to that tool:</p>
+<ul><li>Says that Chinese and English can be mixed: <a href="#vocotype-linux">VocoType-linux</a>, <a href="#votype">VoType</a></li><li>Says that it works on Wayland: <a href="#voxtype">Voxtype</a>, <a href="#hyprwhspr">hyprwhspr</a>, <a href="#vocalinux">Vocalinux</a>, <a href="#hex">Hex</a>, <a href="#openwhispr">OpenWhispr</a>, <a href="#nerd-dictation">nerd-dictation</a>, <a href="#speech-note">Speech Note</a>, <a href="#handy">Handy</a> (with limits)</li><li>Runs on Linux, macOS and Windows: <a href="#handy">Handy</a>, <a href="#hex">Hex</a>, <a href="#openwhispr">OpenWhispr</a></li><li>Lives in your input method: <a href="#vocotype-linux">VocoType-linux</a>, <a href="#fcitx5-vinput">Vinput</a></li><li>Also reads aloud and translates: <a href="#speech-note">Speech Note</a></li></ul>
+<details class="tool-terms"><summary>Words you will meet in the tables</summary><ul><li><strong>agent</strong>: an AI that does the work itself, such as Claude Code or Codex.</li><li><strong>command line</strong>: the agent uses the tool by typing a command.</li><li><strong>MCP</strong>: a common way to plug tools into an AI. Once added, the agent has new tools to use.</li><li><strong>skill</strong>: a guide written for an agent. The agent reads it and knows how to use the tool.</li><li><strong>SDK</strong>: a kit for programmers. You write a program that calls the tool.</li><li><strong>token</strong>: a small piece of text that an AI reads or writes. More tokens cost more money.</li><li><strong>HTML</strong>: the code behind a web page. A browser reads it to show the page.</li><li><strong>Markdown</strong>: plain text with simple marks for headings, lists and links. Easy to read for people and AI.</li><li><strong>JSON</strong>: a data format made for programs to read.</li><li><strong>pull request</strong>: a request to add your code changes to a project. Someone checks them first.</li><li><strong>virtual machine</strong>: a separate computer that runs inside your computer.</li><li><strong>WSL2</strong>: a Microsoft tool that lets Windows run Linux programs.</li></ul></details>
+<h2>The main points first</h2>
+<table class="tools">
+<thead><tr><th scope="col" class="tool">Tool</th><th scope="col">Chinese</th><th scope="col">Chinese and English mixed</th><th scope="col">Needs the Internet</th><th scope="col">Works on Wayland</th><th scope="col">Needs a graphics card</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#handy">Handy</a></th><td data-label="Chinese">Yes, with the SenseVoice, Whisper or Cohere model</td><td data-label="Chinese and English mixed">Not stated</td><td data-label="Needs the Internet">No, it runs on your own computer</td><td data-label="Works on Wayland">Yes, with limits: install ydotool or wtype, and add the shortcut in your desktop's settings</td><td data-label="Needs a graphics card">No. Parakeet V3 is made for the processor; Whisper uses a graphics card when there is one</td></tr>
+<tr><th scope="row"><a href="#hex">Hex</a></th><td data-label="Chinese">Yes, with the Qwen3-ASR model</td><td data-label="Chinese and English mixed">Not stated</td><td data-label="Needs the Internet">No, except to download a model the first time</td><td data-label="Works on Wayland">Yes</td><td data-label="Needs a graphics card">No, but it needs a Vulkan graphics driver</td></tr>
+<tr><th scope="row"><a href="#hyprwhspr">hyprwhspr</a></th><td data-label="Chinese">Yes, with Qwen3-ASR, which knows 22 Chinese dialects</td><td data-label="Chinese and English mixed">Not stated</td><td data-label="Needs the Internet">No; a cloud is optional</td><td data-label="Works on Wayland">Yes</td><td data-label="Needs a graphics card">No. The small Cohere model runs on the processor</td></tr>
+<tr><th scope="row"><a href="#nerd-dictation">nerd-dictation</a></th><td data-label="Chinese">Yes, with a Chinese model that you download</td><td data-label="Chinese and English mixed">Not stated</td><td data-label="Needs the Internet">No</td><td data-label="Works on Wayland">Yes, if you let dotool, ydotool or wtype do the typing</td><td data-label="Needs a graphics card">It runs on the processor; the largest models want a fast one</td></tr>
+<tr><th scope="row"><a href="#openwhispr">OpenWhispr</a></th><td data-label="Chinese">Yes</td><td data-label="Chinese and English mixed">The makers say you can switch language in the middle</td><td data-label="Needs the Internet">No; its cloud is optional</td><td data-label="Works on Wayland">Yes. On GNOME and KDE it is best to install ydotool</td><td data-label="Needs a graphics card">No. It uses a graphics card if it can, and the processor if not</td></tr>
+<tr><th scope="row"><a href="#speech-note">Speech Note</a></th><td data-label="Chinese">Yes, with a Chinese model downloaded in the app</td><td data-label="Chinese and English mixed">Not stated</td><td data-label="Needs the Internet">No</td><td data-label="Works on Wayland">Yes. Install ydotool; shortcuts work only on the latest KDE Plasma and GNOME</td><td data-label="Needs a graphics card">No. With an AMD or NVIDIA card, an add-on makes it faster</td></tr>
+<tr><th scope="row"><a href="#fcitx5-vinput">Vinput (fcitx5-vinput)</a></th><td data-label="Chinese">Yes, for example with the SenseVoice model</td><td data-label="Chinese and English mixed">Not stated</td><td data-label="Needs the Internet">No, unless you choose a cloud service</td><td data-label="Works on Wayland">Not stated</td><td data-label="Needs a graphics card">Not stated</td></tr>
+<tr><th scope="row"><a href="#vocalinux">Vocalinux</a></th><td data-label="Chinese">Yes, with Whisper or VOSK</td><td data-label="Chinese and English mixed">Not stated</td><td data-label="Needs the Internet">No, it runs on your own computer</td><td data-label="Works on Wayland">Yes</td><td data-label="Needs a graphics card">No. With the default whisper.cpp, an AMD, Intel or NVIDIA card makes it faster</td></tr>
+<tr><th scope="row"><a href="#vocotype-linux">VocoType-linux</a></th><td data-label="Chinese">Yes</td><td data-label="Chinese and English mixed">Yes</td><td data-label="Needs the Internet">No, it works without a network</td><td data-label="Works on Wayland">Not stated</td><td data-label="Needs a graphics card">No, an ordinary laptop is enough</td></tr>
+<tr><th scope="row"><a href="#votype">VoType</a></th><td data-label="Chinese">Yes</td><td data-label="Chinese and English mixed">Yes</td><td data-label="Needs the Internet">No</td><td data-label="Works on Wayland">No, it needs an X11 desktop</td><td data-label="Needs a graphics card">An NVIDIA card is recommended; without one you can set it to use the processor</td></tr>
+<tr><th scope="row"><a href="#voxtype">Voxtype</a></th><td data-label="Chinese">Yes, with SenseVoice or Paraformer</td><td data-label="Chinese and English mixed">Paraformer knows both; the pages do not say if you can mix them in one sentence</td><td data-label="Needs the Internet">No; cloud services are optional</td><td data-label="Works on Wayland">Yes, on Hyprland, Niri, Sway, GNOME and KDE</td><td data-label="Needs a graphics card">No, but a graphics card makes it much faster</td></tr>
+</tbody>
+</table>
+<h2>More about each tool</h2>
+<table class="tools">
+<thead><tr><th scope="col" class="tool">Tool</th><th scope="col" class="what">What it does</th><th scope="col" class="differs">How it differs from the others here</th><th scope="col" class="agent_use">How an agent uses it</th><th scope="col" class="price">Price and licence</th><th scope="col" class="systems">Runs on</th></tr></thead>
+<tbody>
+<tr id="handy">
+<th scope="row"><a href="https://handy.computer">Handy</a><small>43,945 stars<br>updated 2026-12-22</small></th>
+<td class="what" data-label="What it does">Hold a shortcut and speak. When you let go, the words appear in the text field you are in.</td>
+<td class="differs" data-label="How it differs from the others here"><ul><li>It runs on Linux, macOS and Windows, so you can use it on all your computers.</li><li>It has several models to choose from: Parakeet is fast, and Whisper knows over 99 languages.</li><li>Your own script can change the text before it is pasted.</li></ul></td>
+<td class="agent_use" data-label="How an agent uses it">Command line</td>
+<td class="price" data-label="Price and licence">Free. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">Linux, macOS, Windows</td>
+</tr>
+<tr id="hex">
+<th scope="row"><a href="https://github.com/anomalyco/hex">Hex</a><small>11,933 stars<br>updated 2026-12-26</small></th>
+<td class="what" data-label="What it does">Hold a shortcut and speak, let go, and the text is pasted into the app you are in.</td>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Some models write while you talk, so the text is ready when you let go.</li><li>You can set steps that every text goes through, such as replacing words.</li><li>It can write down meetings; you have to turn this on.</li></ul></td>
+<td class="agent_use" data-label="How an agent uses it">Command line, MCP, SDK, an API on your own computer</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">Linux, macOS, Windows</td>
+</tr>
+<tr id="hyprwhspr">
+<th scope="row"><a href="https://hyprwhspr.com">hyprwhspr</a><small>1,314 stars<br>updated 2026-12-26</small></th>
+<td class="what" data-label="What it does">Voice typing made for Linux. Press a shortcut to start and again to stop, and the text is pasted into the current window.</td>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Five ways to record, such as hold to talk, always on, or long recordings you can pause.</li><li>You can set how it pastes for each program, and let it send at once.</li><li>It can write what you say in another language as English.</li></ul></td>
+<td class="agent_use" data-label="How an agent uses it">Command line</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">Linux: Arch, Debian, Ubuntu, Fedora, openSUSE, NixOS; needs Python 3.11 to 3.15</td>
+</tr>
+<tr id="nerd-dictation">
+<th scope="row"><a href="https://github.com/ideasman42/nerd-dictation">nerd-dictation</a><small>1,953 stars<br>updated 2025-10-10</small></th>
+<td class="what" data-label="What it does">A small command. One command starts listening, another stops it, and the text is typed into the current window.</td>
+<td class="differs" data-label="How it differs from the others here"><ul><li>By default the text appears while you speak.</li><li>You can change the text in any way with a Python script of your own.</li><li>You set the shortcuts yourself, by binding the start and stop commands to keys.</li><li>Nothing stays running in the background, so each start takes a moment, more so with a slow disk.</li></ul></td>
+<td class="agent_use" data-label="How an agent uses it">Command line; it can hand the text to another program</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (GPL-3.0)</td>
+<td class="systems" data-label="Runs on">Linux only; needs Python 3.6 or newer</td>
+</tr>
+<tr id="openwhispr">
+<th scope="row"><a href="https://openwhispr.com">OpenWhispr</a><small>14,201 stars<br>updated 2026-12-25</small></th>
+<td class="what" data-label="What it does">A desktop app. Press a hotkey and speak, and the words appear at your cursor. An AI can tidy the text, and it takes meeting notes.</td>
+<td class="differs" data-label="How it differs from the others here"><ul><li>It notices a Zoom or Teams call by itself and writes it down.</li><li>It learns the names and terms that you correct.</li><li>You can also use its cloud; the free plan has 2,000 words a week.</li></ul></td>
+<td class="agent_use" data-label="How an agent uses it">Command line, MCP, HTTP API; the free plan has no MCP or API</td>
+<td class="price" data-label="Price and licence">Free for all that runs on your computer; Pro is $8 a month, or $6.67 a month paid yearly. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">Linux, macOS, Windows</td>
+</tr>
+<tr id="speech-note">
+<th scope="row"><a href="https://github.com/mkiol/dsnote">Speech Note</a><small>1,743 stars<br>updated 2026-12-23</small></th>
+<td class="what" data-label="What it does">A desktop app that writes down what you say as notes, reads text aloud and translates.</td>
+<td class="differs" data-label="How it differs from the others here"><ul><li>It writes, reads aloud and translates on your own computer, without a network.</li><li>The text goes into its own notepad. With a shortcut it can also go straight into another window.</li><li>It can turn a recording into a subtitle file (SRT).</li><li>The download is large, and so is the disk space it needs.</li></ul></td>
+<td class="agent_use" data-label="How an agent uses it">Command line</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (MPL-2.0)</td>
+<td class="systems" data-label="Runs on">Linux (installed with Flatpak) and Sailfish OS, a phone system</td>
+</tr>
+<tr id="fcitx5-vinput">
+<th scope="row"><a href="https://vinput-universe.github.io/">Vinput (fcitx5-vinput)</a><small>706 stars<br>updated 2026-12-26</small></th>
+<td class="what" data-label="What it does">Voice typing that lives in your Linux input method: Fcitx5, Fcitx4 or IBus. Hold a key and speak, and let go for the text.</td>
+<td class="differs" data-label="How it differs from the others here"><ul><li>It can recognise speech on your computer, or use a cloud such as Doubao, Aliyun Bailian or ElevenLabs.</li><li>Select some text and say how to change it, and it is changed.</li><li>It also runs on Kylin and UOS, two Linux systems made in China.</li><li>An AI model can correct, format or translate the text.</li></ul></td>
+<td class="agent_use" data-label="How an agent uses it">Command line</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (GPL-3.0)</td>
+<td class="systems" data-label="Runs on">Linux: Arch, Fedora, openSUSE, Ubuntu, Debian, Nix</td>
+</tr>
+<tr id="vocalinux">
+<th scope="row"><a href="https://vocalinux.com">Vocalinux</a><small>1,092 stars<br>updated 2026-12-26</small></th>
+<td class="what" data-label="What it does">A Linux desktop app. Hold the right Alt key and speak, and the text is typed into the window you are in.</td>
+<td class="differs" data-label="How it differs from the others here"><ul><li>You can switch between five recognition engines: whisper.cpp, Whisper, Faster Whisper, VOSK and Parakeet.</li><li>You can say punctuation and line breaks.</li><li>Your own script can change the text before it is typed.</li></ul></td>
+<td class="agent_use" data-label="How an agent uses it">Not stated</td>
+<td class="price" data-label="Price and licence">Free, no account. Open source (AGPL-3.0)</td>
+<td class="systems" data-label="Runs on">Linux: Ubuntu 24.04, Debian 12, Fedora 42 or newer, Arch, openSUSE</td>
+</tr>
+<tr id="vocotype-linux">
+<th scope="row"><a href="https://github.com/LeonardNJU/VocoType-linux">VocoType-linux</a><small>321 stars<br>updated 2026-12-17</small></th>
+<td class="what" data-label="What it does">Voice typing made for Chinese. Hold F9 and speak; the text comes when you let go.</td>
+<td class="differs" data-label="How it differs from the others here"><ul><li>It works inside your input method. In Fcitx 5 you can go on typing with Pinyin or Rime.</li><li>You can edit by voice: replace, rewrite, translate or undo.</li><li>Spoken dates, times and amounts are written as numbers.</li><li>You can connect an AI model to smooth out long sentences.</li></ul></td>
+<td class="agent_use" data-label="How an agent uses it">Not stated</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (GPL-3.0)</td>
+<td class="systems" data-label="Runs on">Linux (Debian, Ubuntu, Fedora, Arch, with Fcitx 5 or IBus); macOS 13 or newer on Apple chips</td>
+</tr>
+<tr id="votype">
+<th scope="row"><a href="https://github.com/stillcuriouscat/votype">VoType</a> (made by us)<small>1 stars<br>updated 2026-12-23</small></th>
+<td class="what" data-label="What it does">Voice typing for Linux. Press a hotkey to start and again to stop, and the text is typed at your cursor.</td>
+<td class="differs" data-label="How it differs from the others here"><ul><li>You can switch between four models; the default, SenseVoice, understands Chinese and English mixed.</li><li>Terminals and other programs paste with different keys, and VoType picks the right one.</li><li>Claude can correct the text, and the corrections are remembered.</li><li>The first start takes 20 to 30 seconds.</li></ul></td>
+<td class="agent_use" data-label="How an agent uses it">Command line</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">Ubuntu 22.04 or newer; needs Python 3.8 or newer</td>
+</tr>
+<tr id="voxtype">
+<th scope="row"><a href="https://voxtype.io">Voxtype</a><small>1,935 stars<br>updated 2026-12-26</small></th>
+<td class="what" data-label="What it does">Hold a key and speak, let go, and the text is typed at your cursor. Made for Wayland first.</td>
+<td class="differs" data-label="How it differs from the others here"><ul><li>It has a meeting mode that keeps recording, tells speakers apart and saves subtitles or Markdown.</li><li>It brings a skill with which Claude Code or Codex sets it up for your computer.</li><li>Nine recognition engines run on your computer, and two cloud services are optional.</li></ul></td>
+<td class="agent_use" data-label="How an agent uses it">Command line, skill</td>
+<td class="price" data-label="Price and licence">No subscription. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">Linux: Ubuntu 24.04, Fedora 39 or newer, Arch, Debian Trixie; macOS</td>
+</tr>
+</tbody>
+</table>
+<p class="tool-foot"><a href="/tools/linux-voice-typing.json">Data for agents (JSON)</a></p>
+<p><a href="/tools/">See all 6 classes of tools</a></p>
+{% endraw %}

@@ -1,10 +1,14 @@
 ---
-title: "一个人管很多个 agent"
+title: "同时开好几个 Claude Code、Codex，用什么工具管理：Orca、T3 Code 等 11 个对比"
 permalink: /zh/tools/many-agents.md
 tools_in: zh
 sitemap: false
 ---
-{% raw %}# 一个人管很多个 agent
+{% raw %}# 同时开好几个 Claude Code、Codex，用什么工具管理：Orca、T3 Code 等 11 个对比
+
+更新于 2026-12-27
+
+想在终端里看哪个 agent 在等你，用 Herdr；用 Mac 的话，也可以用 cmux。想在电脑和手机上都能管，用 Orca、T3 Code 或 Paseo。人在外面，想用手机接着指挥电脑上的 Claude Code、Codex，用 Happy。想让一个领头的 agent 去拆活、派活，用 Orca、Orchestrator.inc、Gas Town 或 OrchPlay。想在 Slack 里回答 agent 的问题，用 OrchPlay（我们自己做的）。Orca 也能在 Slack 里派活。
 
 同时开着五六个 agent 时，最头疼的是不知道哪个做完了、哪个停在那里等你回话。这类工具把所有 agent 放在一个地方，哪个在等你，一眼看得出来。
 
@@ -87,7 +91,7 @@ https://nimbalyst.com
 - agent 怎么用：软件里的 agent 能用软件自带的 MCP 工具；说明书没写软件外面的 agent 怎么用
 - 要不要钱、开不开源：免费。开源（MIT）
 - 在什么系统上跑：macOS 13 以上、Linux、Windows；手机版只有 iOS
-- GitHub：2,245 星、2026-12-25 更新
+- GitHub：2,246 星、2026-12-25 更新
 
 ## Orca
 
@@ -102,7 +106,7 @@ https://orca.dev
 - agent 怎么用：命令行
 - 要不要钱、开不开源：免费，用你自己的 Claude Code 或 Codex。开源（MIT）
 - 在什么系统上跑：macOS、Linux、Windows；手机版有 iOS 和安卓
-- GitHub：21.4 万星、2026-12-26 更新
+- GitHub：21.5 万星、2026-12-26 更新
 
 ## Orchestrator.inc
 

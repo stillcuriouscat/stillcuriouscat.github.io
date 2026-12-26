@@ -1,11 +1,12 @@
 {
+ "updated": "2026-12-27",
  "title": {
-  "zh": "几个 agent 同时改一个项目，互不打架",
-  "en": "Several agents on one project without clashes"
+  "zh": "几个 Claude Code、Codex 同时改一个项目，怎么不冲突：Worktrunk、Claude Squad 等 11 个对比",
+  "en": "Run Claude Code and Codex in parallel on one repo without conflicts: Worktrunk, Claude Squad and 9 more compared"
  },
  "intro": {
-  "zh": "两个 agent 在同一个文件夹里改代码，一个会盖掉另一个写的东西。最常见的办法是给每个 agent 一份单独的项目文件夹，改完再合到一起。这种文件夹在 git 里叫 worktree。\n\n挑的时候先看两点：**新文件夹能不能马上开工**（依赖包、.env 会不会一起带过去）；**改完怎么合回来**（一条命令、点按钮，还是走合并请求）。“一个人管很多个 agent”那一类里的 Orca、Paseo、T3 Code、Orchestrator.inc 等，也会给每个 agent 单独的文件夹。",
-  "en": "When two agents edit in the same folder, one overwrites the other. The usual answer is a separate copy of the project for each agent, merged at the end. Git calls such a copy a worktree.\n\nLook at two things: **whether a new copy is ready for work** (do the dependencies and .env come along?), and **how the work comes back** (a command, a button or a pull request). Several tools in the “One person, many agents” class, such as Orca, Paseo, T3 Code and Orchestrator.inc, also give each agent its own copy."
+  "zh": "最常见的办法是给每个 agent 一份单独的项目文件夹，在 git 里叫 worktree。只用 Claude Code 的话，启动时加上 --worktree 就行，不用另外装东西。想用几条短命令来开文件夹、合并、删掉，用 Worktrunk。想在终端里连 agent 一起启动，用 Claude Squad、workmux 或 dmux。想用桌面软件，用 Paradev、Emdash Classic 或 Parallel Code。不想复制项目，用 GitButler，几个 agent 在同一个文件夹里改，改动会分到不同的分支上。\n\n两个 agent 在同一个文件夹里改代码，一个会盖掉另一个写的东西。最常见的办法是给每个 agent 一份单独的项目文件夹，改完再合到一起。这种文件夹在 git 里叫 worktree。\n\n挑的时候先看两点：**新文件夹能不能马上开工**（依赖包、.env 会不会一起带过去）；**改完怎么合回来**（一条命令、点按钮，还是走合并请求）。“一个人管很多个 agent”那一类里的 Orca、Paseo、T3 Code、Orchestrator.inc 等，也会给每个 agent 单独的文件夹。",
+  "en": "The usual way is to give each agent its own copy of the project, which git calls a worktree. If you only use Claude Code, start it with --worktree; there is nothing else to install. To make, merge and remove copies with a few short commands, use Worktrunk. To start the agents too, from a terminal, use Claude Squad, workmux or dmux. For a desktop app, use Paradev, Emdash Classic or Parallel Code. If you do not want copies, use GitButler: the agents work in one folder, and it sorts their changes into separate branches.\n\nWhen two agents edit in the same folder, one overwrites the other. The usual answer is a separate copy of the project for each agent, merged at the end. Git calls such a copy a worktree.\n\nLook at two things: **whether a new copy is ready for work** (do the dependencies and .env come along?), and **how the work comes back** (a command, a button or a pull request). Several tools in the “One person, many agents” class, such as Orca, Paseo, T3 Code and Orchestrator.inc, also give each agent its own copy."
  },
  "groups": [
   {
@@ -25,7 +26,7 @@
    "en": "No copies, everyone works in one folder: GitButler, MCP Agent Mail"
   }
  ],
- "read_from_github": "2026-12-26",
+ "read_from_github": "2026-12-27",
  "tools": [
   {
    "name": "Claude Code 自带的 --worktree",
@@ -252,7 +253,7 @@
     "license": "AGPL-3.0",
     "pushed": "2026-11-13",
     "read": "2026-12-26",
-    "stars": 9024
+    "stars": 9025
    }
   },
   {
@@ -353,7 +354,7 @@
     "license": "MIT",
     "pushed": "2026-08-16",
     "read": "2026-12-26",
-    "stars": 1837
+    "stars": 1836
    }
   },
   {
@@ -824,7 +825,7 @@
     "license": "MIT",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 17716
+    "stars": 17723
    }
   },
   {
@@ -1282,7 +1283,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 13148
+    "stars": 13150
    }
   }
  ]

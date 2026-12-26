@@ -1,10 +1,14 @@
 ---
-title: "把网页变成干净的文字给 AI 读"
+title: "把网页正文提取成 Markdown 给 AI 读，用哪个工具：Firecrawl、Jina Reader 等 11 个对比"
 permalink: /zh/tools/page-to-text.md
 tools_in: zh
 sitemap: false
 ---
-{% raw %}# 把网页变成干净的文字给 AI 读
+{% raw %}# 把网页正文提取成 Markdown 给 AI 读，用哪个工具：Firecrawl、Jina Reader 等 11 个对比
+
+更新于 2026-12-27
+
+手上只有一个网址，用 Jina Reader：在网址前面加上 https://r.jina.ai/ ，打开就是干净的文字，什么都不用装。要读完一整个网站，用 Firecrawl、Crawl4AI 或 webclaw。手上已经有 HTML，只想留下正文，用 Readability.js；想转成 Markdown，用 Turndown 或 mdream。会写 Python，可以用 Trafilatura 下载网页，取出正文、作者和日期，不过它不会运行网页里的 JavaScript。要转 PDF、Word、Excel，用 MarkItDown。
 
 网页里除了正文，还有菜单、广告、页尾和大量代码。整页丢给 AI，费钱，也容易读错。这类工具先把网页收拾成干净的文字，再交给 AI。
 
@@ -87,7 +91,7 @@ https://github.com/microsoft/markitdown
 - agent 怎么用：命令行、Python 库、MCP
 - 要不要钱、开不开源：自带的转换在本机跑，不花钱；选用微软 Azure 的识别服务才收费。开源（MIT）
 - 在什么系统上跑：要先装 Python 3.10 到 3.14
-- GitHub：20.4 万星、2026-12-14 更新
+- GitHub：20.5 万星、2026-12-14 更新
 
 ## mdream
 
@@ -130,7 +134,7 @@ https://scrapling.readthedocs.io
 - agent 怎么用：命令行、Python 库、MCP、skill
 - 要不要钱、开不开源：没提收费版。开源（BSD-3-Clause）
 - 在什么系统上跑：要先装 Python 3.10 以上；要用到浏览器的功能，还得再装一个浏览器
-- GitHub：11.1 万星、2026-12-25 更新
+- GitHub：11.1 万星、2026-12-26 更新
 
 ## Trafilatura
 
@@ -146,7 +150,7 @@ https://trafilatura.readthedocs.io
 - agent 怎么用：命令行、Python 库
 - 要不要钱、开不开源：没提收费版。开源（Apache-2.0）
 - 在什么系统上跑：用 pip 安装，说明书没提限哪个系统
-- GitHub：7,381 星、2026-12-22 更新
+- GitHub：7,382 星、2026-12-22 更新
 
 ## Turndown
 

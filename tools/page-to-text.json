@@ -1,11 +1,12 @@
 {
+ "updated": "2026-12-27",
  "title": {
-  "zh": "把网页变成干净的文字给 AI 读",
-  "en": "Turn web pages into clean text for an AI"
+  "zh": "把网页正文提取成 Markdown 给 AI 读，用哪个工具：Firecrawl、Jina Reader 等 11 个对比",
+  "en": "Tools that turn web pages into Markdown for AI agents: Firecrawl, Jina Reader and 9 more compared"
  },
  "intro": {
-  "zh": "网页里除了正文，还有菜单、广告、页尾和大量代码。整页丢给 AI，费钱，也容易读错。这类工具先把网页收拾成干净的文字，再交给 AI。\n\n挑的时候先看两点：**要不要工具自己去下载网页**（有的工具只处理你给的 HTML）；**要读的网页是不是靠 JavaScript 才显示内容**（不会开浏览器的工具，读到的是空的）。",
-  "en": "Besides the text, a web page holds menus, ads, footers and a lot of code. Giving all of it to an AI costs money and leads to mistakes. These tools clean the page first.\n\nLook at two things: **whether the tool fetches the page itself** (some only take HTML you already have), and **whether your pages need JavaScript to show anything** (a tool without a browser sees an empty page)."
+  "zh": "手上只有一个网址，用 Jina Reader：在网址前面加上 https://r.jina.ai/ ，打开就是干净的文字，什么都不用装。要读完一整个网站，用 Firecrawl、Crawl4AI 或 webclaw。手上已经有 HTML，只想留下正文，用 Readability.js；想转成 Markdown，用 Turndown 或 mdream。会写 Python，可以用 Trafilatura 下载网页，取出正文、作者和日期，不过它不会运行网页里的 JavaScript。要转 PDF、Word、Excel，用 MarkItDown。\n\n网页里除了正文，还有菜单、广告、页尾和大量代码。整页丢给 AI，费钱，也容易读错。这类工具先把网页收拾成干净的文字，再交给 AI。\n\n挑的时候先看两点：**要不要工具自己去下载网页**（有的工具只处理你给的 HTML）；**要读的网页是不是靠 JavaScript 才显示内容**（不会开浏览器的工具，读到的是空的）。",
+  "en": "If you have an address, use Jina Reader: put https://r.jina.ai/ in front of it and you get the page as clean text, with nothing to install. To read a whole site, use Firecrawl, Crawl4AI or webclaw. If you already have the HTML, use Readability.js to keep only the article, or Turndown or mdream to turn it into Markdown. If you write Python, Trafilatura downloads a page and takes out the text, author and date, but it does not run JavaScript. For PDF, Word and Excel files, use MarkItDown.\n\nBesides the text, a web page holds menus, ads, footers and a lot of code. Giving all of it to an AI costs money and leads to mistakes. These tools clean the page first.\n\nLook at two things: **whether the tool fetches the page itself** (some only take HTML you already have), and **whether your pages need JavaScript to show anything** (a tool without a browser sees an empty page)."
  },
  "groups": [
   {
@@ -29,7 +30,7 @@
    "en": "Mainly for files such as PDF and Word: MarkItDown"
   }
  ],
- "read_from_github": "2026-12-26",
+ "read_from_github": "2026-12-27",
  "tools": [
   {
    "name": "Crawl4AI",
@@ -177,7 +178,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-25",
     "read": "2026-12-26",
-    "stars": 89443
+    "stars": 89455
    }
   },
   {
@@ -279,7 +280,7 @@
     "license": "MIT",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 10587
+    "stars": 10592
    }
   },
   {
@@ -410,7 +411,7 @@
     "license": "AGPL-3.0",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 224116
+    "stars": 224206
    }
   },
   {
@@ -543,7 +544,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-23",
     "read": "2026-12-26",
-    "stars": 12358
+    "stars": 12359
    }
   },
   {
@@ -656,7 +657,7 @@
     "license": "MIT",
     "pushed": "2026-12-14",
     "read": "2026-12-26",
-    "stars": 204490
+    "stars": 204561
    }
   },
   {
@@ -876,7 +877,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-08-04",
     "read": "2026-12-26",
-    "stars": 11595
+    "stars": 11596
    }
   },
   {
@@ -984,9 +985,9 @@
    "github": {
     "archived": false,
     "license": "BSD-3-Clause",
-    "pushed": "2026-12-25",
+    "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 110600
+    "stars": 110628
    }
   },
   {
@@ -1103,7 +1104,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-22",
     "read": "2026-12-26",
-    "stars": 7381
+    "stars": 7382
    }
   },
   {

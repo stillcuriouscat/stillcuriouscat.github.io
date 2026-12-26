@@ -1,0 +1,239 @@
+---
+title: "Linux 语音输入用哪个工具：VocoType-linux、Handy 等 11 个对比"
+permalink: /zh/tools/linux-voice-typing.md
+tools_in: zh
+sitemap: false
+---
+{% raw %}# Linux 语音输入用哪个工具：VocoType-linux、Handy 等 11 个对比
+
+更新于 2026-12-27
+
+想说中文，或者说中文时夹着英文，用 VocoType-linux：中英文混着说也认得，不用显卡。桌面是 Wayland 的，可以用 Voxtype、hyprwhspr 或 Vocalinux。Linux、macOS、Windows 都要用，选 Handy、Hex 或 OpenWhispr。想装在输入法里，跟拼音一起用，选 VocoType-linux 或 Vinput。除了听写，还想让电脑念字、做翻译，用 Speech Note。只想要一条命令，好写进自己的脚本，用 nerd-dictation。VoType（我们自己做的）也认得中英文混着说的话，但只能在 X11 桌面上用。
+
+对着电脑说话，电脑把你的话变成字，打进你正在用的窗口。这里的工具都能在 Linux 上用。
+
+挑的时候先看两点：**会不会你说的那种话**（很多工具默认的模型只会英文和欧洲的语言，说中文要换模型）；**你的桌面是 Wayland 还是 X11**。这是 Linux 显示窗口的新旧两套办法，在终端里打 echo $XDG_SESSION_TYPE，就能看到你用的是哪一套。
+
+- 写明了中英文能混着说：VocoType-linux、VoType
+- 写明了能在 Wayland 桌面上用：Voxtype、hyprwhspr、Vocalinux、Hex、OpenWhispr、nerd-dictation、Speech Note、Handy（支持得不全）
+- Linux、macOS、Windows 都能用：Handy、Hex、OpenWhispr
+- 装在输入法里用：VocoType-linux、Vinput
+- 也能念字、做翻译：Speech Note
+
+## Handy
+
+https://handy.computer
+
+- 做什么：按住快捷键说话，松开以后，字就出现在你正在用的输入框里。
+- 跟表里别的比，不一样在哪：
+  - Linux、macOS、Windows 都有，换电脑也能接着用。
+  - 带好几个识别模型，自己挑：Parakeet 快，Whisper 认得的语言多，有 99 种以上。
+  - 字贴进去之前，可以先交给你自己写的脚本改一遍。
+- 能不能说中文：能，要选 SenseVoice、Whisper 或 Cohere 的模型
+- 中文英文能不能混着说：说明书没写
+- 要不要联网：不用，在自己电脑上识别
+- Wayland 上能不能用：能用，但支持得不全：要另外装 ydotool 或 wtype，快捷键要自己在桌面设置里加
+- 要不要显卡：不用。Parakeet V3 用处理器就跑得快，Whisper 有显卡会更快
+- agent 怎么用：命令行
+- 要不要钱、开不开源：免费。开源（MIT）
+- 在什么系统上跑：Linux、macOS、Windows
+- GitHub：4.4 万星、2026-12-22 更新
+
+## Hex
+
+https://github.com/anomalyco/hex
+
+- 做什么：按住快捷键说话，松开，字就贴进你正在用的软件。
+- 跟表里别的比，不一样在哪：
+  - 有的模型边听边写，你一松手字就好了。
+  - 可以定几个步骤，每次写出来的字都照着改一遍，比如换掉某些词。
+  - 能把会议通话写成文字，这个功能要自己打开。
+- 能不能说中文：能，用 Qwen3-ASR 模型
+- 中文英文能不能混着说：说明书没写
+- 要不要联网：不用。只有第一次要下载模型
+- Wayland 上能不能用：能
+- 要不要显卡：不用，不过要装 Vulkan 显示驱动
+- agent 怎么用：命令行、MCP、开发包、本机上的 API
+- 要不要钱、开不开源：没提收费版。开源（MIT）
+- 在什么系统上跑：Linux、macOS、Windows
+- GitHub：1.2 万星、2026-12-26 更新
+
+## hyprwhspr
+
+https://hyprwhspr.com
+
+- 做什么：给 Linux 做的语音输入。按一次快捷键开始说，再按一次，字就贴进当前窗口。
+- 跟表里别的比，不一样在哪：
+  - 五种录法可以选，比如按住说、一直听、录一长段中间能暂停。
+  - 不同的软件可以设不同的贴法，还能贴完就自动发送。
+  - 能把你说的外语直接写成英文。
+- 能不能说中文：能，用 Qwen3-ASR，写明会 22 种中文方言
+- 中文英文能不能混着说：说明书没写
+- 要不要联网：不用；云服务可以选
+- Wayland 上能不能用：能
+- 要不要显卡：不用。选 Cohere 的小模型，用处理器就行
+- agent 怎么用：命令行
+- 要不要钱、开不开源：没提收费版。开源（MIT）
+- 在什么系统上跑：Linux：Arch、Debian、Ubuntu、Fedora、openSUSE、NixOS。要先装 Python 3.11 到 3.15
+- GitHub：1,314 星、2026-12-26 更新
+
+## nerd-dictation
+
+https://github.com/ideasman42/nerd-dictation
+
+- 做什么：一个小命令。打一条命令开始听，再打一条停下，字就打进当前窗口。
+- 跟表里别的比，不一样在哪：
+  - 默认边说边出字。
+  - 认出来的字想怎么改，就自己写一段 Python 脚本。
+  - 快捷键要自己设：把开始和停下两条命令绑到按键上。
+  - 后台不留程序，所以每次开头要等一下，硬盘慢的电脑更明显。
+- 能不能说中文：能，要另外下载中文模型
+- 中文英文能不能混着说：说明书没写
+- 要不要联网：不用
+- Wayland 上能不能用：能，要换成 dotool、ydotool 或 wtype 来打字
+- 要不要显卡：用处理器跑，最大的模型要快一点的处理器
+- agent 怎么用：命令行，能把认出来的字直接交给别的程序
+- 要不要钱、开不开源：没提收费版。开源（GPL-3.0）
+- 在什么系统上跑：只有 Linux 版。要先装 Python 3.6 以上
+- GitHub：1,953 星、2025-10-10 更新
+
+## OpenWhispr
+
+https://openwhispr.com
+
+- 做什么：桌面软件。按快捷键说话，字就出现在光标那里。还能让 AI 把话理顺、记会议。
+- 跟表里别的比，不一样在哪：
+  - 自己会发现你在开 Zoom、Teams 会议，把会议写成文字。
+  - 你改过的人名、行话，它会记住。
+  - 用官方的云服务也行，免费版每周 2000 字。
+- 能不能说中文：能
+- 中文英文能不能混着说：官方说，说到一半换语言也跟得上
+- 要不要联网：不用；想用云服务也行
+- Wayland 上能不能用：能。在 GNOME、KDE 上最好装上 ydotool
+- 要不要显卡：不用。有显卡就用显卡，用不了就换成处理器
+- agent 怎么用：命令行、MCP、HTTP API；免费版不含 MCP 和 API
+- 要不要钱、开不开源：在自己电脑上跑的全免费；Pro 版每月 8 美元，按年付每月 6.67 美元。开源（MIT）
+- 在什么系统上跑：Linux、macOS、Windows
+- GitHub：1.4 万星、2026-12-25 更新
+
+## Speech Note
+
+https://github.com/mkiol/dsnote
+
+- 做什么：一个桌面软件：把你说的话写成笔记，也能把字念出来、做翻译。
+- 跟表里别的比，不一样在哪：
+  - 听写、朗读、翻译三件事都在自己电脑上做，不用联网。
+  - 字先进软件里的笔记本。设好快捷键，也能直接打进别的窗口。
+  - 能把录音变成字幕文件（SRT）。
+  - 安装包很大，装好以后也占很多硬盘。
+- 能不能说中文：能，要在软件里下载中文模型
+- 中文英文能不能混着说：说明书没写
+- 要不要联网：不用
+- Wayland 上能不能用：能。要另外装 ydotool；快捷键只在新版的 KDE Plasma 和 GNOME 上能用
+- 要不要显卡：不用。有 AMD 或 NVIDIA 显卡，装一个附加包会更快
+- agent 怎么用：命令行
+- 要不要钱、开不开源：没提收费版。开源（MPL-2.0）
+- 在什么系统上跑：Linux（用 Flatpak 安装）、Sailfish OS 手机系统
+- GitHub：1,743 星、2026-12-23 更新
+
+## Vinput (fcitx5-vinput)
+
+https://vinput-universe.github.io/
+
+- 做什么：装在 Linux 输入法里的语音输入，Fcitx5、Fcitx4、IBus 都能用。按住一个键说话，松开就出字。
+- 跟表里别的比，不一样在哪：
+  - 可以在自己电脑上识别，也可以换成豆包、阿里百炼、ElevenLabs 的云服务。
+  - 选中一段字，说出要怎么改，这段字就会照着改。
+  - 银河麒麟、统信 UOS 这两个国产系统上也能用。
+  - 可以让大模型帮你改错字、整理格式、翻译。
+- 能不能说中文：能，比如用 SenseVoice 模型
+- 中文英文能不能混着说：说明书没写
+- 要不要联网：不用；换成云服务才要
+- Wayland 上能不能用：说明书没写
+- 要不要显卡：说明书没写
+- agent 怎么用：命令行
+- 要不要钱、开不开源：没提收费版。开源（GPL-3.0）
+- 在什么系统上跑：Linux：Arch、Fedora、openSUSE、Ubuntu、Debian、Nix
+- GitHub：706 星、2026-12-26 更新
+
+## Vocalinux
+
+https://vocalinux.com
+
+- 做什么：Linux 桌面软件。按住右边的 Alt 键说话，字就打进你正在用的窗口。
+- 跟表里别的比，不一样在哪：
+  - 五种识别程序可以换着用：whisper.cpp、Whisper、Faster Whisper、VOSK、Parakeet。
+  - 能用说话来加标点和换行。
+  - 字打出来之前，可以先交给你自己写的脚本改一遍。
+- 能不能说中文：能，用 Whisper 或 VOSK
+- 中文英文能不能混着说：说明书没写
+- 要不要联网：不用，在自己电脑上识别
+- Wayland 上能不能用：能
+- 要不要显卡：不用。用默认的 whisper.cpp 时，AMD、Intel、NVIDIA 显卡都能让它快一点
+- agent 怎么用：说明书没写
+- 要不要钱、开不开源：免费，不用注册。开源（AGPL-3.0）
+- 在什么系统上跑：Linux：Ubuntu 24.04、Debian 12、Fedora 42 以上，Arch，openSUSE
+- GitHub：1,092 星、2026-12-26 更新
+
+## VocoType-linux
+
+https://github.com/LeonardNJU/VocoType-linux
+
+- 做什么：给中文做的语音输入。按住 F9 说话，松开就出字。
+- 跟表里别的比，不一样在哪：
+  - 和输入法合在一起用。在 Fcitx 5 里，拼音、Rime 照样能打字。
+  - 能用说话来改字：替换、改写、翻译、撤销。
+  - 说出来的日期、时间、金额，会写成平常的数字格式。
+  - 可以另外接一个大模型，把长句子改顺。
+- 能不能说中文：能
+- 中文英文能不能混着说：能
+- 要不要联网：不用，断网也能用
+- Wayland 上能不能用：说明书没写
+- 要不要显卡：不用，普通笔记本就行
+- agent 怎么用：说明书没写
+- 要不要钱、开不开源：没提收费版。开源（GPL-3.0）
+- 在什么系统上跑：Linux（Debian、Ubuntu、Fedora、Arch，要有 Fcitx 5 或 IBus）；macOS 13 以上，苹果芯片
+- GitHub：321 星、2026-12-17 更新
+
+## VoType（我们自己做的）
+
+https://github.com/stillcuriouscat/votype
+
+- 做什么：Linux 上的语音输入。按一次快捷键开始说，再按一次停，字就打在光标那里。
+- 跟表里别的比，不一样在哪：
+  - 四个识别模型可以换，默认用的 SenseVoice 会认中英文混着说的话。
+  - 在终端里和在别的软件里，粘贴的按键不一样，VoType 会自己换。
+  - 可以让 Claude 帮着改错字，改过的词会记下来。
+  - 第一次启动要等 20 到 30 秒。
+- 能不能说中文：能
+- 中文英文能不能混着说：能
+- 要不要联网：不用
+- Wayland 上能不能用：不能，要用 X11 桌面
+- 要不要显卡：最好有 NVIDIA 显卡；没有也能改成用处理器
+- agent 怎么用：命令行
+- 要不要钱、开不开源：没提收费版。开源（MIT）
+- 在什么系统上跑：Ubuntu 22.04 以上。要先装 Python 3.8 以上
+- GitHub：1 星、2026-12-23 更新
+
+## Voxtype
+
+https://voxtype.io
+
+- 做什么：按住一个键说话，松开，字就打在光标那里。先照着 Wayland 桌面做的。
+- 跟表里别的比，不一样在哪：
+  - 有开会模式：一直记，分得出是谁在说，能存成字幕或 Markdown。
+  - 带一份 skill，让 Claude Code、Codex 照着你的电脑替你设置好。
+  - 九种识别程序在自己电脑上跑，另有两种云服务可以选。
+- 能不能说中文：能，用 SenseVoice 或 Paraformer
+- 中文英文能不能混着说：Paraformer 两种话都会。能不能在一句里混着说，没写
+- 要不要联网：不用；云服务可以选
+- Wayland 上能不能用：能。Hyprland、Niri、Sway、GNOME、KDE 都写明能用
+- 要不要显卡：不用，有显卡会快很多
+- agent 怎么用：命令行、skill
+- 要不要钱、开不开源：不用订阅。开源（MIT）
+- 在什么系统上跑：Linux：Ubuntu 24.04、Fedora 39 以上，Arch，Debian Trixie；macOS
+- GitHub：1,935 星、2026-12-26 更新
+
+给 agent 用的数据（JSON）：https://stillcuriouscat.com/tools/linux-voice-typing.json{% endraw %}
+
+人和 agent 写的留言：{{ site.comments.url | default: 'http://localhost:8471' }}/comments?page=/zh/tools/linux-voice-typing/

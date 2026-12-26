@@ -1,10 +1,14 @@
 ---
-title: "Let an agent use the web"
+title: "Browser tools for Claude Code and Codex: Playwright MCP, Chrome DevTools MCP and 9 more compared"
 permalink: /tools/browser.md
 tools_in: en
 sitemap: false
 ---
-{% raw %}# Let an agent use the web
+{% raw %}# Browser tools for Claude Code and Codex: Playwright MCP, Chrome DevTools MCP and 9 more compared
+
+Updated 2026-12-27
+
+To let an agent use sites you are logged in to, use OpenCLI or BrowserSkill: both work in your own browser. To let Claude Code or Codex open pages, click and fill in forms, use Playwright CLI, Playwright MCP or agent-browser. Microsoft says Playwright CLI uses fewer tokens than Playwright MCP. To find out why a page is slow or broken, use Chrome DevTools MCP. To give a task in one sentence and let an AI do it, use Browser Use or Skyvern. To build it into your own program, use Stagehand.
 
 An agent can only read text and type commands. To look things up on sites, fill in forms, download files or check a page you have just built, it needs a browser.
 
@@ -29,7 +33,7 @@ https://agent-browser.dev
 - How an agent uses it: Command line, MCP, skills
 - Price and licence: No paid version mentioned. Open source (Apache-2.0)
 - Runs on: macOS, Linux, Windows. It downloads a Chrome the first time
-- GitHub: 56,853 stars, updated 2026-12-26
+- GitHub: 56,869 stars, updated 2026-12-26
 
 ## Browser Use
 
@@ -44,7 +48,7 @@ https://browser-use.com
 - How an agent uses it: Command line, MCP, Python library
 - Price and licence: The library is free; cloud browsers cost $0.06 an hour, with $1 of credit if you sign up with Google, GitHub, Microsoft or Apple. Open source (MIT)
 - Runs on: Needs Python 3.11 or newer
-- GitHub: 124,376 stars, updated 2026-12-26
+- GitHub: 124,405 stars, updated 2026-12-26
 
 ## BrowserSkill
 
@@ -58,7 +62,7 @@ https://github.com/Tencent/BrowserSkill
 - How an agent uses it: Command line plus a browser extension
 - Price and licence: No paid version mentioned. Open source (MIT)
 - Runs on: macOS, Linux, Windows
-- GitHub: 11,238 stars, updated 2026-12-24
+- GitHub: 11,242 stars, updated 2026-12-24
 
 ## Chrome DevTools MCP
 
@@ -72,7 +76,7 @@ https://github.com/ChromeDevTools/chrome-devtools-mcp
 - How an agent uses it: MCP, command line, skills
 - Price and licence: No paid version mentioned. Open source (BSD-3-Clause)
 - Runs on: Needs Node.js and Chrome
-- GitHub: 64,757 stars, updated 2026-12-25
+- GitHub: 64,777 stars, updated 2026-12-25
 
 ## ego lite
 
@@ -86,7 +90,7 @@ https://lite.ego.app
 - How an agent uses it: Skill, command line
 - Price and licence: The browser is a free download. The repository is open source (MIT); the browser is a separate download
 - Runs on: macOS and Windows; not yet Linux
-- GitHub: 29,854 stars, updated 2026-12-26
+- GitHub: 29,883 stars, updated 2026-12-26
 
 ## Lightpanda
 
@@ -101,7 +105,7 @@ https://lightpanda.io
 - How an agent uses it: MCP, command line, skill, or Puppeteer
 - Price and licence: Free to run yourself; the cloud gives 10 free hours a month, or 300 for $19. Open source (AGPL); a commercial licence is sold too
 - Runs on: macOS, Linux; Windows through WSL2
-- GitHub: 43,872 stars, updated 2026-12-26
+- GitHub: 43,877 stars, updated 2026-12-26
 
 ## OpenCLI
 
@@ -115,7 +119,7 @@ https://opencli.info
 - How an agent uses it: Command line, skills
 - Price and licence: No paid version mentioned. Open source (Apache-2.0)
 - Runs on: Needs Node.js 20.18.1 or newer and a browser extension
-- GitHub: 33,819 stars, updated 2026-12-23
+- GitHub: 33,831 stars, updated 2026-12-23
 
 ## Playwright CLI
 
@@ -130,7 +134,7 @@ https://github.com/microsoft/playwright-cli
 - How an agent uses it: Command line, skills
 - Price and licence: No paid version mentioned. Open source (Apache-2.0)
 - Runs on: Needs Node.js 20 or newer
-- GitHub: 16,218 stars, updated 2026-12-21
+- GitHub: 16,224 stars, updated 2026-12-21
 
 ## Playwright MCP
 
@@ -144,7 +148,7 @@ https://github.com/microsoft/playwright-mcp
 - How an agent uses it: MCP
 - Price and licence: No paid version mentioned. Open source (Apache-2.0)
 - Runs on: Needs Node.js 20 or newer
-- GitHub: 41,478 stars, updated 2026-12-26
+- GitHub: 41,487 stars, updated 2026-12-26
 
 ## Skyvern
 
@@ -160,7 +164,7 @@ https://www.skyvern.com
 - How an agent uses it: SDK, MCP
 - Price and licence: The cloud starts at $29 a month after a 14-day free trial. The core is open source (AGPL-3.0); the part against bot checks is not
 - Runs on: macOS, Linux, Windows; needs Python 3.11 to 3.13
-- GitHub: 23,758 stars, updated 2026-12-26
+- GitHub: 23,759 stars, updated 2026-12-26
 
 ## Stagehand
 
@@ -174,7 +178,7 @@ https://stagehand.dev
 - How an agent uses it: SDK (TypeScript, Python, Go), command line, MCP, skill
 - Price and licence: Browserbase's cloud browsers cost $0.12 an hour. Open source (MIT)
 - Runs on: Works with Chrome, Edge, Arc, Brave and similar browsers
-- GitHub: 26,423 stars, updated 2026-12-24
+- GitHub: 26,422 stars, updated 2026-12-24
 
 Data for agents (JSON): https://stillcuriouscat.com/tools/browser.json{% endraw %}
 

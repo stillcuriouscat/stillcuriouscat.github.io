@@ -1,10 +1,14 @@
 ---
-title: "让 agent 上网、点网页"
+title: "让 Claude Code、Codex 操作浏览器，用哪个工具：Playwright MCP、Chrome DevTools MCP 等 11 个对比"
 permalink: /zh/tools/browser.md
 tools_in: zh
 sitemap: false
 ---
-{% raw %}# 让 agent 上网、点网页
+{% raw %}# 让 Claude Code、Codex 操作浏览器，用哪个工具：Playwright MCP、Chrome DevTools MCP 等 11 个对比
+
+更新于 2026-12-27
+
+想让 agent 用你已经登录的账号，用 OpenCLI 或 BrowserSkill，这两个用的就是你自己的浏览器。想让 Claude Code、Codex 打开网页、点按钮、填表，用 Playwright CLI、Playwright MCP 或 agent-browser。微软说，Playwright CLI 比 Playwright MCP 省 token。想查网页为什么慢、为什么出错，用 Chrome DevTools MCP。想说一句话就让 AI 自己做完，用 Browser Use 或 Skyvern。想写进自己的程序里，用 Stagehand。
 
 agent 自己只会读字、打命令。要它去网站上查东西、填表、下载文件，或者打开你刚写好的网页看看对不对，就要给它接上一个浏览器。
 

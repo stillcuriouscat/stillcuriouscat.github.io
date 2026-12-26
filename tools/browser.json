@@ -1,11 +1,12 @@
 {
+ "updated": "2026-12-27",
  "title": {
-  "zh": "让 agent 上网、点网页",
-  "en": "Let an agent use the web"
+  "zh": "让 Claude Code、Codex 操作浏览器，用哪个工具：Playwright MCP、Chrome DevTools MCP 等 11 个对比",
+  "en": "Browser tools for Claude Code and Codex: Playwright MCP, Chrome DevTools MCP and 9 more compared"
  },
  "intro": {
-  "zh": "agent 自己只会读字、打命令。要它去网站上查东西、填表、下载文件，或者打开你刚写好的网页看看对不对，就要给它接上一个浏览器。\n\n挑的时候先看一点：**agent 用的是谁的浏览器**。要用你已经登录的账号，就挑能接你自己 Chrome 的；怕 agent 乱动你的账号，就挑会另开一个干净浏览器的。",
-  "en": "An agent can only read text and type commands. To look things up on sites, fill in forms, download files or check a page you have just built, it needs a browser.\n\nThe first thing to look at is **whose browser the agent uses**. If it must use accounts you are logged in to, pick a tool that connects to your own Chrome. If you would rather keep it away from them, pick one that opens a clean browser."
+  "zh": "想让 agent 用你已经登录的账号，用 OpenCLI 或 BrowserSkill，这两个用的就是你自己的浏览器。想让 Claude Code、Codex 打开网页、点按钮、填表，用 Playwright CLI、Playwright MCP 或 agent-browser。微软说，Playwright CLI 比 Playwright MCP 省 token。想查网页为什么慢、为什么出错，用 Chrome DevTools MCP。想说一句话就让 AI 自己做完，用 Browser Use 或 Skyvern。想写进自己的程序里，用 Stagehand。\n\nagent 自己只会读字、打命令。要它去网站上查东西、填表、下载文件，或者打开你刚写好的网页看看对不对，就要给它接上一个浏览器。\n\n挑的时候先看一点：**agent 用的是谁的浏览器**。要用你已经登录的账号，就挑能接你自己 Chrome 的；怕 agent 乱动你的账号，就挑会另开一个干净浏览器的。",
+  "en": "To let an agent use sites you are logged in to, use OpenCLI or BrowserSkill: both work in your own browser. To let Claude Code or Codex open pages, click and fill in forms, use Playwright CLI, Playwright MCP or agent-browser. Microsoft says Playwright CLI uses fewer tokens than Playwright MCP. To find out why a page is slow or broken, use Chrome DevTools MCP. To give a task in one sentence and let an AI do it, use Browser Use or Skyvern. To build it into your own program, use Stagehand.\n\nAn agent can only read text and type commands. To look things up on sites, fill in forms, download files or check a page you have just built, it needs a browser.\n\nThe first thing to look at is **whose browser the agent uses**. If it must use accounts you are logged in to, pick a tool that connects to your own Chrome. If you would rather keep it away from them, pick one that opens a clean browser."
  },
  "groups": [
   {
@@ -29,7 +30,7 @@
    "en": "Brings its own AI and takes a task in plain words: Browser Use, Skyvern"
   }
  ],
- "read_from_github": "2026-12-26",
+ "read_from_github": "2026-12-27",
  "tools": [
   {
    "name": "agent-browser",
@@ -131,7 +132,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 56853
+    "stars": 56869
    }
   },
   {
@@ -261,7 +262,7 @@
     "license": "MIT",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 124376
+    "stars": 124405
    }
   },
   {
@@ -357,7 +358,7 @@
     "license": "MIT",
     "pushed": "2026-12-24",
     "read": "2026-12-26",
-    "stars": 11238
+    "stars": 11242
    }
   },
   {
@@ -466,7 +467,7 @@
     "license": "BSD-3-Clause",
     "pushed": "2026-12-25",
     "read": "2026-12-26",
-    "stars": 64757
+    "stars": 64777
    }
   },
   {
@@ -576,7 +577,7 @@
     "license": "MIT",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 29854
+    "stars": 29883
    }
   },
   {
@@ -719,7 +720,7 @@
     "license": "AGPL-3.0",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 43872
+    "stars": 43877
    }
   },
   {
@@ -807,7 +808,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-23",
     "read": "2026-12-26",
-    "stars": 33819
+    "stars": 33831
    }
   },
   {
@@ -909,7 +910,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-21",
     "read": "2026-12-26",
-    "stars": 16218
+    "stars": 16224
    }
   },
   {
@@ -1001,7 +1002,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 41478
+    "stars": 41487
    }
   },
   {
@@ -1156,7 +1157,7 @@
     "license": "AGPL-3.0",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 23758
+    "stars": 23759
    }
   },
   {
@@ -1268,7 +1269,7 @@
     "license": "MIT",
     "pushed": "2026-12-24",
     "read": "2026-12-26",
-    "stars": 26423
+    "stars": 26422
    }
   }
  ]

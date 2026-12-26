@@ -1,19 +1,24 @@
 ---
 layout: single
-title: "把 agent 关在安全的地方跑代码"
-description: "agent 会自己装软件、删文件、跑从网上抄来的代码。这类工具把 agent 关在一个隔开的地方，弄坏了，也只坏里面的东西。"
+title: "给 Claude Code、Codex 等 AI agent 用的沙箱：Docker Sandboxes、E2B 等 12 个对比"
+description: "想用一条命令把 Claude Code、Codex 关进小虚拟机，用 Docker Sandboxes。不想开虚拟机，只想限定 agent 能碰哪些文件、能连哪些网站，用 Anthropic 做的 Sandbox Runtime，或者 nono。自己写程序，想在自己电脑上开小虚拟机，用 microsandbox 或 smolvm。想让 AI 写的代码在云上跑，用 E2B、Modal、Vercel Sandbox 或 Cloudflare Sandbox SDK。想架在自己的服务器上，用 OpenSandbox。"
 permalink: /zh/tools/sandbox/
 en: /tools/sandbox/
+last_modified_at: 2026-12-27
+classes: tool-page
 noindex: false
 sitemap: true
 ---
 {% include zh-nav.html %}
 {% raw %}
+<p class="tool-foot">更新于 2026-12-27</p>
+<p>想用一条命令把 Claude Code、Codex 关进小虚拟机，用 Docker Sandboxes。不想开虚拟机，只想限定 agent 能碰哪些文件、能连哪些网站，用 Anthropic 做的 Sandbox Runtime，或者 nono。自己写程序，想在自己电脑上开小虚拟机，用 microsandbox 或 smolvm。想让 AI 写的代码在云上跑，用 E2B、Modal、Vercel Sandbox 或 Cloudflare Sandbox SDK。想架在自己的服务器上，用 OpenSandbox。</p>
 <p>agent 会自己装软件、删文件、跑从网上抄来的代码。这类工具把 agent 关在一个隔开的地方，弄坏了，也只坏里面的东西。</p>
 <p>挑的时候先看两点：<strong>在哪里跑</strong>（你自己的电脑，还是别人的云；用云要按时间付钱）；<strong>是给谁用的</strong>（有的一条命令就能把 Claude Code 关进去，有的要你写程序来调用）。</p>
 <p>想看哪个工具，点名字就能跳过去：</p>
 <ul><li>在自己电脑上，靠系统规则拦：<a href="#sandbox-runtime">Sandbox Runtime</a>、<a href="#nono">nono</a></li><li>在自己电脑上，开一台小虚拟机：<a href="#docker-sandboxes">Docker Sandboxes</a>、<a href="#microsandbox">microsandbox</a>、<a href="#smolvm">smolvm</a>（这三个也都有云上的版本）</li><li>在厂家的云上，要写程序调用：<a href="#e2b">E2B</a>、<a href="#daytona">Daytona</a>、<a href="#modal">Modal</a>、<a href="#vercel-sandbox">Vercel Sandbox</a>、<a href="#cloudflare-sandbox">Cloudflare Sandbox SDK</a></li><li>架在自己的服务器上，一次管很多个隔开的环境：<a href="#opensandbox">OpenSandbox</a>、<a href="#openshell">OpenShell</a></li></ul>
 <details class="tool-terms"><summary>表里常出现的几个词</summary><ul><li><strong>agent</strong>：能自己动手干活的 AI，比如 Claude Code、Codex。</li><li><strong>命令行</strong>：agent 打一条命令就能用。</li><li><strong>MCP</strong>：给 AI 接工具的一种通用接口，装上以后，agent 会多出一组新工具。</li><li><strong>skill</strong>：一份写给 agent 看的说明书，agent 读了就知道怎么用这个工具。</li><li><strong>开发包</strong>：给程序员的，要自己写程序来调用。</li><li><strong>token</strong>：AI 读和写的字数，用得越多越花钱。</li><li><strong>HTML</strong>：网页背后的代码，浏览器靠它显示网页。</li><li><strong>Markdown</strong>：一种纯文字，用简单的符号标出标题、列表和链接，人和 AI 都好读。</li><li><strong>JSON</strong>：一种给程序读的数据格式。</li><li><strong>合并请求（pull request）</strong>：把改好的代码交上去，等人看过、同意了，再并进项目里。</li><li><strong>虚拟机</strong>：在一台电脑里再开出一台隔开的电脑。</li><li><strong>WSL2</strong>：微软做的，让 Windows 能跑 Linux 程序。</li></ul></details>
+
 <table class="tools">
 <thead><tr><th scope="col" class="tool">工具</th><th scope="col" class="what">做什么</th><th scope="col" class="differs">跟表里别的比，不一样在哪</th><th scope="col" class="agent_use">agent 怎么用</th><th scope="col" class="price">要不要钱、开不开源</th><th scope="col" class="systems">在什么系统上跑</th></tr></thead>
 <tbody>
@@ -50,7 +55,7 @@ sitemap: true
 <td class="systems" data-label="在什么系统上跑">在云上跑；自己装的话要一台 Linux</td>
 </tr>
 <tr id="microsandbox">
-<th scope="row"><a href="https://microsandbox.dev">microsandbox</a><small>9,599 星<br>2026-12-24 更新</small></th>
+<th scope="row"><a href="https://microsandbox.dev">microsandbox</a><small>9,602 星<br>2026-12-24 更新</small></th>
 <td class="what" data-label="做什么">在你自己的电脑上开小虚拟机，跑不放心的代码。</td>
 <td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>你的程序里直接就能开一台，不用另外装服务器，后台也没有东西一直开着。</li><li>正在跑的虚拟机可以存下来，也可以复制出好几台。</li><li>里面拿到的是假密码，连到放行过的网站时，外面才换成真的。</li><li>同一段程序也能改到官方的云上跑。官方说还在测试，会改动。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、MCP、skill、开发包</td>
@@ -66,7 +71,7 @@ sitemap: true
 <td class="systems" data-label="在什么系统上跑">在 Modal 的云上跑</td>
 </tr>
 <tr id="nono">
-<th scope="row"><a href="https://nono.sh">nono</a><small>5,614 星<br>2026-12-24 更新</small></th>
+<th scope="row"><a href="https://nono.sh">nono</a><small>5,615 星<br>2026-12-24 更新</small></th>
 <td class="what" data-label="做什么">一个小程序，把 Claude Code、Codex 这样的 agent 管起来：能碰什么、能连哪里，由系统来拦。</td>
 <td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>直接靠系统来拦，不用管理员权限。</li><li>连网能管得很细，比如某个网站只准读、不准改。</li><li>agent 改坏了文件，可以退回去（只限 nono 盯着的那些文件）。</li><li>API key 放在外面，由中间的程序替 agent 加上。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、开发包</td>
@@ -90,7 +95,7 @@ sitemap: true
 <td class="systems" data-label="在什么系统上跑">macOS（苹果芯片）、Linux，Windows 要用 WSL2，还在试验；要先装 Docker 或 Podman，或者用虚拟机</td>
 </tr>
 <tr id="sandbox-runtime">
-<th scope="row"><a href="https://github.com/anthropics/sandbox-runtime">Sandbox Runtime</a><small>8,602 星<br>2026-12-23 更新</small></th>
+<th scope="row"><a href="https://github.com/anthropics/sandbox-runtime">Sandbox Runtime</a><small>8,610 星<br>2026-12-23 更新</small></th>
 <td class="what" data-label="做什么">Anthropic 做的，给一条命令划定范围：能碰哪些文件、能连哪些网站，范围以外的都不行。</td>
 <td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>不用虚拟机，也不用 Docker，用的是 macOS、Linux 系统自带的限制。</li><li>默认什么网站都连不上，要一个一个放行。</li><li>可以只给程序一个假密码，发出去的时候才换成真的。</li><li>官方说还是早期试用版，以后会改。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、JavaScript 库</td>
@@ -98,7 +103,7 @@ sitemap: true
 <td class="systems" data-label="在什么系统上跑">macOS；Linux 要先装 bubblewrap 等三个程序；Windows 版还很早期</td>
 </tr>
 <tr id="smolvm">
-<th scope="row"><a href="https://smolmachines.com">smolvm</a><small>7,494 星<br>2026-12-26 更新</small></th>
+<th scope="row"><a href="https://smolmachines.com">smolvm</a><small>7,495 星<br>2026-12-26 更新</small></th>
 <td class="what" data-label="做什么">在自己电脑上开小虚拟机的程序，也能装进你自己写的软件里。</td>
 <td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>跑到一半可以存下来，以后回到存的那一刻；也可以复制成好几台，从同一处接着跑。</li><li>默认不能上网。</li><li>能用显卡，也能在浏览器里看到里面的桌面。</li><li>重启以后，虚拟机里的东西还在。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、skill、开发包</td>
@@ -116,5 +121,5 @@ sitemap: true
 </tbody>
 </table>
 <p class="tool-foot"><a href="/tools/sandbox.json">给 agent 用的数据（JSON）</a></p>
-<p><a href="/zh/tools/">看全部 5 类工具</a></p>
+<p><a href="/zh/tools/">看全部 6 类工具</a></p>
 {% endraw %}

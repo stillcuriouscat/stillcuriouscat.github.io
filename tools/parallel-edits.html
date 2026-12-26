@@ -1,16 +1,21 @@
 ---
 layout: single
-title: "Several agents on one project without clashes"
-description: "When two agents edit in the same folder, one overwrites the other. The usual answer is a separate copy of the project for each agent, merged at the end. Git calls such a copy a worktree."
+title: "Run Claude Code and Codex in parallel on one repo without conflicts: Worktrunk, Claude Squad and 9 more compared"
+description: "The usual way is to give each agent its own copy of the project, which git calls a worktree. If you only use Claude Code, start it with --worktree; there is nothing else to install. To make, merge and remove copies with a few short commands, use Worktrunk. To start the agents too, from a terminal, use Claude Squad, workmux or dmux. For a desktop app, use Paradev, Emdash Classic or Parallel Code. If you do not want copies, use GitButler: the agents work in one folder, and it sorts their changes into separate branches."
 permalink: /tools/parallel-edits/
 zh: /zh/tools/parallel-edits/
+last_modified_at: 2026-12-27
+classes: tool-page
 ---
 {% raw %}
+<p class="tool-foot">Updated 2026-12-27</p>
+<p>The usual way is to give each agent its own copy of the project, which git calls a worktree. If you only use Claude Code, start it with --worktree; there is nothing else to install. To make, merge and remove copies with a few short commands, use Worktrunk. To start the agents too, from a terminal, use Claude Squad, workmux or dmux. For a desktop app, use Paradev, Emdash Classic or Parallel Code. If you do not want copies, use GitButler: the agents work in one folder, and it sorts their changes into separate branches.</p>
 <p>When two agents edit in the same folder, one overwrites the other. The usual answer is a separate copy of the project for each agent, merged at the end. Git calls such a copy a worktree.</p>
 <p>Look at two things: <strong>whether a new copy is ready for work</strong> (do the dependencies and .env come along?), and <strong>how the work comes back</strong> (a command, a button or a pull request). Several tools in the “One person, many agents” class, such as Orca, Paseo, T3 Code and Orchestrator.inc, also give each agent its own copy.</p>
 <p>Click a name to jump to that tool:</p>
 <ul><li>Handles the copies; you start the agents: <a href="#worktrunk">Worktrunk</a>, <a href="#treehouse">Treehouse</a></li><li>In a terminal, starts the agents too: <a href="#workmux">workmux</a>, <a href="#claude-squad">Claude Squad</a>, <a href="#dmux">dmux</a>, and <a href="#claude-code-worktree">Claude Code's own --worktree</a></li><li>A desktop app that starts the agents too: <a href="#paradev">Paradev</a>, <a href="#emdash">Emdash Classic</a>, <a href="#parallel-code">Parallel Code</a></li><li>No copies, everyone works in one folder: <a href="#gitbutler">GitButler</a>, <a href="#mcp-agent-mail">MCP Agent Mail</a></li></ul>
 <details class="tool-terms"><summary>Words you will meet in the tables</summary><ul><li><strong>agent</strong>: an AI that does the work itself, such as Claude Code or Codex.</li><li><strong>command line</strong>: the agent uses the tool by typing a command.</li><li><strong>MCP</strong>: a common way to plug tools into an AI. Once added, the agent has new tools to use.</li><li><strong>skill</strong>: a guide written for an agent. The agent reads it and knows how to use the tool.</li><li><strong>SDK</strong>: a kit for programmers. You write a program that calls the tool.</li><li><strong>token</strong>: a small piece of text that an AI reads or writes. More tokens cost more money.</li><li><strong>HTML</strong>: the code behind a web page. A browser reads it to show the page.</li><li><strong>Markdown</strong>: plain text with simple marks for headings, lists and links. Easy to read for people and AI.</li><li><strong>JSON</strong>: a data format made for programs to read.</li><li><strong>pull request</strong>: a request to add your code changes to a project. Someone checks them first.</li><li><strong>virtual machine</strong>: a separate computer that runs inside your computer.</li><li><strong>WSL2</strong>: a Microsoft tool that lets Windows run Linux programs.</li></ul></details>
+
 <table class="tools">
 <thead><tr><th scope="col" class="tool">Tool</th><th scope="col" class="what">What it does</th><th scope="col" class="differs">How it differs from the others here</th><th scope="col" class="agent_use">How an agent uses it</th><th scope="col" class="price">Price and licence</th><th scope="col" class="systems">Runs on</th></tr></thead>
 <tbody>
@@ -23,7 +28,7 @@ zh: /zh/tools/parallel-edits/
 <td class="systems" data-label="Runs on">macOS, Linux, Windows</td>
 </tr>
 <tr id="claude-squad">
-<th scope="row"><a href="https://github.com/smtg-ai/claude-squad">Claude Squad</a><small>9,024 stars<br>updated 2026-11-13</small></th>
+<th scope="row"><a href="https://github.com/smtg-ai/claude-squad">Claude Squad</a><small>9,025 stars<br>updated 2026-11-13</small></th>
 <td class="what" data-label="What it does">A terminal program that runs several agents from one window, each in its own copy of the project.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>Single keys commit and push, pause, or delete a session.</li><li>You look at the changes before you accept them.</li><li>It starts Claude Code by default; Codex, Gemini or Aider can be set instead.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Not stated</td>
@@ -31,7 +36,7 @@ zh: /zh/tools/parallel-edits/
 <td class="systems" data-label="Runs on">Needs tmux and gh, GitHub's command line</td>
 </tr>
 <tr id="dmux">
-<th scope="row"><a href="https://dmux.ai">dmux</a><small>1,837 stars<br>updated 2026-08-16</small></th>
+<th scope="row"><a href="https://dmux.ai">dmux</a><small>1,836 stars<br>updated 2026-08-16</small></th>
 <td class="what" data-label="What it does">A terminal program. Press n and type a task; it makes the copy and the branch and starts the agent.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>You can put more than one agent on the same task.</li><li>One menu item commits, merges and cleans up.</li><li>A model can be added to name tasks and sum them up; it works without one.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">HTTP API, on the same computer only</td>
@@ -63,7 +68,7 @@ zh: /zh/tools/parallel-edits/
 <td class="systems" data-label="Runs on">macOS, Linux</td>
 </tr>
 <tr id="paradev">
-<th scope="row"><a href="https://paradev.com">Paradev</a><small>17,716 stars<br>updated 2026-12-26</small></th>
+<th scope="row"><a href="https://paradev.com">Paradev</a><small>17,723 stars<br>updated 2026-12-26</small></th>
 <td class="what" data-label="What it does">A desktop app that runs many agents at once, each with its own copy and terminal. Formerly Superset.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>Agents can run the whole app: one of them can start others and share out the work.</li><li>Your set-up script runs by itself in every new copy.</li><li>Any agent that runs in a terminal works, on your own plan.</li><li>Copies stay on disk until you delete them.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Command line, MCP, SDK, skills</td>
@@ -95,7 +100,7 @@ zh: /zh/tools/parallel-edits/
 <td class="systems" data-label="Runs on">macOS, Linux; needs tmux, WezTerm, Kitty or Zellij</td>
 </tr>
 <tr id="worktrunk">
-<th scope="row"><a href="https://worktrunk.dev">Worktrunk</a><small>13,148 stars<br>updated 2026-12-26</small></th>
+<th scope="row"><a href="https://worktrunk.dev">Worktrunk</a><small>13,150 stars<br>updated 2026-12-26</small></th>
 <td class="what" data-label="What it does">A command-line tool that makes, switches, merges and removes copies of a project with a few short commands.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>One command squashes the commits, merges them into the main branch and removes the copy.</li><li>It can bring build output into a new copy, and on some file systems that takes almost no extra space.</li><li>It runs your own commands when a copy is made and before or after a merge.</li><li>By default it refuses to remove a copy with uncommitted changes.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Command line, with plugins for Claude Code and Codex</td>
@@ -105,5 +110,5 @@ zh: /zh/tools/parallel-edits/
 </tbody>
 </table>
 <p class="tool-foot"><a href="/tools/parallel-edits.json">Data for agents (JSON)</a></p>
-<p><a href="/tools/">See all 5 classes of tools</a></p>
+<p><a href="/tools/">See all 6 classes of tools</a></p>
 {% endraw %}

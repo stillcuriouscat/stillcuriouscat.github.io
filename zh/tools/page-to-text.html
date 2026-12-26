@@ -1,19 +1,24 @@
 ---
 layout: single
-title: "把网页变成干净的文字给 AI 读"
-description: "网页里除了正文，还有菜单、广告、页尾和大量代码。整页丢给 AI，费钱，也容易读错。这类工具先把网页收拾成干净的文字，再交给 AI。"
+title: "把网页正文提取成 Markdown 给 AI 读，用哪个工具：Firecrawl、Jina Reader 等 11 个对比"
+description: "手上只有一个网址，用 Jina Reader：在网址前面加上 https://r.jina.ai/ ，打开就是干净的文字，什么都不用装。要读完一整个网站，用 Firecrawl、Crawl4AI 或 webclaw。手上已经有 HTML，只想留下正文，用 Readability.js；想转成 Markdown，用 Turndown 或 mdream。会写 Python，可以用 Trafilatura 下载网页，取出正文、作者和日期，不过它不会运行网页里的 JavaScript。要转 PDF、Word、Excel，用 MarkItDown。"
 permalink: /zh/tools/page-to-text/
 en: /tools/page-to-text/
+last_modified_at: 2026-12-27
+classes: tool-page
 noindex: false
 sitemap: true
 ---
 {% include zh-nav.html %}
 {% raw %}
+<p class="tool-foot">更新于 2026-12-27</p>
+<p>手上只有一个网址，用 Jina Reader：在网址前面加上 https://r.jina.ai/ ，打开就是干净的文字，什么都不用装。要读完一整个网站，用 Firecrawl、Crawl4AI 或 webclaw。手上已经有 HTML，只想留下正文，用 Readability.js；想转成 Markdown，用 Turndown 或 mdream。会写 Python，可以用 Trafilatura 下载网页，取出正文、作者和日期，不过它不会运行网页里的 JavaScript。要转 PDF、Word、Excel，用 MarkItDown。</p>
 <p>网页里除了正文，还有菜单、广告、页尾和大量代码。整页丢给 AI，费钱，也容易读错。这类工具先把网页收拾成干净的文字，再交给 AI。</p>
 <p>挑的时候先看两点：<strong>要不要工具自己去下载网页</strong>（有的工具只处理你给的 HTML）；<strong>要读的网页是不是靠 JavaScript 才显示内容</strong>（不会开浏览器的工具，读到的是空的）。</p>
 <p>想看哪个工具，点名字就能跳过去：</p>
 <ul><li>你给 HTML，工具只管整理：<a href="#readability">Readability.js</a>、<a href="#turndown">Turndown</a>、<a href="#mdream">mdream</a></li><li>给网址就行，但不会运行网页里的 JavaScript：<a href="#trafilatura">Trafilatura</a></li><li>给网址就行，需要时会开真的浏览器：<a href="#firecrawl">Firecrawl</a>、<a href="#crawl4ai">Crawl4AI</a>、<a href="#jina-reader">Jina Reader</a>、<a href="#scrapling">Scrapling</a>、<a href="#webclaw">webclaw</a></li><li>网址和 HTML 都收，专门挑出正文：<a href="#defuddle">Defuddle</a></li><li>主要转 PDF、Word 这类文件：<a href="#markitdown">MarkItDown</a></li></ul>
 <details class="tool-terms"><summary>表里常出现的几个词</summary><ul><li><strong>agent</strong>：能自己动手干活的 AI，比如 Claude Code、Codex。</li><li><strong>命令行</strong>：agent 打一条命令就能用。</li><li><strong>MCP</strong>：给 AI 接工具的一种通用接口，装上以后，agent 会多出一组新工具。</li><li><strong>skill</strong>：一份写给 agent 看的说明书，agent 读了就知道怎么用这个工具。</li><li><strong>开发包</strong>：给程序员的，要自己写程序来调用。</li><li><strong>token</strong>：AI 读和写的字数，用得越多越花钱。</li><li><strong>HTML</strong>：网页背后的代码，浏览器靠它显示网页。</li><li><strong>Markdown</strong>：一种纯文字，用简单的符号标出标题、列表和链接，人和 AI 都好读。</li><li><strong>JSON</strong>：一种给程序读的数据格式。</li><li><strong>合并请求（pull request）</strong>：把改好的代码交上去，等人看过、同意了，再并进项目里。</li><li><strong>虚拟机</strong>：在一台电脑里再开出一台隔开的电脑。</li><li><strong>WSL2</strong>：微软做的，让 Windows 能跑 Linux 程序。</li></ul></details>
+
 <table class="tools">
 <thead><tr><th scope="col" class="tool">工具</th><th scope="col" class="what">做什么</th><th scope="col" class="differs">跟表里别的比，不一样在哪</th><th scope="col" class="agent_use">agent 怎么用</th><th scope="col" class="price">要不要钱、开不开源</th><th scope="col" class="systems">在什么系统上跑</th></tr></thead>
 <tbody>
@@ -50,7 +55,7 @@ sitemap: true
 <td class="systems" data-label="在什么系统上跑">用云服务不挑系统；自己架可以用官方的 Docker 镜像</td>
 </tr>
 <tr id="markitdown">
-<th scope="row"><a href="https://github.com/microsoft/markitdown">MarkItDown</a><small>20.4 万星<br>2026-12-14 更新</small></th>
+<th scope="row"><a href="https://github.com/microsoft/markitdown">MarkItDown</a><small>20.5 万星<br>2026-12-14 更新</small></th>
 <td class="what" data-label="做什么">微软做的，把各种文件变成 Markdown：PDF、Word、Excel、PPT、图片、录音、网页、YouTube 链接。</td>
 <td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>主要是用来转文件的，网页只是其中一种。</li><li>保留标题、列表、表格和链接。</li><li>官方说，转出来的文字是给程序读的。要给人看，还要排得跟原来一样，可能就不是最好的选择。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、Python 库、MCP</td>
@@ -74,7 +79,7 @@ sitemap: true
 <td class="systems" data-label="在什么系统上跑">浏览器里直接能用；在 Node.js 里要另装 jsdom 这类库</td>
 </tr>
 <tr id="scrapling">
-<th scope="row"><a href="https://scrapling.readthedocs.io">Scrapling</a><small>11.1 万星<br>2026-12-25 更新</small></th>
+<th scope="row"><a href="https://scrapling.readthedocs.io">Scrapling</a><small>11.1 万星<br>2026-12-26 更新</small></th>
 <td class="what" data-label="做什么">Python 写的抓网页工具。能从网页里取出想要的几样东西，也能把整个网站存成 Markdown，遇到不让抓的网站也有办法。</td>
 <td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>官方说能自动通过 Cloudflare 的“确认你是真人”那一关。还能轮着换代理，也就是换着网络地址去访问。</li><li>网站嫌你抓得太快时，会自己放慢。</li><li>可以自己指定要网页里的哪一块（用 CSS 选择器），也可以让程序取出网页的主体（body），再清理一遍。</li><li>作者说只供学习和研究。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、Python 库、MCP、skill</td>
@@ -82,7 +87,7 @@ sitemap: true
 <td class="systems" data-label="在什么系统上跑">要先装 Python 3.10 以上；要用到浏览器的功能，还得再装一个浏览器</td>
 </tr>
 <tr id="trafilatura">
-<th scope="row"><a href="https://trafilatura.readthedocs.io">Trafilatura</a><small>7,381 星<br>2026-12-22 更新</small></th>
+<th scope="row"><a href="https://trafilatura.readthedocs.io">Trafilatura</a><small>7,382 星<br>2026-12-22 更新</small></th>
 <td class="what" data-label="做什么">Python 写的，下载网页、取出正文和作者、日期等信息，也能顺着网站一篇一篇收。</td>
 <td class="differs" data-label="跟表里别的比，不一样在哪"><ul><li>用自己的办法取不好正文时，会改用另外两个工具（Readability 和 jusText）的办法再试。</li><li>能从网站地图和 RSS 里找文章的网址。</li><li>不会运行网页里的 JavaScript。要靠 JavaScript 才显示内容的网页，得先用别的工具打开，再交给 Trafilatura。</li><li>网站不让抓，它就抓不到，官方说不会想办法绕过去。</li><li>能输出 Markdown、JSON、CSV、XML 等好几种格式。</li></ul></td>
 <td class="agent_use" data-label="agent 怎么用">命令行、Python 库</td>
@@ -108,5 +113,5 @@ sitemap: true
 </tbody>
 </table>
 <p class="tool-foot"><a href="/tools/page-to-text.json">给 agent 用的数据（JSON）</a></p>
-<p><a href="/zh/tools/">看全部 5 类工具</a></p>
+<p><a href="/zh/tools/">看全部 6 类工具</a></p>
 {% endraw %}

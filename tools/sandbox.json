@@ -1,11 +1,12 @@
 {
+ "updated": "2026-12-27",
  "title": {
-  "zh": "把 agent 关在安全的地方跑代码",
-  "en": "A safe place for an agent to run code"
+  "zh": "给 Claude Code、Codex 等 AI agent 用的沙箱：Docker Sandboxes、E2B 等 12 个对比",
+  "en": "Sandboxes for Claude Code, Codex and other AI agents: Docker Sandboxes, E2B and 10 more compared"
  },
  "intro": {
-  "zh": "agent 会自己装软件、删文件、跑从网上抄来的代码。这类工具把 agent 关在一个隔开的地方，弄坏了，也只坏里面的东西。\n\n挑的时候先看两点：**在哪里跑**（你自己的电脑，还是别人的云；用云要按时间付钱）；**是给谁用的**（有的一条命令就能把 Claude Code 关进去，有的要你写程序来调用）。",
-  "en": "Agents install software, delete files and run code copied from the web. These tools keep them in a sealed-off place, so only that place can be damaged.\n\nLook at two things: **where it runs** (your own computer, or someone's cloud that charges by time), and **who it is made for** (some put Claude Code inside with one command, others must be called from a program you write)."
+  "zh": "想用一条命令把 Claude Code、Codex 关进小虚拟机，用 Docker Sandboxes。不想开虚拟机，只想限定 agent 能碰哪些文件、能连哪些网站，用 Anthropic 做的 Sandbox Runtime，或者 nono。自己写程序，想在自己电脑上开小虚拟机，用 microsandbox 或 smolvm。想让 AI 写的代码在云上跑，用 E2B、Modal、Vercel Sandbox 或 Cloudflare Sandbox SDK。想架在自己的服务器上，用 OpenSandbox。\n\nagent 会自己装软件、删文件、跑从网上抄来的代码。这类工具把 agent 关在一个隔开的地方，弄坏了，也只坏里面的东西。\n\n挑的时候先看两点：**在哪里跑**（你自己的电脑，还是别人的云；用云要按时间付钱）；**是给谁用的**（有的一条命令就能把 Claude Code 关进去，有的要你写程序来调用）。",
+  "en": "To put Claude Code or Codex inside a small virtual machine with one command, use Docker Sandboxes. To limit which files and sites an agent may touch, without a virtual machine, use Sandbox Runtime by Anthropic, or nono. To open small virtual machines on your own computer from a program, use microsandbox or smolvm. To run AI-written code in the cloud, use E2B, Modal, Vercel Sandbox or Cloudflare Sandbox SDK. To host it on your own servers, use OpenSandbox.\n\nAgents install software, delete files and run code copied from the web. These tools keep them in a sealed-off place, so only that place can be damaged.\n\nLook at two things: **where it runs** (your own computer, or someone's cloud that charges by time), and **who it is made for** (some put Claude Code inside with one command, others must be called from a program you write)."
  },
  "groups": [
   {
@@ -25,7 +26,7 @@
    "en": "On your own servers, for many at once: OpenSandbox, OpenShell"
   }
  ],
- "read_from_github": "2026-12-26",
+ "read_from_github": "2026-12-27",
  "tools": [
   {
    "name": "Cloudflare Sandbox SDK",
@@ -312,7 +313,7 @@
     "license": null,
     "pushed": "2026-07-24",
     "read": "2026-12-26",
-    "stars": 71057
+    "stars": 71058
    }
   },
   {
@@ -618,7 +619,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 15377
+    "stars": 15380
    }
   },
   {
@@ -737,7 +738,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-24",
     "read": "2026-12-26",
-    "stars": 9599
+    "stars": 9602
    }
   },
   {
@@ -1001,7 +1002,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-24",
     "read": "2026-12-26",
-    "stars": 5614
+    "stars": 5615
    }
   },
   {
@@ -1115,7 +1116,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 18627
+    "stars": 18632
    }
   },
   {
@@ -1222,7 +1223,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 22775
+    "stars": 22784
    }
   },
   {
@@ -1340,7 +1341,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-23",
     "read": "2026-12-26",
-    "stars": 8602
+    "stars": 8610
    }
   },
   {
@@ -1481,7 +1482,7 @@
     "license": "Apache-2.0",
     "pushed": "2026-12-26",
     "read": "2026-12-26",
-    "stars": 7494
+    "stars": 7495
    }
   },
   {

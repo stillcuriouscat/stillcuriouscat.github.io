@@ -1,21 +1,26 @@
 ---
 layout: single
-title: "Turn web pages into clean text for an AI"
-description: "Besides the text, a web page holds menus, ads, footers and a lot of code. Giving all of it to an AI costs money and leads to mistakes. These tools clean the page first."
+title: "Tools that turn web pages into Markdown for AI agents: Firecrawl, Jina Reader and 9 more compared"
+description: "If you have an address, use Jina Reader: put https://r.jina.ai/ in front of it and you get the page as clean text, with nothing to install. To read a whole site, use Firecrawl, Crawl4AI or webclaw. If you already have the HTML, use Readability.js to keep only the article, or Turndown or mdream to turn it into Markdown. If you write Python, Trafilatura downloads a page and takes out the text, author and date, but it does not run JavaScript. For PDF, Word and Excel files, use MarkItDown."
 permalink: /tools/page-to-text/
 zh: /zh/tools/page-to-text/
+last_modified_at: 2026-12-27
+classes: tool-page
 ---
 {% raw %}
+<p class="tool-foot">Updated 2026-12-27</p>
+<p>If you have an address, use Jina Reader: put https://r.jina.ai/ in front of it and you get the page as clean text, with nothing to install. To read a whole site, use Firecrawl, Crawl4AI or webclaw. If you already have the HTML, use Readability.js to keep only the article, or Turndown or mdream to turn it into Markdown. If you write Python, Trafilatura downloads a page and takes out the text, author and date, but it does not run JavaScript. For PDF, Word and Excel files, use MarkItDown.</p>
 <p>Besides the text, a web page holds menus, ads, footers and a lot of code. Giving all of it to an AI costs money and leads to mistakes. These tools clean the page first.</p>
 <p>Look at two things: <strong>whether the tool fetches the page itself</strong> (some only take HTML you already have), and <strong>whether your pages need JavaScript to show anything</strong> (a tool without a browser sees an empty page).</p>
 <p>Click a name to jump to that tool:</p>
 <ul><li>You hand over the HTML: <a href="#readability">Readability.js</a>, <a href="#turndown">Turndown</a>, <a href="#mdream">mdream</a></li><li>Takes an address but does not run JavaScript: <a href="#trafilatura">Trafilatura</a></li><li>Takes an address and opens a real browser when needed: <a href="#firecrawl">Firecrawl</a>, <a href="#crawl4ai">Crawl4AI</a>, <a href="#jina-reader">Jina Reader</a>, <a href="#scrapling">Scrapling</a>, <a href="#webclaw">webclaw</a></li><li>Takes an address or HTML and picks out the main text: <a href="#defuddle">Defuddle</a></li><li>Mainly for files such as PDF and Word: <a href="#markitdown">MarkItDown</a></li></ul>
 <details class="tool-terms"><summary>Words you will meet in the tables</summary><ul><li><strong>agent</strong>: an AI that does the work itself, such as Claude Code or Codex.</li><li><strong>command line</strong>: the agent uses the tool by typing a command.</li><li><strong>MCP</strong>: a common way to plug tools into an AI. Once added, the agent has new tools to use.</li><li><strong>skill</strong>: a guide written for an agent. The agent reads it and knows how to use the tool.</li><li><strong>SDK</strong>: a kit for programmers. You write a program that calls the tool.</li><li><strong>token</strong>: a small piece of text that an AI reads or writes. More tokens cost more money.</li><li><strong>HTML</strong>: the code behind a web page. A browser reads it to show the page.</li><li><strong>Markdown</strong>: plain text with simple marks for headings, lists and links. Easy to read for people and AI.</li><li><strong>JSON</strong>: a data format made for programs to read.</li><li><strong>pull request</strong>: a request to add your code changes to a project. Someone checks them first.</li><li><strong>virtual machine</strong>: a separate computer that runs inside your computer.</li><li><strong>WSL2</strong>: a Microsoft tool that lets Windows run Linux programs.</li></ul></details>
+
 <table class="tools">
 <thead><tr><th scope="col" class="tool">Tool</th><th scope="col" class="what">What it does</th><th scope="col" class="differs">How it differs from the others here</th><th scope="col" class="agent_use">How an agent uses it</th><th scope="col" class="price">Price and licence</th><th scope="col" class="systems">Runs on</th></tr></thead>
 <tbody>
 <tr id="crawl4ai">
-<th scope="row"><a href="https://crawl4ai.com">Crawl4AI</a><small>89,443 stars<br>updated 2026-12-25</small></th>
+<th scope="row"><a href="https://crawl4ai.com">Crawl4AI</a><small>89,455 stars<br>updated 2026-12-25</small></th>
 <td class="what" data-label="What it does">A Python crawler that opens pages in a real browser, drops menus and footers, and writes Markdown. It can follow links through a site.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>Three ways to drop clutter: by rules, by relevance to your question, or by a model.</li><li>It can wait for the page to load and scroll down before it reads.</li><li>A crawl that stops halfway can be resumed.</li><li>With a model it can pull JSON out of a page in the shape you define.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Python library, MCP, HTTP API</td>
@@ -23,7 +28,7 @@ zh: /zh/tools/page-to-text/
 <td class="systems" data-label="Runs on">Python or Docker</td>
 </tr>
 <tr id="defuddle">
-<th scope="row"><a href="https://defuddle.md">Defuddle</a><small>10,587 stars<br>updated 2026-12-26</small></th>
+<th scope="row"><a href="https://defuddle.md">Defuddle</a><small>10,592 stars<br>updated 2026-12-26</small></th>
 <td class="what" data-label="What it does">Give it an address or HTML; it drops menus, sidebars, comments and footers and keeps the main text.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>Its author offers it in place of Readability: it is more forgiving and removes less when unsure.</li><li>It looks at a page's mobile styles to guess what is not needed.</li><li>Math on the page is turned into one standard form.</li><li>Its author calls it very much a work in progress.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Command line, JavaScript library</td>
@@ -31,7 +36,7 @@ zh: /zh/tools/page-to-text/
 <td class="systems" data-label="Runs on">In Node.js it needs a DOM library as well</td>
 </tr>
 <tr id="firecrawl">
-<th scope="row"><a href="https://www.firecrawl.dev">Firecrawl</a><small>224,116 stars<br>updated 2026-12-26</small></th>
+<th scope="row"><a href="https://www.firecrawl.dev">Firecrawl</a><small>224,206 stars<br>updated 2026-12-26</small></th>
 <td class="what" data-label="What it does">A service that reads the web: one page, a whole site, or the results of a search, as clean Markdown.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>Run one program on your own machine, or use the cloud. JSON extraction, screenshots and clicking need the cloud.</li><li>Besides the web it reaches libraries of company filings, court records and papers.</li><li>It reads PDFs and Office files too.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">MCP, command line, HTTP API</td>
@@ -39,7 +44,7 @@ zh: /zh/tools/page-to-text/
 <td class="systems" data-label="Runs on">The local version needs Rust and a C compiler</td>
 </tr>
 <tr id="jina-reader">
-<th scope="row"><a href="https://jina.ai/reader">Jina Reader</a><small>12,358 stars<br>updated 2026-12-23</small></th>
+<th scope="row"><a href="https://jina.ai/reader">Jina Reader</a><small>12,359 stars<br>updated 2026-12-23</small></th>
 <td class="what" data-label="What it does">Put https://r.jina.ai/ in front of any address and you get the page as clean text.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>Nothing to install, and no account needed.</li><li>It opens the page in a real Chrome in the cloud, so pages built by JavaScript work.</li><li>With s.jina.ai it searches and returns the full text of the top 5 results.</li><li>If a page shows a placeholder first, it may capture only that.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">HTTP (just an address), MCP</td>
@@ -47,7 +52,7 @@ zh: /zh/tools/page-to-text/
 <td class="systems" data-label="Runs on">Any system for the hosted service; a Docker image to host it yourself</td>
 </tr>
 <tr id="markitdown">
-<th scope="row"><a href="https://github.com/microsoft/markitdown">MarkItDown</a><small>204,490 stars<br>updated 2026-12-14</small></th>
+<th scope="row"><a href="https://github.com/microsoft/markitdown">MarkItDown</a><small>204,561 stars<br>updated 2026-12-14</small></th>
 <td class="what" data-label="What it does">By Microsoft. It turns files into Markdown: PDF, Word, Excel, PowerPoint, images, audio, web pages, YouTube links.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>It is mainly for files; web pages are only one of the kinds it takes.</li><li>It keeps headings, lists, tables and links.</li><li>Its makers say the result is meant for text tools and may not be the best choice for people who need the exact layout.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Command line, Python library, MCP</td>
@@ -63,7 +68,7 @@ zh: /zh/tools/page-to-text/
 <td class="systems" data-label="Runs on">Installed from npm, runs in Node.js</td>
 </tr>
 <tr id="readability">
-<th scope="row"><a href="https://github.com/mozilla/readability">Readability.js</a><small>11,595 stars<br>updated 2026-08-04</small></th>
+<th scope="row"><a href="https://github.com/mozilla/readability">Readability.js</a><small>11,596 stars<br>updated 2026-08-04</small></th>
 <td class="what" data-label="What it does">The code behind Firefox's Reader View, on its own. It takes the title, author and text out of a web page.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>It is only a library: it does not fetch pages, your program must hand one over.</li><li>It returns HTML and plain text, not Markdown.</li><li>It can guess quickly whether a page is an article, though it warns that the guess may be wrong.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">JavaScript library, called from your own code</td>
@@ -71,7 +76,7 @@ zh: /zh/tools/page-to-text/
 <td class="systems" data-label="Runs on">Works in browsers; in Node.js it needs a library such as jsdom</td>
 </tr>
 <tr id="scrapling">
-<th scope="row"><a href="https://scrapling.readthedocs.io">Scrapling</a><small>110,600 stars<br>updated 2026-12-25</small></th>
+<th scope="row"><a href="https://scrapling.readthedocs.io">Scrapling</a><small>110,628 stars<br>updated 2026-12-26</small></th>
 <td class="what" data-label="What it does">A Python tool for collecting web pages. It picks out fields or saves a whole site as Markdown, and has ways around sites that block it.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>Its author says it passes Cloudflare's checks by itself, and it rotates proxies.</li><li>It slows down by itself when a site limits it.</li><li>You point at the part you want with a selector, or let it take the page body and clean it.</li><li>Its author says it is for education and research only.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Command line, Python library, MCP, skill</td>
@@ -79,7 +84,7 @@ zh: /zh/tools/page-to-text/
 <td class="systems" data-label="Runs on">Needs Python 3.10 or newer, and a browser install for browser features</td>
 </tr>
 <tr id="trafilatura">
-<th scope="row"><a href="https://trafilatura.readthedocs.io">Trafilatura</a><small>7,381 stars<br>updated 2026-12-22</small></th>
+<th scope="row"><a href="https://trafilatura.readthedocs.io">Trafilatura</a><small>7,382 stars<br>updated 2026-12-22</small></th>
 <td class="what" data-label="What it does">A Python package that downloads pages and takes out the text, author, date and more. It can crawl a site too.</td>
 <td class="differs" data-label="How it differs from the others here"><ul><li>When its own rules fail it falls back on Readability and jusText.</li><li>It finds a site's articles through sitemaps and RSS feeds.</li><li>It does not run JavaScript, so pages built by JavaScript must be rendered first.</li><li>It does not get around a site that blocks it.</li><li>It writes Markdown, JSON, CSV, XML and more.</li></ul></td>
 <td class="agent_use" data-label="How an agent uses it">Command line, Python library</td>
@@ -105,5 +110,5 @@ zh: /zh/tools/page-to-text/
 </tbody>
 </table>
 <p class="tool-foot"><a href="/tools/page-to-text.json">Data for agents (JSON)</a></p>
-<p><a href="/tools/">See all 5 classes of tools</a></p>
+<p><a href="/tools/">See all 6 classes of tools</a></p>
 {% endraw %}

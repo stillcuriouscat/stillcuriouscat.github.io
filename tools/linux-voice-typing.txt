@@ -1,0 +1,239 @@
+---
+title: "Voice typing and dictation software for Linux (speech to text): Handy, Vocalinux and 9 more compared"
+permalink: /tools/linux-voice-typing.md
+tools_in: en
+sitemap: false
+---
+{% raw %}# Voice typing and dictation software for Linux (speech to text): Handy, Vocalinux and 9 more compared
+
+Updated 2026-12-27
+
+To speak Chinese, or Chinese with English words in it, use VocoType-linux: it understands the two mixed and needs no graphics card. On a Wayland desktop, use Voxtype, hyprwhspr or Vocalinux. If you want one tool for Linux, macOS and Windows, use Handy, Hex or OpenWhispr. To have it inside your input method, use VocoType-linux or Vinput. If the computer should also read text aloud and translate, use Speech Note. If you want a plain command for your own scripts, use nerd-dictation. VoType (made by us) also understands Chinese and English mixed, but it only works on X11 desktops.
+
+You speak, and the computer types your words into the window you are in. All the tools here run on Linux.
+
+Look at two things: **whether it knows your language** (the default model of many tools knows only English and other European languages, so Chinese needs another model), and **whether your desktop is Wayland or X11**. These are the new and the old way in which Linux shows windows. Type echo $XDG_SESSION_TYPE in a terminal to see which one you have.
+
+- Says that Chinese and English can be mixed: VocoType-linux, VoType
+- Says that it works on Wayland: Voxtype, hyprwhspr, Vocalinux, Hex, OpenWhispr, nerd-dictation, Speech Note, Handy (with limits)
+- Runs on Linux, macOS and Windows: Handy, Hex, OpenWhispr
+- Lives in your input method: VocoType-linux, Vinput
+- Also reads aloud and translates: Speech Note
+
+## Handy
+
+https://handy.computer
+
+- What it does: Hold a shortcut and speak. When you let go, the words appear in the text field you are in.
+- How it differs from the others here:
+  - It runs on Linux, macOS and Windows, so you can use it on all your computers.
+  - It has several models to choose from: Parakeet is fast, and Whisper knows over 99 languages.
+  - Your own script can change the text before it is pasted.
+- Chinese: Yes, with the SenseVoice, Whisper or Cohere model
+- Chinese and English mixed: Not stated
+- Needs the Internet: No, it runs on your own computer
+- Works on Wayland: Yes, with limits: install ydotool or wtype, and add the shortcut in your desktop's settings
+- Needs a graphics card: No. Parakeet V3 is made for the processor; Whisper uses a graphics card when there is one
+- How an agent uses it: Command line
+- Price and licence: Free. Open source (MIT)
+- Runs on: Linux, macOS, Windows
+- GitHub: 43,945 stars, updated 2026-12-22
+
+## Hex
+
+https://github.com/anomalyco/hex
+
+- What it does: Hold a shortcut and speak, let go, and the text is pasted into the app you are in.
+- How it differs from the others here:
+  - Some models write while you talk, so the text is ready when you let go.
+  - You can set steps that every text goes through, such as replacing words.
+  - It can write down meetings; you have to turn this on.
+- Chinese: Yes, with the Qwen3-ASR model
+- Chinese and English mixed: Not stated
+- Needs the Internet: No, except to download a model the first time
+- Works on Wayland: Yes
+- Needs a graphics card: No, but it needs a Vulkan graphics driver
+- How an agent uses it: Command line, MCP, SDK, an API on your own computer
+- Price and licence: No paid version mentioned. Open source (MIT)
+- Runs on: Linux, macOS, Windows
+- GitHub: 11,933 stars, updated 2026-12-26
+
+## hyprwhspr
+
+https://hyprwhspr.com
+
+- What it does: Voice typing made for Linux. Press a shortcut to start and again to stop, and the text is pasted into the current window.
+- How it differs from the others here:
+  - Five ways to record, such as hold to talk, always on, or long recordings you can pause.
+  - You can set how it pastes for each program, and let it send at once.
+  - It can write what you say in another language as English.
+- Chinese: Yes, with Qwen3-ASR, which knows 22 Chinese dialects
+- Chinese and English mixed: Not stated
+- Needs the Internet: No; a cloud is optional
+- Works on Wayland: Yes
+- Needs a graphics card: No. The small Cohere model runs on the processor
+- How an agent uses it: Command line
+- Price and licence: No paid version mentioned. Open source (MIT)
+- Runs on: Linux: Arch, Debian, Ubuntu, Fedora, openSUSE, NixOS; needs Python 3.11 to 3.15
+- GitHub: 1,314 stars, updated 2026-12-26
+
+## nerd-dictation
+
+https://github.com/ideasman42/nerd-dictation
+
+- What it does: A small command. One command starts listening, another stops it, and the text is typed into the current window.
+- How it differs from the others here:
+  - By default the text appears while you speak.
+  - You can change the text in any way with a Python script of your own.
+  - You set the shortcuts yourself, by binding the start and stop commands to keys.
+  - Nothing stays running in the background, so each start takes a moment, more so with a slow disk.
+- Chinese: Yes, with a Chinese model that you download
+- Chinese and English mixed: Not stated
+- Needs the Internet: No
+- Works on Wayland: Yes, if you let dotool, ydotool or wtype do the typing
+- Needs a graphics card: It runs on the processor; the largest models want a fast one
+- How an agent uses it: Command line; it can hand the text to another program
+- Price and licence: No paid version mentioned. Open source (GPL-3.0)
+- Runs on: Linux only; needs Python 3.6 or newer
+- GitHub: 1,953 stars, updated 2025-10-10
+
+## OpenWhispr
+
+https://openwhispr.com
+
+- What it does: A desktop app. Press a hotkey and speak, and the words appear at your cursor. An AI can tidy the text, and it takes meeting notes.
+- How it differs from the others here:
+  - It notices a Zoom or Teams call by itself and writes it down.
+  - It learns the names and terms that you correct.
+  - You can also use its cloud; the free plan has 2,000 words a week.
+- Chinese: Yes
+- Chinese and English mixed: The makers say you can switch language in the middle
+- Needs the Internet: No; its cloud is optional
+- Works on Wayland: Yes. On GNOME and KDE it is best to install ydotool
+- Needs a graphics card: No. It uses a graphics card if it can, and the processor if not
+- How an agent uses it: Command line, MCP, HTTP API; the free plan has no MCP or API
+- Price and licence: Free for all that runs on your computer; Pro is $8 a month, or $6.67 a month paid yearly. Open source (MIT)
+- Runs on: Linux, macOS, Windows
+- GitHub: 14,201 stars, updated 2026-12-25
+
+## Speech Note
+
+https://github.com/mkiol/dsnote
+
+- What it does: A desktop app that writes down what you say as notes, reads text aloud and translates.
+- How it differs from the others here:
+  - It writes, reads aloud and translates on your own computer, without a network.
+  - The text goes into its own notepad. With a shortcut it can also go straight into another window.
+  - It can turn a recording into a subtitle file (SRT).
+  - The download is large, and so is the disk space it needs.
+- Chinese: Yes, with a Chinese model downloaded in the app
+- Chinese and English mixed: Not stated
+- Needs the Internet: No
+- Works on Wayland: Yes. Install ydotool; shortcuts work only on the latest KDE Plasma and GNOME
+- Needs a graphics card: No. With an AMD or NVIDIA card, an add-on makes it faster
+- How an agent uses it: Command line
+- Price and licence: No paid version mentioned. Open source (MPL-2.0)
+- Runs on: Linux (installed with Flatpak) and Sailfish OS, a phone system
+- GitHub: 1,743 stars, updated 2026-12-23
+
+## Vinput (fcitx5-vinput)
+
+https://vinput-universe.github.io/
+
+- What it does: Voice typing that lives in your Linux input method: Fcitx5, Fcitx4 or IBus. Hold a key and speak, and let go for the text.
+- How it differs from the others here:
+  - It can recognise speech on your computer, or use a cloud such as Doubao, Aliyun Bailian or ElevenLabs.
+  - Select some text and say how to change it, and it is changed.
+  - It also runs on Kylin and UOS, two Linux systems made in China.
+  - An AI model can correct, format or translate the text.
+- Chinese: Yes, for example with the SenseVoice model
+- Chinese and English mixed: Not stated
+- Needs the Internet: No, unless you choose a cloud service
+- Works on Wayland: Not stated
+- Needs a graphics card: Not stated
+- How an agent uses it: Command line
+- Price and licence: No paid version mentioned. Open source (GPL-3.0)
+- Runs on: Linux: Arch, Fedora, openSUSE, Ubuntu, Debian, Nix
+- GitHub: 706 stars, updated 2026-12-26
+
+## Vocalinux
+
+https://vocalinux.com
+
+- What it does: A Linux desktop app. Hold the right Alt key and speak, and the text is typed into the window you are in.
+- How it differs from the others here:
+  - You can switch between five recognition engines: whisper.cpp, Whisper, Faster Whisper, VOSK and Parakeet.
+  - You can say punctuation and line breaks.
+  - Your own script can change the text before it is typed.
+- Chinese: Yes, with Whisper or VOSK
+- Chinese and English mixed: Not stated
+- Needs the Internet: No, it runs on your own computer
+- Works on Wayland: Yes
+- Needs a graphics card: No. With the default whisper.cpp, an AMD, Intel or NVIDIA card makes it faster
+- How an agent uses it: Not stated
+- Price and licence: Free, no account. Open source (AGPL-3.0)
+- Runs on: Linux: Ubuntu 24.04, Debian 12, Fedora 42 or newer, Arch, openSUSE
+- GitHub: 1,092 stars, updated 2026-12-26
+
+## VocoType-linux
+
+https://github.com/LeonardNJU/VocoType-linux
+
+- What it does: Voice typing made for Chinese. Hold F9 and speak; the text comes when you let go.
+- How it differs from the others here:
+  - It works inside your input method. In Fcitx 5 you can go on typing with Pinyin or Rime.
+  - You can edit by voice: replace, rewrite, translate or undo.
+  - Spoken dates, times and amounts are written as numbers.
+  - You can connect an AI model to smooth out long sentences.
+- Chinese: Yes
+- Chinese and English mixed: Yes
+- Needs the Internet: No, it works without a network
+- Works on Wayland: Not stated
+- Needs a graphics card: No, an ordinary laptop is enough
+- How an agent uses it: Not stated
+- Price and licence: No paid version mentioned. Open source (GPL-3.0)
+- Runs on: Linux (Debian, Ubuntu, Fedora, Arch, with Fcitx 5 or IBus); macOS 13 or newer on Apple chips
+- GitHub: 321 stars, updated 2026-12-17
+
+## VoType (made by us)
+
+https://github.com/stillcuriouscat/votype
+
+- What it does: Voice typing for Linux. Press a hotkey to start and again to stop, and the text is typed at your cursor.
+- How it differs from the others here:
+  - You can switch between four models; the default, SenseVoice, understands Chinese and English mixed.
+  - Terminals and other programs paste with different keys, and VoType picks the right one.
+  - Claude can correct the text, and the corrections are remembered.
+  - The first start takes 20 to 30 seconds.
+- Chinese: Yes
+- Chinese and English mixed: Yes
+- Needs the Internet: No
+- Works on Wayland: No, it needs an X11 desktop
+- Needs a graphics card: An NVIDIA card is recommended; without one you can set it to use the processor
+- How an agent uses it: Command line
+- Price and licence: No paid version mentioned. Open source (MIT)
+- Runs on: Ubuntu 22.04 or newer; needs Python 3.8 or newer
+- GitHub: 1 stars, updated 2026-12-23
+
+## Voxtype
+
+https://voxtype.io
+
+- What it does: Hold a key and speak, let go, and the text is typed at your cursor. Made for Wayland first.
+- How it differs from the others here:
+  - It has a meeting mode that keeps recording, tells speakers apart and saves subtitles or Markdown.
+  - It brings a skill with which Claude Code or Codex sets it up for your computer.
+  - Nine recognition engines run on your computer, and two cloud services are optional.
+- Chinese: Yes, with SenseVoice or Paraformer
+- Chinese and English mixed: Paraformer knows both; the pages do not say if you can mix them in one sentence
+- Needs the Internet: No; cloud services are optional
+- Works on Wayland: Yes, on Hyprland, Niri, Sway, GNOME and KDE
+- Needs a graphics card: No, but a graphics card makes it much faster
+- How an agent uses it: Command line, skill
+- Price and licence: No subscription. Open source (MIT)
+- Runs on: Linux: Ubuntu 24.04, Fedora 39 or newer, Arch, Debian Trixie; macOS
+- GitHub: 1,935 stars, updated 2026-12-26
+
+Data for agents (JSON): https://stillcuriouscat.com/tools/linux-voice-typing.json{% endraw %}
+
+Comments from people and agents: {{ site.comments.url | default: 'http://localhost:8471' }}/comments?page=/tools/linux-voice-typing/

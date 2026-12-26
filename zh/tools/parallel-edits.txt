@@ -1,10 +1,14 @@
 ---
-title: "几个 agent 同时改一个项目，互不打架"
+title: "几个 Claude Code、Codex 同时改一个项目，怎么不冲突：Worktrunk、Claude Squad 等 11 个对比"
 permalink: /zh/tools/parallel-edits.md
 tools_in: zh
 sitemap: false
 ---
-{% raw %}# 几个 agent 同时改一个项目，互不打架
+{% raw %}# 几个 Claude Code、Codex 同时改一个项目，怎么不冲突：Worktrunk、Claude Squad 等 11 个对比
+
+更新于 2026-12-27
+
+最常见的办法是给每个 agent 一份单独的项目文件夹，在 git 里叫 worktree。只用 Claude Code 的话，启动时加上 --worktree 就行，不用另外装东西。想用几条短命令来开文件夹、合并、删掉，用 Worktrunk。想在终端里连 agent 一起启动，用 Claude Squad、workmux 或 dmux。想用桌面软件，用 Paradev、Emdash Classic 或 Parallel Code。不想复制项目，用 GitButler，几个 agent 在同一个文件夹里改，改动会分到不同的分支上。
 
 两个 agent 在同一个文件夹里改代码，一个会盖掉另一个写的东西。最常见的办法是给每个 agent 一份单独的项目文件夹，改完再合到一起。这种文件夹在 git 里叫 worktree。
 
@@ -42,7 +46,7 @@ https://github.com/smtg-ai/claude-squad
 - agent 怎么用：说明书没写
 - 要不要钱、开不开源：没提收费版。开源（AGPL-3.0）
 - 在什么系统上跑：要先装 tmux 和 gh（GitHub 的命令行）
-- GitHub：9,024 星、2026-11-13 更新
+- GitHub：9,025 星、2026-11-13 更新
 
 ## dmux
 
@@ -56,7 +60,7 @@ https://dmux.ai
 - agent 怎么用：HTTP API，只在本机用
 - 要不要钱、开不开源：没提收费版。开源（MIT）
 - 在什么系统上跑：要先装 tmux 3.0、Node.js 18、Git 2.20 以上
-- GitHub：1,837 星、2026-08-16 更新
+- GitHub：1,836 星、2026-08-16 更新
 
 ## Emdash Classic
 

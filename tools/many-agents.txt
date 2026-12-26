@@ -1,10 +1,14 @@
 ---
-title: "One person, many agents"
+title: "Tools to manage several Claude Code and Codex sessions at once: Orca, T3 Code and 9 more compared"
 permalink: /tools/many-agents.md
 tools_in: en
 sitemap: false
 ---
-{% raw %}# One person, many agents
+{% raw %}# Tools to manage several Claude Code and Codex sessions at once: Orca, T3 Code and 9 more compared
+
+Updated 2026-12-27
+
+To see in the terminal which agent is waiting for you, use Herdr, or cmux on a Mac. To manage your agents from both a computer and a phone, use Orca, T3 Code or Paseo. To go on with Claude Code or Codex from your phone when you are away, use Happy. To let one lead agent split the work and hand it to the others, use Orca, Orchestrator.inc, Gas Town or OrchPlay. To answer your agents' questions in Slack, use OrchPlay (made by us). Orca can take tasks from Slack too.
 
 With five or six agents open, the hard part is knowing which has finished and which is waiting for you. These tools put them all in one place and show who needs an answer.
 
@@ -29,7 +33,7 @@ https://cmux.com
 - How an agent uses it: Command line, local socket API, skills
 - Price and licence: Free on your own Mac; agents in the cloud from $50 a month, billed monthly. The app is open source (GPL-3.0); the server part needs a licence for production use
 - Runs on: macOS only
-- GitHub: 29,328 stars, updated 2026-12-26
+- GitHub: 29,330 stars, updated 2026-12-26
 
 ## Gas Town
 
@@ -58,7 +62,7 @@ https://happy.engineering
 - How an agent uses it: Not stated
 - Price and licence: Adds no bill of its own; uses your plans. Open source (MIT)
 - Runs on: macOS, Linux, Windows, plus the phone app
-- GitHub: 25,201 stars, updated 2026-12-26
+- GitHub: 25,204 stars, updated 2026-12-26
 
 ## Herdr
 
@@ -73,7 +77,7 @@ https://herdr.dev
 - How an agent uses it: Command line, local socket API
 - Price and licence: No paid version mentioned. Open source (Apache-2.0)
 - Runs on: macOS, Linux, Windows
-- GitHub: 56,516 stars, updated 2026-12-05
+- GitHub: 56,542 stars, updated 2026-12-05
 
 ## Nimbalyst
 
@@ -87,7 +91,7 @@ https://nimbalyst.com
 - How an agent uses it: Agents inside the app get its built-in MCP tools; calling it from outside is not described
 - Price and licence: Free. Open source (MIT)
 - Runs on: macOS 13 or newer, Linux, Windows; phone app for iOS
-- GitHub: 2,245 stars, updated 2026-12-25
+- GitHub: 2,246 stars, updated 2026-12-25
 
 ## Orca
 
@@ -102,7 +106,7 @@ https://orca.dev
 - How an agent uses it: Command line
 - Price and licence: Free; it uses your own Claude Code or Codex. Open source (MIT)
 - Runs on: macOS, Linux, Windows; phone app for iOS and Android
-- GitHub: 214,130 stars, updated 2026-12-26
+- GitHub: 214,818 stars, updated 2026-12-26
 
 ## Orchestrator.inc
 
@@ -117,7 +121,7 @@ https://orchestrator.inc
 - How an agent uses it: Command line
 - Price and licence: Free and unlimited on your own machine; agents in the cloud from $20 a month. The desktop app is open source (Apache-2.0)
 - Runs on: macOS, Linux, Windows; phone apps for iOS and Android
-- GitHub: 16,206 stars, updated 2026-12-26
+- GitHub: 16,212 stars, updated 2026-12-26
 
 ## OrchPlay (made by us)
 
@@ -147,7 +151,7 @@ https://paseo.sh
 - How an agent uses it: Command line, MCP, SDK, skills
 - Price and licence: No account; it uses the agents you have installed and signed in to. Open source (Apache-2.0)
 - Runs on: Desktop, web, iOS, Android, command line
-- GitHub: 28,937 stars, updated 2026-12-26
+- GitHub: 28,957 stars, updated 2026-12-26
 
 ## T3 Code
 
@@ -162,7 +166,7 @@ https://t3.codes
 - How an agent uses it: MCP
 - Price and licence: Free; its connection service is free for up to 3 computers. Open source (MIT)
 - Runs on: macOS, Linux, Windows; needs at least one agent installed and signed in
-- GitHub: 112,666 stars, updated 2026-12-26
+- GitHub: 112,983 stars, updated 2026-12-26
 
 ## Vibe Kanban
 
@@ -176,7 +180,7 @@ https://www.vibekanban.com
 - How an agent uses it: MCP, on the same computer only
 - Price and licence: Paid plans have ended. Open source (Apache-2.0)
 - Runs on: Started with npx, opened in the browser
-- GitHub: 29,082 stars, updated 2026-12-05
+- GitHub: 29,081 stars, updated 2026-12-05
 
 Data for agents (JSON): https://stillcuriouscat.com/tools/many-agents.json{% endraw %}
 

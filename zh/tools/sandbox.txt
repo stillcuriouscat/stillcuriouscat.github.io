@@ -1,10 +1,14 @@
 ---
-title: "把 agent 关在安全的地方跑代码"
+title: "给 Claude Code、Codex 等 AI agent 用的沙箱：Docker Sandboxes、E2B 等 12 个对比"
 permalink: /zh/tools/sandbox.md
 tools_in: zh
 sitemap: false
 ---
-{% raw %}# 把 agent 关在安全的地方跑代码
+{% raw %}# 给 Claude Code、Codex 等 AI agent 用的沙箱：Docker Sandboxes、E2B 等 12 个对比
+
+更新于 2026-12-27
+
+想用一条命令把 Claude Code、Codex 关进小虚拟机，用 Docker Sandboxes。不想开虚拟机，只想限定 agent 能碰哪些文件、能连哪些网站，用 Anthropic 做的 Sandbox Runtime，或者 nono。自己写程序，想在自己电脑上开小虚拟机，用 microsandbox 或 smolvm。想让 AI 写的代码在云上跑，用 E2B、Modal、Vercel Sandbox 或 Cloudflare Sandbox SDK。想架在自己的服务器上，用 OpenSandbox。
 
 agent 会自己装软件、删文件、跑从网上抄来的代码。这类工具把 agent 关在一个隔开的地方，弄坏了，也只坏里面的东西。
 
@@ -88,7 +92,7 @@ https://microsandbox.dev
 - agent 怎么用：命令行、MCP、skill、开发包
 - 要不要钱、开不开源：在自己电脑上用免费；云上送 10 美元额度，之后每月 20 美元起。开源（Apache-2.0）
 - 在什么系统上跑：macOS（苹果芯片）、Linux（要开 KVM）、Windows
-- GitHub：9,599 星、2026-12-24 更新
+- GitHub：9,602 星、2026-12-24 更新
 
 ## Modal Sandboxes
 
@@ -118,7 +122,7 @@ https://nono.sh
 - agent 怎么用：命令行、开发包
 - 要不要钱、开不开源：没提收费版。开源（Apache-2.0）
 - 在什么系统上跑：macOS、Linux；Windows 要用 WSL2
-- GitHub：5,614 星、2026-12-24 更新
+- GitHub：5,615 星、2026-12-24 更新
 
 ## OpenSandbox
 
@@ -163,7 +167,7 @@ https://github.com/anthropics/sandbox-runtime
 - agent 怎么用：命令行、JavaScript 库
 - 要不要钱、开不开源：没提收费版。开源（Apache-2.0）
 - 在什么系统上跑：macOS；Linux 要先装 bubblewrap 等三个程序；Windows 版还很早期
-- GitHub：8,602 星、2026-12-23 更新
+- GitHub：8,610 星、2026-12-23 更新
 
 ## smolvm
 
@@ -178,7 +182,7 @@ https://smolmachines.com
 - agent 怎么用：命令行、skill、开发包
 - 要不要钱、开不开源：在自己电脑上用免费；云上的按用量收费。本机版开源（Apache-2.0），云服务收费
 - 在什么系统上跑：macOS（苹果芯片）、Linux（要开 KVM）、Windows
-- GitHub：7,494 星、2026-12-26 更新
+- GitHub：7,495 星、2026-12-26 更新
 
 ## Vercel Sandbox
 
