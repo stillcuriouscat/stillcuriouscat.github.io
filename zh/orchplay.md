@@ -53,22 +53,29 @@ orchplay 把这个 agent 叫作**总管**（orchestrator）。总管可以是一
 | 工具 | 谁来管这些 agent | 在哪里用 | 人不在电脑前 | 能用哪些 agent | 要不要钱 |
 |---|---|---|---|---|---|
 | **orchplay** | 一个 agent 替你管，可以是 Claude Code，也可以是 Codex | Linux 的终端，要装 Herdr | 问题发到 Slack，在 Slack 里回 | Claude Code、Codex、omp | 免费，MIT 许可证 |
-| [Orchestrator.inc](https://orchestrator.inc)（原名 Agent Orchestrator） | 一个主 agent 拆活、派活 | macOS、Windows、Linux 的桌面软件 | 它的 iPhone 和安卓应用：有提醒，能回话 | 35 种以上 | 在自己电脑上免费；用它的云，每月 20 美元起 |
-| [Cezar](https://cezar.run) | 你自己，或者一个叫 Manager 的 agent，你跟它聊天 | 网页或桌面软件，装在自己电脑或服务器上 | 手机浏览器，或它的手机应用；安卓有通知，iPhone 还没有 | Claude Code、Codex、OpenCode 等 11 种 | 免费，MIT |
-| [Ordewell](https://ordewell.ai) | 一个负责做计划的 agent 把目标拆成任务，你来开始执行 | 桌面软件、终端、VS Code | 它的 iPhone 应用，还没上架 | Claude Code、Codex 等 14 种 | 免费，Apache-2.0 |
+| [Orca](https://orca.dev) | 你自己，或者一个 agent 替你拆活（这个功能还在试验） | macOS、Windows、Linux 的桌面软件 | 能在 Slack 里给它派活；要你拿主意时，它在 Orca 里等你，手机应用（测试版）会提醒你 | 能在终端里跑的 agent 都行 | 免费，MIT |
+| [Orchestrator.inc](https://orchestrator.inc)（原名 Agent Orchestrator） | 一个主 agent 拆活、派活 | macOS、Windows、Linux 的桌面软件 | 它的 iPhone 和安卓应用：有提醒，能回话 | 35 种以上 | 在自己电脑上免费，Apache-2.0；用它的云，每月 20 美元起 |
+| [Cezar](https://cezar.run) | 你自己，或者一个叫 Manager 的 agent，你跟它聊天 | 网页或桌面软件，装在自己电脑或服务器上 | 用手机浏览器（Cezar 装在服务器上时）；手机应用还没上架。能往 Slack 或 Discord 发通知，只能发，不能回 | Claude Code、Codex、OpenCode 等 11 种 | 免费，MIT |
+| [Ordewell](https://ordewell.ai) | 一个负责做计划的 agent 把目标拆成任务；你来开始执行，也可以让它自己跑 | 桌面软件、终端、VS Code | 它的 iPhone 应用，还没上架 | Claude Code、Codex 等 14 种 | 免费，Apache-2.0 |
 | [T3 Code](https://t3.codes) | 你自己；一个 agent 也能把活分给别的 agent | 电脑、网页、iPhone、安卓 | 它的手机应用；要收提醒，得登录免费的 T3 Connect | Claude Code、Codex 等 | 免费，MIT |
-| Claude Code 自带的 [agent view](https://code.claude.com/docs/en/agent-view) | 你自己 | 终端里敲 `claude agents` | 它的说明没提手机；Claude Code 的 [Remote Control](https://code.claude.com/docs/en/remote-control) 能用手机 | Claude Code | Claude Code 自带 |
-| [tmux](https://github.com/tmux/tmux/wiki) | 你自己 | 任何终端 | 你自己连回那台电脑看 | 任何程序 | 免费 |
+| [Gas Town](https://github.com/gastownhall/gastown)（新功能先出在 [Gas City](https://github.com/gastownhall/gascity)） | 一个叫 Mayor（市长）的 agent，你告诉它要做什么 | 装了 tmux 的终端：macOS、Linux，Windows 要用 WSL | 能把紧急的问题发到 Slack、邮件或短信，只能发，不能回 | Claude Code、Codex、Copilot、Gemini 等 | 免费，MIT |
+| Claude Code 自带的 [agent view](https://code.claude.com/docs/en/agent-view) | 你自己 | 终端里敲 `claude agents` | agent view 本身没有这个功能；用 [Remote Control](https://code.claude.com/docs/en/remote-control) 可以在手机上接着用一个 Claude Code 会话 | Claude Code | Claude Code 自带 |
+| Claude Code 的 [Projects](https://code.claude.com/docs/en/claude-projects)（测试版） | 你跟 Claude 在一个对话里说事，它给每件事开一个线程 | claude.ai、桌面应用或 Claude 手机应用；线程在云上跑，也可以在你的电脑上跑 | 在手机上看各个线程、给它们指方向 | Claude | Claude 付费套餐自带 |
+| [tmux](https://github.com/tmux/tmux/wiki) | 你自己 | Linux、macOS、BSD 的终端 | 你自己连回那台电脑看 | 任何程序 | 免费 |
 
 按你要什么来挑：
 
-- **想要桌面软件，或者用 macOS、Windows：** Orchestrator.inc。它会一直盯到代码可以合并。
+- **想要一个桌面软件，里面的机器人能从 Slack 派活：** Orca。
+- **想要一块看板，每处改动一直跟到过了测试和审查、可以合并：** Orchestrator.inc。
 - **想要一个装在自己服务器上的网页，还能排流程：** Cezar。
-- **想在 agent 开工前先看计划、改计划：** Ordewell。
-- **想在手机应用里亲自指挥每个 agent：** T3 Code。
+- **想在执行前先看计划、改计划：** Ordewell。
+- **想在一个收件箱里看好几台电脑上的 agent，电脑、网页、手机都能看：** T3 Code。
+- **想在终端里让一个主 agent 带 20 到 30 个 agent：** Gas Town。
 - **只用 Claude Code，不想装别的：** agent view。
+- **只用 Claude，想在 Claude 应用里跟一个对话说事，让它分活：** Projects。
 - **只想让终端窗口一直开着：** tmux。
-- **在 Linux 终端里干活，想让一个 agent 替你管，问题发到 Slack：** orchplay。
+- **在 Linux 终端里干活，想让一个 agent 替你管，在 Slack 里回它的问题：** orchplay。
+
 
 ## 编程 agent 怎么在 Slack 上问我问题？
 

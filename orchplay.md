@@ -61,22 +61,29 @@ This command starts a new agent on a project:
 | Tool | Who manages the agents | Where it runs | When you are away | Agents | Price |
 |---|---|---|---|---|---|
 | **orchplay** | One agent, a Claude Code or a Codex | A terminal on Linux, inside Herdr | Questions come to Slack; you answer there | Claude Code, Codex, omp | Free, MIT |
-| [Orchestrator.inc](https://orchestrator.inc) (was Agent Orchestrator) | A main agent plans and hands out the work | Desktop app for macOS, Windows, Linux | Its iPhone and Android app: push and reply | More than 35 | Free on your machine; cloud from $20 a month |
-| [Cezar](https://cezar.run) | You, or a "Manager" agent you chat with | Web page or desktop app, on your computer or a server | Phone browser, or its app; notifications on Android, not yet on iPhone | Claude Code, Codex, OpenCode and 8 more | Free, MIT |
-| [Ordewell](https://ordewell.ai) | A planner splits your goal into tasks; you run the plan | Desktop app, terminal, VS Code | Its iPhone app, not in the App Store yet | Claude Code, Codex and 12 more | Free, Apache-2.0 |
+| [Orca](https://orca.dev) | You, or one agent that splits the work (experimental) | Desktop app for macOS, Windows, Linux | Give it jobs from Slack; when it needs a decision it waits in Orca, and its phone app (beta) pings you | Any agent that runs in a terminal | Free, MIT |
+| [Orchestrator.inc](https://orchestrator.inc) (was Agent Orchestrator) | A main agent plans and hands out the work | Desktop app for macOS, Windows, Linux | Its iPhone and Android app: push and reply | More than 35 | Free on your machine, Apache-2.0; cloud from $20 a month |
+| [Cezar](https://cezar.run) | You, or a "Manager" agent you chat with | Web page or desktop app, on your computer or a server | Phone browser (Cezar on a server); its phone app is not in the stores yet. Can post one-way notices to Slack or Discord | Claude Code, Codex, OpenCode and 8 more | Free, MIT |
+| [Ordewell](https://ordewell.ai) | A planner splits your goal into tasks; you run the plan, or let it run itself | Desktop app, terminal, VS Code | Its iPhone app, not in the App Store yet | Claude Code, Codex and 12 more | Free, Apache-2.0 |
 | [T3 Code](https://t3.codes) | You; an agent can also hand work to others | Desktop, web, iPhone, Android | Its phone app; alerts need a free T3 Connect sign-in | Claude Code, Codex and more | Free, MIT |
-| [Agent view](https://code.claude.com/docs/en/agent-view) in Claude Code | You | `claude agents`, in a terminal | Its page does not mention a phone; Claude Code's [Remote Control](https://code.claude.com/docs/en/remote-control) does this | Claude Code | Comes with Claude Code |
-| [tmux](https://github.com/tmux/tmux/wiki) | You | Any terminal | You connect to the computer and look | Any program | Free |
+| [Gas Town](https://github.com/gastownhall/gastown) (new work lands in [Gas City](https://github.com/gastownhall/gascity) first) | A "Mayor" agent you tell what you want | A terminal with tmux: macOS, Linux, Windows through WSL | Can send urgent problems to Slack, email or SMS, one way | Claude Code, Codex, Copilot, Gemini and more | Free, MIT |
+| [Agent view](https://code.claude.com/docs/en/agent-view) in Claude Code | You | `claude agents`, in a terminal | Not part of agent view. [Remote Control](https://code.claude.com/docs/en/remote-control) lets you continue a Claude Code session from your phone | Claude Code | Comes with Claude Code |
+| [Projects](https://code.claude.com/docs/en/claude-projects) in Claude Code (beta) | One conversation with Claude starts a thread for each task | claude.ai, the desktop app or the Claude phone app; threads run in the cloud or on your computer | You check and steer the threads from your phone | Claude | Comes with paid Claude plans |
+| [tmux](https://github.com/tmux/tmux/wiki) | You | A terminal on Linux, macOS or BSD | You connect to the computer and look | Any program | Free |
 
 Pick by what you want:
 
-- **A desktop app, also on macOS or Windows:** Orchestrator.inc. It follows each change until it is ready to merge.
+- **A desktop app with bots you can give jobs from Slack:** Orca.
+- **A board that follows each change through CI and review until it is ready to merge:** Orchestrator.inc.
 - **A web page on your own server, with workflows:** Cezar.
-- **A plan you can edit before any agent starts:** Ordewell.
-- **A phone app where you drive each agent yourself:** T3 Code.
+- **A plan you can edit before you run it:** Ordewell.
+- **Agents on all your computers in one inbox, from desktop, web or phone:** T3 Code.
+- **20 to 30 agents in a terminal under one main agent:** Gas Town.
 - **Only Claude Code, nothing to install:** agent view.
+- **Only Claude, one conversation that hands out the work, in the Claude app:** Projects.
 - **Only terminals that stay open:** tmux.
-- **A terminal on Linux, one agent that does the managing, and its questions in Slack:** orchplay.
+- **A terminal on Linux, one agent that does the managing, and its questions answered in Slack:** orchplay.
+
 
 ## How can a coding agent ask me a question on Slack?
 
