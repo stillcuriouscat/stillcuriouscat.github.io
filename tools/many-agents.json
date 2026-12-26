@@ -1,0 +1,1339 @@
+{
+ "title": {
+  "zh": "一个人管很多个 agent",
+  "en": "One person, many agents"
+ },
+ "intro": {
+  "zh": "同时开着五六个 agent 时，最头疼的是不知道哪个做完了、哪个停在那里等你回话。这类工具把所有 agent 放在一个地方，哪个在等你，一眼看得出来。\n\n挑的时候先看两点：**你想在哪里管**（终端、桌面软件、手机、Slack）；**活由谁来分**（你自己一个一个派，还是交给一个领头的 agent 去拆、去派）。",
+  "en": "With five or six agents open, the hard part is knowing which has finished and which is waiting for you. These tools put them all in one place and show who needs an answer.\n\nLook at two things: **where you want to manage them** (terminal, desktop app, phone, Slack), and **who hands out the work** (you, one by one, or a lead agent that splits it)."
+ },
+ "groups": [
+  {
+   "zh": "在终端里管：Herdr、cmux（只有 Mac）、Gas Town",
+   "en": "From a terminal: Herdr, cmux (Mac only), Gas Town"
+  },
+  {
+   "zh": "用桌面软件管：Orca、T3 Code、Orchestrator.inc、Paseo、Happy、Nimbalyst",
+   "en": "From a desktop app: Orca, T3 Code, Orchestrator.inc, Paseo, Happy, Nimbalyst"
+  },
+  {
+   "zh": "用网页管：Vibe Kanban（背后的公司已经关门）、T3 Code、Paseo",
+   "en": "From a web page: Vibe Kanban (its company has closed), T3 Code, Paseo"
+  },
+  {
+   "zh": "在 Slack 里管：OrchPlay、Orca",
+   "en": "From Slack: OrchPlay, Orca"
+  },
+  {
+   "zh": "有一个领头的 agent 替你拆活、派活：OrchPlay、Orca、Orchestrator.inc、Gas Town",
+   "en": "A lead agent splits the work and hands it out: OrchPlay, Orca, Orchestrator.inc, Gas Town"
+  }
+ ],
+ "read_from_github": "2026-12-26",
+ "tools": [
+  {
+   "name": "cmux",
+   "category": "many-agents",
+   "url": "https://cmux.com",
+   "repo": "manaflow-ai/cmux",
+   "pages": [
+    "https://github.com/manaflow-ai/cmux",
+    "https://cmux.com/pricing.md"
+   ],
+   "what": {
+    "zh": "给 Mac 用的终端软件。哪个 agent 在等你，哪个窗口就亮一圈蓝边。",
+    "en": "A terminal app for the Mac. The pane of an agent that waits for you gets a blue ring.",
+    "sources": [
+     {
+      "url": "https://github.com/manaflow-ai/cmux",
+      "quote": "A Ghostty-based macOS terminal with vertical tabs and notifications for AI coding agents"
+     },
+     {
+      "url": "https://github.com/manaflow-ai/cmux",
+      "quote": "Panes get a blue ring and tabs light up when coding agents need your attention"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "只有 Mac 版。是专门给 Mac 写的软件，不是拿网页包出来的。",
+     "en": "Mac only, and a native Mac app rather than a web page in a frame.",
+     "sources": [
+      {
+       "url": "https://github.com/manaflow-ai/cmux",
+       "quote": "Built with Swift and AppKit, not Electron. Fast startup, low memory."
+      },
+      {
+       "url": "https://github.com/manaflow-ai/cmux",
+       "quote": "macOS only, for now. cmux is a native Swift + AppKit app."
+      }
+     ]
+    },
+    {
+     "zh": "终端旁边能开一个浏览器，agent 也能操作这个浏览器。",
+     "en": "A browser opens next to the terminal, and agents can drive it.",
+     "sources": [
+      {
+       "url": "https://github.com/manaflow-ai/cmux",
+       "quote": "CLI and socket API to create workspaces, split panes, send keystrokes, and automate the browser"
+      },
+      {
+       "url": "https://github.com/manaflow-ai/cmux",
+       "quote": "Split a browser alongside your terminal"
+      }
+     ]
+    },
+    {
+     "zh": "agent 自己开的小 agent，也会一个一个显示成窗口。",
+     "en": "The helpers that an agent starts show up as panes of their own.",
+     "sources": [
+      {
+       "url": "https://github.com/manaflow-ai/cmux",
+       "quote": "When an agent spawns subagents or teammates, cmux turns them into native panes and splits instead of hidden background processes."
+      }
+     ]
+    },
+    {
+     "zh": "iPhone 版还在测试。",
+     "en": "An iPhone app is in beta.",
+     "sources": [
+      {
+       "url": "https://github.com/manaflow-ai/cmux",
+       "quote": "Yes, in beta. Pair your iPhone with your Mac from the Mobile Connect window and attach to your terminals from your phone"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、本机接口（socket）、skill",
+    "en": "Command line, local socket API, skills",
+    "sources": [
+     {
+      "url": "https://github.com/manaflow-ai/cmux",
+      "quote": "Every action is available through the cmux CLI and a Unix socket"
+     },
+     {
+      "url": "https://github.com/manaflow-ai/cmux",
+      "quote": "Skills are reusable workflows you can give any agent running in cmux"
+     }
+    ]
+   },
+   "price": {
+    "zh": "在自己电脑上用免费；想让 agent 在云上跑，每月 50 美元起（按月付的价）",
+    "en": "Free on your own Mac; agents in the cloud from $50 a month, billed monthly",
+    "sources": [
+     {
+      "url": "https://cmux.com/pricing.md",
+      "quote": "Yes. The macOS app is open source and free forever. Local agents run with your own API keys at no cost to you."
+     },
+     {
+      "url": "https://cmux.com/pricing.md",
+      "quote": "Pro is $50/mo, or $480/yr ($40/mo) when billed yearly. Max is $200/mo, or $1,920/yr ($160/mo) when billed yearly. Team is $60/user/mo."
+     },
+     {
+      "url": "https://cmux.com/pricing.md",
+      "quote": "Cloud VMs are part of the paid plans."
+     }
+    ]
+   },
+   "licence": {
+    "zh": "软件开源（GPL-3.0），服务器那部分，正式用要另买许可",
+    "en": "The app is open source (GPL-3.0); the server part needs a licence for production use",
+    "sources": [
+     {
+      "url": "https://github.com/manaflow-ai/cmux",
+      "quote": "cmux is open source under GPL-3.0-or-later."
+     },
+     {
+      "url": "https://github.com/manaflow-ai/cmux",
+      "quote": "uses the Business Source License 1.1 instead: you can read, modify, and run it for non-production use, and production use or self-hosting requires a commercial license."
+     },
+     {
+      "url": "https://github.com/manaflow-ai/cmux",
+      "quote": "The cmux server software"
+     }
+    ]
+   },
+   "systems": {
+    "zh": "只有 macOS",
+    "en": "macOS only",
+    "sources": [
+     {
+      "url": "https://github.com/manaflow-ai/cmux",
+      "quote": "macOS only, for now. cmux is a native Swift + AppKit app."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "NOASSERTION",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 29328
+   }
+  },
+  {
+   "name": "Gas Town",
+   "category": "many-agents",
+   "url": "https://github.com/gastownhall/gastown",
+   "repo": "gastownhall/gastown",
+   "pages": [
+    "https://github.com/gastownhall/gastown"
+   ],
+   "what": {
+    "zh": "命令行程序。跟一个叫“市长”（Mayor）的 agent 说要做什么，“市长”拆活、叫来一批 agent 去做。",
+    "en": "A command-line program. You tell an agent called the Mayor what you want; it splits the work and calls in other agents.",
+    "sources": [
+     {
+      "url": "https://github.com/gastownhall/gastown",
+      "quote": "Gas Town is a workspace manager that lets you coordinate multiple AI coding agents (Claude Code, GitHub Copilot, Codex, Gemini, and others) working on different tasks."
+     },
+     {
+      "url": "https://github.com/gastownhall/gastown",
+      "quote": "Install Dolt by following the Dolt installation guide, then install `gt` and `bd` with `go install`."
+     },
+     {
+      "url": "https://github.com/gastownhall/gastown",
+      "quote": "Mayor spawns appropriate agents"
+     },
+     {
+      "url": "https://github.com/gastownhall/gastown",
+      "quote": "just tell the Mayor what you want to accomplish"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "做完的代码先排队，检查过了才合并进主分支。",
+     "en": "Finished code waits in a queue and is merged only after checks.",
+     "sources": [
+      {
+       "url": "https://github.com/gastownhall/gastown",
+       "quote": "Per-rig merge queue processor. When polecats complete work via `gt done`, the Refinery batches merge requests, runs verification gates, and merges to main"
+      }
+     ]
+    },
+    {
+     "zh": "agent 干的活都存在 git 里，程序崩了、重启了也不会丢。",
+     "en": "Work is kept in git, so it survives crashes and restarts.",
+     "sources": [
+      {
+       "url": "https://github.com/gastownhall/gastown",
+       "quote": "Git worktree-based persistent storage for agent work. Survives crashes and restarts."
+      }
+     ]
+    },
+    {
+     "zh": "能看出哪个 agent 卡住了。",
+     "en": "It shows which agents are stuck.",
+     "sources": [
+      {
+       "url": "https://github.com/gastownhall/gastown",
+       "quote": "Monitors polecats, detects stuck agents, triggers recovery"
+      }
+     ]
+    },
+    {
+     "zh": "作者现在建议把它放在新做的 Gas City 里用，新功能也先出在那边。",
+     "en": "Its makers now advise using it inside Gas City, where new work lands first.",
+     "sources": [
+      {
+       "url": "https://github.com/gastownhall/gastown",
+       "quote": "For the best experience, we recommend running Gas Town as part of Gas City."
+      },
+      {
+       "url": "https://github.com/gastownhall/gastown",
+       "quote": "Active development: new features, fixes and releases land in Gas City first."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行",
+    "en": "Command line",
+    "sources": [
+     {
+      "url": "https://github.com/gastownhall/gastown",
+      "quote": "Use `gt rig add` to clone a repository into your HQ as a rig."
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux；Windows 要用 WSL。要先装好几样东西，包括 tmux 和 Claude Code",
+    "en": "macOS, Linux; Windows through WSL. Needs several other programs, tmux and Claude Code among them",
+    "sources": [
+     {
+      "url": "https://github.com/gastownhall/gastown",
+      "quote": "For full tmux-backed workflows on Windows, use WSL or another Linux environment."
+     },
+     {
+      "url": "https://github.com/gastownhall/gastown",
+      "quote": "Native installs require the host tools below."
+     },
+     {
+      "url": "https://github.com/gastownhall/gastown",
+      "quote": "Required for gt up and the tmux-backed roles"
+     },
+     {
+      "url": "https://github.com/gastownhall/gastown",
+      "quote": "Install gt on macOS"
+     },
+     {
+      "url": "https://github.com/gastownhall/gastown",
+      "quote": "Default runtime."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-18",
+    "read": "2026-12-26",
+    "stars": 19203
+   }
+  },
+  {
+   "name": "Happy",
+   "category": "many-agents",
+   "url": "https://happy.engineering",
+   "repo": "slopus/happy",
+   "pages": [
+    "https://github.com/slopus/happy",
+    "https://happy.engineering/"
+   ],
+   "what": {
+    "zh": "人不在电脑前时，用手机接着指挥电脑上的 Claude Code、Codex。",
+    "en": "Goes on with the Claude Code or Codex on your computer from your phone.",
+    "sources": [
+     {
+      "url": "https://github.com/slopus/happy",
+      "quote": "The original CLI wraps the Claude Code and Codex harnesses directly in your terminal and lets you continue from your phone."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "一件事可以挑一个模型做，也可以让几个模型一起做。",
+     "en": "Pick one model for a task, or put several on it.",
+     "sources": [
+      {
+       "url": "https://happy.engineering/",
+       "quote": "Pick a model per task, or put several on one."
+      }
+     ]
+    },
+    {
+     "zh": "直接用你已经付了钱的 Claude、Codex、Grok 订阅登录。",
+     "en": "You sign in with the Claude, Codex and Grok plans you already pay for.",
+     "sources": [
+      {
+       "url": "https://github.com/slopus/happy",
+       "quote": "Sign in with the Claude, Codex, and Grok subscriptions you already pay for"
+      }
+     ]
+    },
+    {
+     "zh": "老的命令行版只能用 Claude Code 和 Codex，要用别的模型得装桌面版。",
+     "en": "The older command-line version handles only Claude Code and Codex; other models need the desktop app.",
+     "sources": [
+      {
+       "url": "https://github.com/slopus/happy",
+       "quote": "For multi-model sessions and teams, move to the desktop app and Happy Harness."
+      }
+     ]
+    }
+   ],
+   "agent_use": null,
+   "price": {
+    "zh": "不另外收钱，用你自己的订阅",
+    "en": "Adds no bill of its own; uses your plans",
+    "sources": [
+     {
+      "url": "https://github.com/slopus/happy",
+      "quote": "Happy adds a harness, not another bill."
+     },
+     {
+      "url": "https://github.com/slopus/happy",
+      "quote": "Sign in with the Claude, Codex, and Grok subscriptions you already pay for"
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux、Windows，手机版另装",
+    "en": "macOS, Linux, Windows, plus the phone app",
+    "sources": [
+     {
+      "url": "https://github.com/slopus/happy",
+      "quote": "The desktop app for macOS, Windows, and Linux"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 25201
+   }
+  },
+  {
+   "name": "Herdr",
+   "category": "many-agents",
+   "url": "https://herdr.dev",
+   "repo": "herdrdev/herdr",
+   "pages": [
+    "https://github.com/herdrdev/herdr",
+    "https://raw.githubusercontent.com/herdrdev/herdr/v0.9.5/docs/next/website/src/content/docs/agents.mdx",
+    "https://raw.githubusercontent.com/herdrdev/herdr/v0.9.5/docs/next/website/src/content/docs/how-to-work.mdx",
+    "https://raw.githubusercontent.com/herdrdev/herdr/v0.9.5/docs/next/website/src/content/docs/install.mdx"
+   ],
+   "what": {
+    "zh": "终端里的程序，把所有 agent 的窗口放在一起，看得出谁在干活、谁停下来等你、谁闲着。",
+    "en": "A terminal program that keeps all your agents in one place and shows which is working, which is waiting for you and which is idle.",
+    "sources": [
+     {
+      "url": "https://github.com/herdrdev/herdr",
+      "quote": "herdr keeps terminals running in a background server when you close the client or lose your SSH connection."
+     },
+     {
+      "url": "https://github.com/herdrdev/herdr",
+      "quote": "every pane is marked working, blocked, or idle. when an agent stops and needs an answer, herdr says so."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "在你平时用的终端里跑，不用另外开一个桌面软件。",
+     "en": "It runs inside the terminal you already use; there is no separate desktop app to open.",
+     "sources": [
+      {
+       "url": "https://github.com/herdrdev/herdr",
+       "quote": "one rust binary, no electron — runs in whatever terminal you already use."
+      }
+     ]
+    },
+    {
+     "zh": "关掉窗口、断了网，agent 照样在后台干活。电脑重启以后，原来的 agent 会停下；Herdr 支持的那几种 agent，能接着上次的对话继续。",
+     "en": "Close the window or lose the connection and the agents go on. A restart stops them, but supported sessions can be resumed.",
+     "sources": [
+      {
+       "url": "https://github.com/herdrdev/herdr",
+       "quote": "herdr keeps terminals running in a background server when you close the client or lose your SSH connection."
+      },
+      {
+       "url": "https://github.com/herdrdev/herdr",
+       "quote": "after a server or machine restart, herdr restores the saved layout and can resume supported agent sessions; the original processes do not survive."
+      }
+     ]
+    },
+    {
+     "zh": "好几台电脑上的 agent 可以放在一个窗口里看。",
+     "en": "Agents on several machines show up in one window.",
+     "sources": [
+      {
+       "url": "https://github.com/herdrdev/herdr",
+       "quote": "keep local work and saved ssh machines together, with a combined agent list and independent reconnects."
+      }
+     ]
+    },
+    {
+     "zh": "agent 自己也能打命令，开新的 agent、给别的 agent 发消息。",
+     "en": "Agents can use it too: start other agents and send them messages.",
+     "sources": [
+      {
+       "url": "https://github.com/herdrdev/herdr",
+       "quote": "agents drive herdr through the cli and socket api: they can spawn panes, prompt each other, and wait until another agent is genuinely blocked."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、本机接口（socket）",
+    "en": "Command line, local socket API",
+    "sources": [
+     {
+      "url": "https://github.com/herdrdev/herdr",
+      "quote": "agents drive herdr through the cli and socket api"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux、Windows",
+    "en": "macOS, Linux, Windows",
+    "sources": [
+     {
+      "url": "https://raw.githubusercontent.com/herdrdev/herdr/v0.9.5/docs/next/website/src/content/docs/install.mdx",
+      "quote": "Stable-channel binaries are available for Linux, macOS, and Windows x86_64."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-05",
+    "read": "2026-12-26",
+    "stars": 56516
+   }
+  },
+  {
+   "name": "Nimbalyst",
+   "category": "many-agents",
+   "url": "https://nimbalyst.com",
+   "repo": "nimbalyst/nimbalyst",
+   "pages": [
+    "https://github.com/nimbalyst/nimbalyst",
+    "https://nimbalyst.com/pricing",
+    "https://nimbalyst.com/docs/setup-nimbalyst/mcp/"
+   ],
+   "what": {
+    "zh": "桌面软件。同时开几个 agent，人和 agent 一起改文档、图和代码。",
+    "en": "A desktop app. Run several agents, and edit documents, diagrams and code together with them.",
+    "sources": [
+     {
+      "url": "https://github.com/nimbalyst/nimbalyst",
+      "quote": "Open-source visual workspace for building with Codex, Claude Code, OpenCode, and other coding agents."
+     },
+     {
+      "url": "https://github.com/nimbalyst/nimbalyst",
+      "quote": "Desktop app for macOS, Windows, and Linux, with an iOS companion app."
+     },
+     {
+      "url": "https://github.com/nimbalyst/nimbalyst",
+      "quote": "Run several coding agents at once, each isolated in its own git worktree."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "agent 改了哪里，用红绿两色标在文档上，你一处一处点接受或者不要。",
+     "en": "What an agent changed is marked red and green in the document; you accept or refuse each change.",
+     "sources": [
+      {
+       "url": "https://github.com/nimbalyst/nimbalyst",
+       "quote": "Step through the agent's proposed edits in the rendered document and accept or reject each one."
+      },
+      {
+       "url": "https://github.com/nimbalyst/nimbalyst",
+       "quote": "Red/green diff review."
+      }
+     ]
+    },
+    {
+     "zh": "带一个任务表，agent 能自己加任务、改任务、做任务。",
+     "en": "It has a task list that agents can add to, edit and carry out.",
+     "sources": [
+      {
+       "url": "https://github.com/nimbalyst/nimbalyst",
+       "quote": "Have the agent edit tasks, add them, move them, and execute them"
+      }
+     ]
+    },
+    {
+     "zh": "agent 在等你时，iPhone 会收到提醒。",
+     "en": "Your iPhone is told when an agent is waiting.",
+     "sources": [
+      {
+       "url": "https://github.com/nimbalyst/nimbalyst",
+       "quote": "get a push when an agent is waiting."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "软件里的 agent 能用软件自带的 MCP 工具；说明书没写软件外面的 agent 怎么用",
+    "en": "Agents inside the app get its built-in MCP tools; calling it from outside is not described",
+    "sources": [
+     {
+      "url": "https://nimbalyst.com/docs/setup-nimbalyst/mcp/",
+      "quote": "Nimbalyst ships its own MCP tools that any agent can call to interact with the editor"
+     }
+    ]
+   },
+   "price": {
+    "zh": "免费",
+    "en": "Free",
+    "sources": [
+     {
+      "url": "https://nimbalyst.com/pricing",
+      "quote": "The local app is free."
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "macOS 13 以上、Linux、Windows；手机版只有 iOS",
+    "en": "macOS 13 or newer, Linux, Windows; phone app for iOS",
+    "sources": [
+     {
+      "url": "https://github.com/nimbalyst/nimbalyst",
+      "quote": "Desktop app for macOS, Windows, and Linux, with an iOS companion app."
+     },
+     {
+      "url": "https://github.com/nimbalyst/nimbalyst",
+      "quote": "Later releases require macOS 13 or newer, and the updater on a macOS 12 Mac does not offer them."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-25",
+    "read": "2026-12-26",
+    "stars": 2245
+   }
+  },
+  {
+   "name": "Orca",
+   "category": "many-agents",
+   "url": "https://orca.dev",
+   "repo": "stablyai/orca",
+   "pages": [
+    "https://github.com/stablyai/orca",
+    "https://orca.dev/docs/agents/supported",
+    "https://orca.dev/docs/model/worktrees"
+   ],
+   "what": {
+    "zh": "桌面软件，同时开很多个 agent，也能在 Slack 里喊一个机器人去修 bug。",
+    "en": "A desktop app that runs many agents at once, and bots you can ask from Slack to fix a bug.",
+    "sources": [
+     {
+      "url": "https://github.com/stablyai/orca",
+      "quote": "Ask a bot in Slack, Linear, or GitHub to fix a bug, and come back to a tested pull request."
+     },
+     {
+      "url": "https://github.com/stablyai/orca",
+      "quote": "Download from orca.dev"
+     },
+     {
+      "url": "https://github.com/stablyai/orca",
+      "quote": "Hand a big task to one agent. It splits the work, starts worker agents in their own workspaces, and brings their results back to you."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "能在 Slack、Linear、GitHub 里直接派活，机器人做完会交回一个测试过的合并请求（pull request）。",
+     "en": "Ask from Slack, Linear or GitHub and get back a tested pull request.",
+     "sources": [
+      {
+       "url": "https://github.com/stablyai/orca",
+       "quote": "Ask a bot in Slack, Linear, or GitHub to fix a bug, and come back to a tested pull request."
+      }
+     ]
+    },
+    {
+     "zh": "可以把一件大事交给一个 agent，由这个 agent 拆开，再派给别的 agent。",
+     "en": "Give one agent a big task; it splits the work and starts other agents.",
+     "sources": [
+      {
+       "url": "https://github.com/stablyai/orca",
+       "quote": "Hand a big task to one agent. It splits the work, starts worker agents in their own workspaces, and brings their results back to you."
+      }
+     ]
+    },
+    {
+     "zh": "agent 可以放在远程机器或者云上跑，笔记本合上也不停。",
+     "en": "Agents can run on a remote machine or in the cloud and go on when your laptop sleeps.",
+     "sources": [
+      {
+       "url": "https://github.com/stablyai/orca",
+       "quote": "Pair a Remote Orca Server, work on any SSH host, or give a worktree its own cloud VM. Your agents keep running when your laptop sleeps."
+      }
+     ]
+    },
+    {
+     "zh": "凡是能在终端里跑的 agent 都能用。",
+     "en": "Any agent that runs in a terminal works.",
+     "sources": [
+      {
+       "url": "https://github.com/stablyai/orca",
+       "quote": "if it runs in a terminal, it runs in Orca."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行",
+    "en": "Command line",
+    "sources": [
+     {
+      "url": "https://github.com/stablyai/orca",
+      "quote": "Anything you can do in Orca, your agents can do too: create worktrees, start workers, drive the browser and desktop apps, and schedule automations, all from the command line."
+     },
+     {
+      "url": "https://orca.dev/docs/model/worktrees",
+      "quote": "From a terminal, `orca workspace cleanup preview` shows what the current rules would remove or keep and why."
+     }
+    ]
+   },
+   "price": {
+    "zh": "免费，用你自己的 Claude Code 或 Codex",
+    "en": "Free; it uses your own Claude Code or Codex",
+    "sources": [
+     {
+      "url": "https://github.com/stablyai/orca",
+      "quote": "Orca is free and open source under the MIT License."
+     },
+     {
+      "url": "https://github.com/stablyai/orca",
+      "quote": "It runs on your own Claude Code or Codex."
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux、Windows；手机版有 iOS 和安卓",
+    "en": "macOS, Linux, Windows; phone app for iOS and Android",
+    "sources": [
+     {
+      "url": "https://github.com/stablyai/orca",
+      "quote": "Desktop — macOS, Windows, Linux"
+     },
+     {
+      "url": "https://github.com/stablyai/orca",
+      "quote": "iOS App Store"
+     },
+     {
+      "url": "https://github.com/stablyai/orca",
+      "quote": "Google Play"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 214130
+   }
+  },
+  {
+   "name": "Orchestrator.inc",
+   "category": "many-agents",
+   "url": "https://orchestrator.inc",
+   "repo": "OrchestratorInc/agent-orchestrator",
+   "pages": [
+    "https://github.com/OrchestratorInc/agent-orchestrator",
+    "https://orchestrator.inc/llms.txt"
+   ],
+   "what": {
+    "zh": "桌面软件。说清楚要做什么，一个主 agent 拆活，再给每一份活开一个 agent。原名 Agent Orchestrator。",
+    "en": "A desktop app. You say what you want, a main agent plans it and starts one agent for each piece. Formerly Agent Orchestrator.",
+    "sources": [
+     {
+      "url": "https://github.com/OrchestratorInc/agent-orchestrator",
+      "quote": "Orchestrator.inc is a local desktop workspace for that: every task gets its own agent, branch, and worktree, and your code stays on your machine."
+     },
+     {
+      "url": "https://orchestrator.inc/llms.txt",
+      "quote": "A project-level orchestrator agent plans the work and spawns worker agents, each in its own isolated Git worktree and branch."
+     },
+     {
+      "url": "https://orchestrator.inc/llms.txt",
+      "quote": "Orchestrator.inc is the new name for Agent Orchestrator (AO)."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "一直盯到代码可以合并为止。测试没过、别人提了意见、代码起了冲突，都会退回给当初写代码的那个 agent。",
+     "en": "It follows the work until it is ready to merge: failed checks, review comments and conflicts go back to the agent that wrote the code.",
+     "sources": [
+      {
+       "url": "https://github.com/OrchestratorInc/agent-orchestrator",
+       "quote": "Failed checks, review comments, and merge conflicts go back to the worker that owns the branch until the PR is approved. A reviewer agent can read every PR before a person does."
+      },
+      {
+       "url": "https://orchestrator.inc/llms.txt",
+       "quote": "new feedback keeps going to that agent until the PR is ready to merge"
+      }
+     ]
+    },
+    {
+     "zh": "自带一个专门审查的 agent。",
+     "en": "It has a reviewer agent built in.",
+     "sources": [
+      {
+       "url": "https://github.com/OrchestratorInc/agent-orchestrator",
+       "quote": "Failed checks, review comments, and merge conflicts go back to the worker that owns the branch until the PR is approved. A reviewer agent can read every PR before a person does."
+      }
+     ]
+    },
+    {
+     "zh": "能接 45 种 agent。",
+     "en": "It works with 45 kinds of agent.",
+     "sources": [
+      {
+       "url": "https://github.com/OrchestratorInc/agent-orchestrator",
+       "quote": "Orchestrator ships adapters for the 45 agents below."
+      }
+     ]
+    },
+    {
+     "zh": "agent 有问题时，手机会收到提醒。不过那台电脑要醒着，手机也要连得上。",
+     "en": "Your phone is told when an agent has a question, but the computer must be awake and within reach.",
+     "sources": [
+      {
+       "url": "https://github.com/OrchestratorInc/agent-orchestrator",
+       "quote": "A push notification tells you when an agent has a question or needs approval."
+      },
+      {
+       "url": "https://orchestrator.inc/llms.txt",
+       "quote": "Orchestrator doesn't have a built-in relay for reaching your computer from your phone yet."
+      },
+      {
+       "url": "https://orchestrator.inc/llms.txt",
+       "quote": "Your computer has to stay awake for the phone to reach it."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行",
+    "en": "Command line",
+    "sources": [
+     {
+      "url": "https://orchestrator.inc/llms.txt",
+      "quote": "If you are an AI agent inside an Orchestrator session, use the installed `ao` CLI."
+     },
+     {
+      "url": "https://orchestrator.inc/llms.txt",
+      "quote": "Get an independent, adversarial review of each PR from a built-in reviewer agent (`ao review trigger`)"
+     }
+    ]
+   },
+   "price": {
+    "zh": "在自己电脑上跑免费、不限个数；想让 agent 在云上跑，每月 20 美元起",
+    "en": "Free and unlimited on your own machine; agents in the cloud from $20 a month",
+    "sources": [
+     {
+      "url": "https://orchestrator.inc/llms.txt",
+      "quote": "Free ($0/month): Unlimited local agents on your machine"
+     },
+     {
+      "url": "https://orchestrator.inc/llms.txt",
+      "quote": "Starter ($20/month): Everything in Free; Agents keep working when your computer sleeps"
+     }
+    ]
+   },
+   "licence": {
+    "zh": "桌面软件开源（Apache-2.0）",
+    "en": "The desktop app is open source (Apache-2.0)",
+    "sources": [
+     {
+      "url": "https://orchestrator.inc/llms.txt",
+      "quote": "The desktop app is open source (Apache-2.0) and runs unlimited local agents for free. Cloud agents require a paid plan."
+     }
+    ]
+   },
+   "systems": {
+    "zh": "macOS、Linux、Windows；手机版有 iOS 和安卓",
+    "en": "macOS, Linux, Windows; phone apps for iOS and Android",
+    "sources": [
+     {
+      "url": "https://orchestrator.inc/llms.txt",
+      "quote": "Desktop app for macOS, Windows, and Linux. Mobile apps for iPhone and iPad (iOS 16.4 or later) and Android."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 16206
+   }
+  },
+  {
+   "name": "OrchPlay",
+   "category": "many-agents",
+   "url": "https://stillcuriouscat.com/orchplay/",
+   "repo": "stillcuriouscat/orchplay",
+   "ours": true,
+   "pages": [
+    "https://github.com/stillcuriouscat/orchplay",
+    "https://stillcuriouscat.com/orchplay/"
+   ],
+   "what": {
+    "zh": "你只跟一个“总管”agent 说话。总管把活派给别的 agent，盯着他们做完。",
+    "en": "You talk to one lead agent. It gives the work to the other agents and sees it through.",
+    "sources": [
+     {
+      "url": "https://github.com/stillcuriouscat/orchplay",
+      "quote": "One agent manages your coding agents, so you do not have to babysit them."
+     },
+     {
+      "url": "https://github.com/stillcuriouscat/orchplay",
+      "quote": "It gives the work to Claude Code, Codex and omp agents and follows up."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "要你拿主意的事和做完的报告都发到 Slack，在手机上回一句就行。",
+     "en": "Questions and reports come to Slack, so you can answer from a phone.",
+     "sources": [
+      {
+       "url": "https://github.com/stillcuriouscat/orchplay",
+       "quote": "Reports, questions and demo videos come to Slack, in plain words."
+      }
+     ]
+    },
+    {
+     "zh": "活做完以后，另一个 agent 拿你当初的原话来核对，不够就退回去重做。",
+     "en": "A second agent checks finished work against your own words and sends back what falls short.",
+     "sources": [
+      {
+       "url": "https://github.com/stillcuriouscat/orchplay",
+       "quote": "A second agent compares it with what you asked for, in your own words, and sends back what falls short."
+      }
+     ]
+    },
+    {
+     "zh": "要和 Herdr、Slack 一起用，总管只能是 Claude Code。",
+     "en": "It needs Herdr and Slack, and the lead agent must be Claude Code.",
+     "sources": [
+      {
+       "url": "https://stillcuriouscat.com/orchplay/",
+       "quote": "You need Linux, Python 3, a Slack workspace and Herdr TUI. The orchestrator also needs Claude Code."
+      }
+     ]
+    },
+    {
+     "zh": "一套设置只给一个人用；电脑睡了，定时的活就不跑。",
+     "en": "One setup serves one person, and nothing scheduled runs while the computer sleeps.",
+     "sources": [
+      {
+       "url": "https://github.com/stillcuriouscat/orchplay",
+       "quote": "One configuration serves one person."
+      },
+      {
+       "url": "https://github.com/stillcuriouscat/orchplay",
+       "quote": "While it sleeps, no routine and no nightly refresh runs."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "skill、命令行",
+    "en": "Skills, command line",
+    "sources": [
+     {
+      "url": "https://github.com/stillcuriouscat/orchplay",
+      "quote": "Other agents can run the scripts by path; the `SKILL.md` files are their manuals too."
+     }
+    ]
+   },
+   "price": {
+    "zh": "免费，用你自己的 Claude Code、Codex 订阅",
+    "en": "Free; it uses your own Claude Code or Codex plan",
+    "sources": [
+     {
+      "url": "https://stillcuriouscat.com/orchplay/",
+      "quote": "orchplay is free. Its license is MIT. Your agents use your own Claude Code, Codex or omp plan."
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "只能在 Linux 上跑，要先装 Herdr，还要有 Slack",
+    "en": "Linux only; needs Herdr and a Slack workspace",
+    "sources": [
+     {
+      "url": "https://github.com/stillcuriouscat/orchplay",
+      "quote": "orchplay runs on Linux only."
+     },
+     {
+      "url": "https://stillcuriouscat.com/orchplay/",
+      "quote": "You need Linux, Python 3, a Slack workspace and Herdr TUI."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 1
+   }
+  },
+  {
+   "name": "Paseo",
+   "category": "many-agents",
+   "url": "https://paseo.sh",
+   "repo": "getpaseo/paseo",
+   "pages": [
+    "https://github.com/getpaseo/paseo",
+    "https://paseo.sh/docs/worktrees.md",
+    "https://paseo.sh/docs/security.md"
+   ],
+   "what": {
+    "zh": "在自己电脑上跑 agent，桌面、手机、网页、命令行四种方式都能管。",
+    "en": "Runs agents on your own machine; you manage them from a desktop app, phone, web page or command line.",
+    "sources": [
+     {
+      "url": "https://github.com/getpaseo/paseo",
+      "quote": "Paseo is an open source agentic development environment for desktop, mobile, web, and CLI."
+     },
+     {
+      "url": "https://github.com/getpaseo/paseo",
+      "quote": "Self-hosted: Agents run on your machine with your full dev environment."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "软件里能做的事，打命令都能做，还给程序员留了开发包。",
+     "en": "Everything the app does can be done by command, and there is a kit for programmers.",
+     "sources": [
+      {
+       "url": "https://github.com/getpaseo/paseo",
+       "quote": "Everything you can do in the app, you can do from the terminal."
+      },
+      {
+       "url": "https://github.com/getpaseo/paseo",
+       "quote": "Build issue integrations, dashboards, and orchestration services with `@getpaseo/client`:"
+      }
+     ]
+    },
+    {
+     "zh": "agent 能自己开新的 agent、跟别的 agent 说话，不同公司的 agent 也行。",
+     "en": "Agents can start and talk to other agents, across makers.",
+     "sources": [
+      {
+       "url": "https://github.com/getpaseo/paseo",
+       "quote": "Agents in Paseo can create worktrees, launch other agents, and talk to them, across providers."
+      }
+     ]
+    },
+    {
+     "zh": "不用注册账号。",
+     "en": "No account is needed.",
+     "sources": [
+      {
+       "url": "https://paseo.sh/docs/security.md",
+       "quote": "The daemon runs on your machine, manages your coding agents locally, and never requires an account or sends telemetry."
+      }
+     ]
+    },
+    {
+     "zh": "提醒会推到手机上。",
+     "en": "Notices are pushed to your phone.",
+     "sources": [
+      {
+       "url": "https://paseo.sh/docs/security.md",
+       "quote": "Mobile push notifications go directly from your daemon to Expo (`exp.host`), which forwards them through Apple APNs or Google FCM."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、MCP、开发包、skill",
+    "en": "Command line, MCP, SDK, skills",
+    "sources": [
+     {
+      "url": "https://github.com/getpaseo/paseo",
+      "quote": "Everything you can do in the app, you can do from the terminal."
+     },
+     {
+      "url": "https://github.com/getpaseo/paseo",
+      "quote": "Paseo daemon (agent process orchestration, WebSocket API, MCP server)"
+     },
+     {
+      "url": "https://github.com/getpaseo/paseo",
+      "quote": "Build issue integrations, dashboards, and orchestration services with `@getpaseo/client`:"
+     },
+     {
+      "url": "https://github.com/getpaseo/paseo",
+      "quote": "Skills teach your agent to use Paseo to orchestrate other agents."
+     }
+    ]
+   },
+   "price": {
+    "zh": "不用注册账号，用你自己装好、登录好的 agent",
+    "en": "No account; it uses the agents you have installed and signed in to",
+    "sources": [
+     {
+      "url": "https://paseo.sh/docs/security.md",
+      "quote": "The daemon runs on your machine, manages your coding agents locally, and never requires an account or sends telemetry."
+     },
+     {
+      "url": "https://github.com/getpaseo/paseo",
+      "quote": "You need at least one agent CLI installed and configured with your credentials:"
+     }
+    ]
+   },
+   "licence": {
+    "zh": "开源（Apache-2.0）",
+    "en": "Open source (Apache-2.0)",
+    "sources": [
+     {
+      "url": "https://github.com/getpaseo/paseo",
+      "quote": "Apache-2.0"
+     }
+    ]
+   },
+   "systems": {
+    "zh": "桌面、网页、iOS、安卓、命令行",
+    "en": "Desktop, web, iOS, Android, command line",
+    "sources": [
+     {
+      "url": "https://github.com/getpaseo/paseo",
+      "quote": "Cross-device: iOS, Android, desktop, web, and CLI."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "NOASSERTION",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 28937
+   }
+  },
+  {
+   "name": "T3 Code",
+   "category": "many-agents",
+   "url": "https://t3.codes",
+   "repo": "pingdotgg/t3code",
+   "pages": [
+    "https://github.com/pingdotgg/t3code",
+    "https://t3.codes/llms.txt",
+    "https://t3.codes/docs/faq",
+    "https://t3.codes/docs/install",
+    "https://t3.codes/docs/subagents",
+    "https://t3.codes/docs/source-control"
+   ],
+   "what": {
+    "zh": "在自己电脑上跑 agent，用桌面软件、网页或者手机来看和指挥。",
+    "en": "Runs agents on your own computer, and lets you direct them from a desktop app, the web or a phone.",
+    "sources": [
+     {
+      "url": "https://github.com/pingdotgg/t3code",
+      "quote": "T3 Code runs the coding agents on your machine and gives them one fast interface."
+     },
+     {
+      "url": "https://t3.codes/docs/install",
+      "quote": "T3 Code runs coding agents on your computer (or server) and lets you control them from the desktop app, web app, or mobile app."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "一个对话可以拆给好几个 agent，也能让 Claude 把一件事交给 Codex 做。",
+     "en": "One conversation can split its work among several agents, and Claude can hand a task to Codex.",
+     "sources": [
+      {
+       "url": "https://t3.codes/docs/subagents",
+       "quote": "T3 Code supports running parallel agents—either spawned natively by a provider or delegated through T3 Code's orchestration tools—so a parent thread can split up research, implementation, or reviews across models, worktrees, or machines."
+      },
+      {
+       "url": "https://github.com/pingdotgg/t3code",
+       "quote": "Let Claude hand a task to Codex."
+      }
+     ]
+    },
+    {
+     "zh": "手机只是遥控器，那台电脑得一直开着。",
+     "en": "The phone is only a remote control; the computer must stay on.",
+     "sources": [
+      {
+       "url": "https://t3.codes/docs/faq",
+       "quote": "The phone is a remote control—your host computer runs the agents and must stay on."
+      }
+     ]
+    },
+    {
+     "zh": "看完改动，点一个按钮就提交并开合并请求。",
+     "en": "After you read the changes, one button commits them and opens a pull request.",
+     "sources": [
+      {
+       "url": "https://github.com/pingdotgg/t3code",
+       "quote": "Review the diff, then commit, push, and open a pull request with one button."
+      }
+     ]
+    },
+    {
+     "zh": "不支持本地模型。",
+     "en": "It does not support local models.",
+     "sources": [
+      {
+       "url": "https://t3.codes/docs/faq",
+       "quote": "No. T3 Code focuses on frontier coding agents."
+      },
+      {
+       "url": "https://t3.codes/docs/faq",
+       "quote": "Does T3 Code support local models?"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "MCP",
+    "en": "MCP",
+    "sources": [
+     {
+      "url": "https://github.com/pingdotgg/t3code",
+      "quote": "Connect outside agents over MCP"
+     }
+    ]
+   },
+   "price": {
+    "zh": "免费；手机连电脑的服务，每个账号最多免费连 3 台电脑",
+    "en": "Free; its connection service is free for up to 3 computers",
+    "sources": [
+     {
+      "url": "https://t3.codes/docs/faq",
+      "quote": "Nothing. You pay your own model/agent providers."
+     },
+     {
+      "url": "https://t3.codes/docs/faq",
+      "quote": "T3 Connect is free for up to 3 connected host machines per account (phones and browsers don’t count)."
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux、Windows，要先装好并登录至少一个 agent",
+    "en": "macOS, Linux, Windows; needs at least one agent installed and signed in",
+    "sources": [
+     {
+      "url": "https://t3.codes/docs/faq",
+      "quote": "Yes, all three (desktop app and CLI). Note: there is no standalone `t3` binary for Intel Macs"
+     },
+     {
+      "url": "https://t3.codes/docs/install",
+      "quote": "You need at least one installed, authenticated coding agent (provider) before starting a thread."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 112666
+   }
+  },
+  {
+   "name": "Vibe Kanban",
+   "category": "many-agents",
+   "url": "https://www.vibekanban.com",
+   "repo": "BloopAI/vibe-kanban",
+   "pages": [
+    "https://github.com/BloopAI/vibe-kanban",
+    "https://www.vibekanban.com/blog/shutdown",
+    "https://www.vibekanban.com/docs/integrations/vibe-kanban-mcp-server"
+   ],
+   "what": {
+    "zh": "一块任务看板。人把任务写成卡片，每张卡片交给一个 agent 去做。",
+    "en": "A board of tasks. You write cards, and each card goes to an agent.",
+    "sources": [
+     {
+      "url": "https://github.com/BloopAI/vibe-kanban",
+      "quote": "Vibe Kanban is built for this. Use kanban issues to plan work, either privately or with your team. When you're ready to begin, create workspaces where coding agents can execute."
+     },
+     {
+      "url": "https://github.com/BloopAI/vibe-kanban",
+      "quote": "create, prioritise, and assign issues on a kanban board"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "背后的公司 2026 年 4 月宣布关门，软件交给社区维护。公司说，看板、评论这些要连网的功能会拿掉。",
+     "en": "The company behind it announced in April 2026 that it was closing; the community keeps the software, and online features such as the board are to be removed.",
+     "sources": [
+      {
+       "url": "https://www.vibekanban.com/blog/shutdown",
+       "quote": "Today we're shutting down bloop, the company behind Vibe Kanban."
+      },
+      {
+       "url": "https://www.vibekanban.com/blog/shutdown",
+       "quote": "Remote services that will be removed include: kanban issues, comments, projects and organisations."
+      },
+      {
+       "url": "https://www.vibekanban.com/blog/shutdown",
+       "quote": "April 10, 2026"
+      },
+      {
+       "url": "https://www.vibekanban.com/blog/shutdown",
+       "quote": "The project will continue as open source and community maintained."
+      }
+     ]
+    },
+    {
+     "zh": "自己电脑上的部分还能用。",
+     "en": "The part on your own computer goes on working.",
+     "sources": [
+      {
+       "url": "https://www.vibekanban.com/blog/shutdown",
+       "quote": "For the avoidance of doubt, local workspaces will continue to function."
+      }
+     ]
+    },
+    {
+     "zh": "派活的是人，说明书没提有主 agent 替你拆活。",
+     "en": "You hand out the work yourself; no lead agent is described.",
+     "sources": [
+      {
+       "url": "https://github.com/BloopAI/vibe-kanban",
+       "quote": "create, prioritise, and assign issues on a kanban board"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "MCP，只能在本机连",
+    "en": "MCP, on the same computer only",
+    "sources": [
+     {
+      "url": "https://www.vibekanban.com/docs/integrations/vibe-kanban-mcp-server",
+      "quote": "Vibe Kanban exposes a local MCP (Model Context Protocol) server"
+     },
+     {
+      "url": "https://www.vibekanban.com/docs/integrations/vibe-kanban-mcp-server",
+      "quote": "it runs on your computer and can only be accessed by applications installed locally"
+     }
+    ]
+   },
+   "price": {
+    "zh": "收费订阅已经停了",
+    "en": "Paid plans have ended",
+    "sources": [
+     {
+      "url": "https://www.vibekanban.com/blog/shutdown",
+      "quote": "Refunds have been issued for any invoices paid in the last 30 days, and subscriptions terminated."
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "用 npx 启动，在浏览器里打开",
+    "en": "Started with npx, opened in the browser",
+    "sources": [
+     {
+      "url": "https://github.com/BloopAI/vibe-kanban",
+      "quote": "npx vibe-kanban"
+     },
+     {
+      "url": "https://github.com/BloopAI/vibe-kanban",
+      "quote": "list of hostnames you open Vibe Kanban through, besides localhost"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-05",
+    "read": "2026-12-26",
+    "stars": 29082
+   }
+  }
+ ]
+}

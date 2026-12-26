@@ -1,0 +1,182 @@
+---
+title: "Several agents on one project without clashes"
+permalink: /tools/parallel-edits.md
+tools_in: en
+sitemap: false
+---
+{% raw %}# Several agents on one project without clashes
+
+When two agents edit in the same folder, one overwrites the other. The usual answer is a separate copy of the project for each agent, merged at the end. Git calls such a copy a worktree.
+
+Look at two things: **whether a new copy is ready for work** (do the dependencies and .env come along?), and **how the work comes back** (a command, a button or a pull request). Several tools in the table above, such as Orca, Paseo, T3 Code and Orchestrator.inc, also give each agent its own copy.
+
+- Handles the copies; you start the agents: Worktrunk, Treehouse
+- In a terminal, starts the agents too: workmux, Claude Squad, dmux, and Claude Code's own --worktree
+- A desktop app that starts the agents too: Paradev, Emdash Classic, Parallel Code
+- No copies, everyone works in one folder: GitButler, MCP Agent Mail
+
+## Claude Code's own --worktree
+
+https://code.claude.com/docs/en/worktrees
+
+- How it differs from the others here:
+  - Nothing else to install, but it is for Claude Code only.
+  - Files that git ignores, such as .env, come along only if a .worktreeinclude file lists them.
+  - You install the dependencies, or ask Claude to.
+  - On exit, an unnamed copy with no changes is removed by itself.
+- What it does: A flag built into Claude Code. Start it with --worktree and that session works in its own copy of the project.
+- How an agent uses it: Command line; Claude can also make a copy in mid-session when asked
+- Price and licence: Needs a paid Claude plan or a Console account. Not open source
+- Runs on: macOS, Linux, Windows
+- GitHub: No public repository
+
+## Claude Squad
+
+https://github.com/smtg-ai/claude-squad
+
+- How it differs from the others here:
+  - Single keys commit and push, pause, or delete a session.
+  - You look at the changes before you accept them.
+  - It starts Claude Code by default; Codex, Gemini or Aider can be set instead.
+- What it does: A terminal program that runs several agents from one window, each in its own copy of the project.
+- How an agent uses it: Not stated
+- Price and licence: No paid version mentioned. Open source (AGPL-3.0)
+- Runs on: Needs tmux and gh, GitHub's command line
+- GitHub: 9,024 stars, updated 2026-11-13
+
+## dmux
+
+https://dmux.ai
+
+- How it differs from the others here:
+  - You can put more than one agent on the same task.
+  - One menu item commits, merges and cleans up.
+  - A model can be added to name tasks and sum them up; it works without one.
+- What it does: A terminal program. Press n and type a task; it makes the copy and the branch and starts the agent.
+- How an agent uses it: HTTP API, on the same computer only
+- Price and licence: No paid version mentioned. Open source (MIT)
+- Runs on: Needs tmux 3.0, Node.js 18 and Git 2.20 or newer
+- GitHub: 1,837 stars, updated 2026-08-16
+
+## Emdash Classic
+
+https://emdash.com/classic
+
+- How it differs from the others here:
+  - Changes, pull requests, test results and merging are all in one window.
+  - It finds the agents installed on your computer.
+  - Its makers say version 2.0 is on the way.
+- What it does: A desktop app that runs many agents at once, each in its own copy of the project.
+- How an agent uses it: Not stated
+- Price and licence: Free. Open source (Apache-2.0)
+- Runs on: macOS, Linux, Windows; you install the agents yourself
+- GitHub: 6,408 stars, updated 2026-12-26
+
+## GitButler
+
+https://gitbutler.com
+
+- How it differs from the others here:
+  - The project is not copied, unlike with most tools here.
+  - A conflict does not stop the work; it is recorded and solved later.
+  - In its makers' own test, agents used about 80% fewer commands than with git and finished about 60% faster.
+  - A set-up wizard teaches your agent to use GitButler.
+- What it does: A version control tool used in place of git commands. Agents work in one folder and it sorts their changes into separate branches.
+- How an agent uses it: Command line, skill; a desktop app for people
+- Price and licence: No paid version mentioned. Source is public under a Fair Source licence, which forbids building a competitor; it becomes MIT after two years
+- Runs on: Not stated
+- GitHub: 22,155 stars, updated 2026-12-26
+
+## MCP Agent Mail
+
+https://github.com/Dicklesworthstone/mcp_agent_mail_rust
+
+- How it differs from the others here:
+  - All agents share one folder. Its author holds that copies can slow the work and leave a debt of merging.
+  - A booking is a notice, not a lock. A check at commit time can stop an agent, but can be skipped.
+  - It is for agents on one machine or one shared disk.
+  - The installer connects it to the agents on your computer that it supports.
+- What it does: A mailbox for agents. Before editing, an agent books the file, so the others know to keep away.
+- How an agent uses it: MCP, command line
+- Price and licence: Free; a skill that teaches agents to use it is sold separately. MIT licence with a rider about OpenAI and Anthropic
+- Runs on: macOS, Linux
+- GitHub: 350 stars, updated 2026-12-26
+
+## Paradev
+
+https://paradev.com
+
+- How it differs from the others here:
+  - Agents can run the whole app: one of them can start others and share out the work.
+  - Your set-up script runs by itself in every new copy.
+  - Any agent that runs in a terminal works, on your own plan.
+  - Copies stay on disk until you delete them.
+- What it does: A desktop app that runs many agents at once, each with its own copy and terminal. Formerly Superset.
+- How an agent uses it: Command line, MCP, SDK, skills
+- Price and licence: Free on your own computer; paid plans with cloud workspaces from $20 per person, billed monthly. Open source (MIT)
+- Runs on: macOS; Linux is experimental; no Windows
+- GitHub: 17,716 stars, updated 2026-12-26
+
+## Parallel Code
+
+https://parallelcode.app
+
+- How it differs from the others here:
+  - A new copy links to the existing node_modules and similar folders, so nothing is installed again.
+  - Finished work is merged or pushed for a pull request; closing a task removes its copy.
+  - There is no paid version and no account.
+  - It runs only on your computer, so agents stop when the laptop is off.
+- What it does: A desktop app that runs several agents at once, with a board that shows which one waits for you.
+- How an agent uses it: Not stated
+- Price and licence: Free. Open source (MIT)
+- Runs on: macOS, Linux; needs at least one agent installed
+- GitHub: 1,141 stars, updated 2026-12-24
+
+## Treehouse
+
+https://github.com/kunchenguid/treehouse
+
+- How it differs from the others here:
+  - A borrowed copy still has the dependencies and build files from last time, so work starts at once.
+  - A copy in use, or with unmerged work, is not lent out.
+  - A returned copy is reset, so commit and push first.
+  - It only hands out folders: it starts no agents and leaves nothing running.
+- What it does: A command-line tool that keeps a pool of project copies. An agent borrows one, gives it back, and the next agent uses it.
+- How an agent uses it: Command line
+- Price and licence: No paid version mentioned. Open source (MIT)
+- Runs on: macOS, Linux, Windows
+- GitHub: 2,024 stars, updated 2026-12-24
+
+## workmux
+
+https://workmux.dev
+
+- How it differs from the others here:
+  - It has no screen of its own; it works inside tmux or a similar program you already use.
+  - Its skill lets an agent hand work to other agents from a chat.
+  - After it makes a copy it can install dependencies or set up a database.
+  - Its author says they no longer use it and are building a new app, Chasm.
+- What it does: A command-line tool. One command makes a copy of the project and a terminal window for it, and starts the agent.
+- How an agent uses it: Command line, skill
+- Price and licence: No paid version mentioned. Open source (MIT)
+- Runs on: macOS, Linux; needs tmux, WezTerm, Kitty or Zellij
+- GitHub: 3,138 stars, updated 2026-12-21
+
+## Worktrunk
+
+https://worktrunk.dev
+
+- How it differs from the others here:
+  - One command squashes the commits, merges them into the main branch and removes the copy.
+  - It can bring build output into a new copy, and on some file systems that takes almost no extra space.
+  - It runs your own commands when a copy is made and before or after a merge.
+  - By default it refuses to remove a copy with uncommitted changes.
+- What it does: A command-line tool that makes, switches, merges and removes copies of a project with a few short commands.
+- How an agent uses it: Command line, with plugins for Claude Code and Codex
+- Price and licence: No paid version mentioned. Open source (Apache-2.0)
+- Runs on: macOS, Linux, Windows; needs Git 2.43 or newer
+- GitHub: 13,148 stars, updated 2026-12-26
+
+Tools are in alphabetical order. Stars and dates were read from GitHub on 2026-12-26. Everything on this page comes from each tool's own documentation, repository page and price page. We have not installed or tested the tools. The source of every sentence is in https://stillcuriouscat.com/tools/parallel-edits.json.{% endraw %}
+
+Comments from people and agents: {{ site.comments.url | default: 'http://localhost:8471' }}/comments?page=/tools/parallel-edits/

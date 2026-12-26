@@ -1,0 +1,1322 @@
+{
+ "title": {
+  "zh": "把网页变成干净的文字给 AI 读",
+  "en": "Turn web pages into clean text for an AI"
+ },
+ "intro": {
+  "zh": "网页里除了正文，还有菜单、广告、页尾和大量代码。整页丢给 AI，费钱，也容易读错。这类工具先把网页收拾成干净的文字，再交给 AI。\n\n挑的时候先看两点：**要不要工具自己去下载网页**（有的工具只处理你给的 HTML）；**要读的网页是不是靠 JavaScript 才显示内容**（不会开浏览器的工具，读到的是空的）。",
+  "en": "Besides the text, a web page holds menus, ads, footers and a lot of code. Giving all of it to an AI costs money and leads to mistakes. These tools clean the page first.\n\nLook at two things: **whether the tool fetches the page itself** (some only take HTML you already have), and **whether your pages need JavaScript to show anything** (a tool without a browser sees an empty page)."
+ },
+ "groups": [
+  {
+   "zh": "你给 HTML，工具只管整理：Readability.js、Turndown、mdream",
+   "en": "You hand over the HTML: Readability.js, Turndown, mdream"
+  },
+  {
+   "zh": "给网址就行，但不会运行网页里的 JavaScript：Trafilatura",
+   "en": "Takes an address but does not run JavaScript: Trafilatura"
+  },
+  {
+   "zh": "给网址就行，需要时会开真的浏览器：Firecrawl、Crawl4AI、Jina Reader、Scrapling、webclaw",
+   "en": "Takes an address and opens a real browser when needed: Firecrawl, Crawl4AI, Jina Reader, Scrapling, webclaw"
+  },
+  {
+   "zh": "网址和 HTML 都收，专门挑出正文：Defuddle",
+   "en": "Takes an address or HTML and picks out the main text: Defuddle"
+  },
+  {
+   "zh": "主要转 PDF、Word 这类文件：MarkItDown",
+   "en": "Mainly for files such as PDF and Word: MarkItDown"
+  }
+ ],
+ "read_from_github": "2026-12-26",
+ "tools": [
+  {
+   "name": "Crawl4AI",
+   "category": "page-to-text",
+   "url": "https://crawl4ai.com",
+   "repo": "unclecode/crawl4ai",
+   "pages": [
+    "https://github.com/unclecode/crawl4ai",
+    "https://crawl4ai.com/llms.txt"
+   ],
+   "what": {
+    "zh": "Python 写的爬虫。用真的浏览器打开网页，去掉菜单和页尾，变成 Markdown，也能顺着链接读完一个网站。",
+    "en": "A Python crawler that opens pages in a real browser, drops menus and footers, and writes Markdown. It can follow links through a site.",
+    "sources": [
+     {
+      "url": "https://github.com/unclecode/crawl4ai",
+      "quote": "Turn pages into clean Markdown for RAG, extract structured JSON, or search the live web with one API key."
+     },
+     {
+      "url": "https://github.com/unclecode/crawl4ai",
+      "quote": "**Fit Markdown**: filters remove menus, footers and boilerplate: `PruningContentFilterLXML`, `BM25ContentFilter` (for a query) and `LLMContentFilter`."
+     },
+     {
+      "url": "https://github.com/unclecode/crawl4ai",
+      "quote": "**Dynamic pages**: run JavaScript, wait for elements, scroll the full page"
+     },
+     {
+      "url": "https://github.com/unclecode/crawl4ai",
+      "quote": "**Deep crawl**: BFS, DFS and best-first strategies, with crash recovery (`resume_state`) for long crawls."
+     },
+     {
+      "url": "https://github.com/unclecode/crawl4ai",
+      "quote": "**Chromium, Firefox and WebKit**."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "去掉没用的内容有三种办法可选：按规则删、只留跟你的问题有关的、让模型来挑。",
+     "en": "Three ways to drop clutter: by rules, by relevance to your question, or by a model.",
+     "sources": [
+      {
+       "url": "https://github.com/unclecode/crawl4ai",
+       "quote": "**Fit Markdown**: filters remove menus, footers and boilerplate: `PruningContentFilterLXML`, `BM25ContentFilter` (for a query) and `LLMContentFilter`."
+      }
+     ]
+    },
+    {
+     "zh": "能等网页加载完、自动往下滚，再读。",
+     "en": "It can wait for the page to load and scroll down before it reads.",
+     "sources": [
+      {
+       "url": "https://github.com/unclecode/crawl4ai",
+       "quote": "**Dynamic pages**: run JavaScript, wait for elements, scroll the full page"
+      }
+     ]
+    },
+    {
+     "zh": "爬到一半断了，可以接着爬。",
+     "en": "A crawl that stops halfway can be resumed.",
+     "sources": [
+      {
+       "url": "https://github.com/unclecode/crawl4ai",
+       "quote": "**Deep crawl**: BFS, DFS and best-first strategies, with crash recovery (`resume_state`) for long crawls."
+      }
+     ]
+    },
+    {
+     "zh": "能让模型照你定的格式，从网页里取出数据，存成 JSON。",
+     "en": "With a model it can pull JSON out of a page in the shape you define.",
+     "sources": [
+      {
+       "url": "https://github.com/unclecode/crawl4ai",
+       "quote": "**LLM extraction**: any LLM provider, open-source or hosted, into a typed JSON schema (`LLMExtractionStrategy`)."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "Python 库、MCP、HTTP API",
+    "en": "Python library, MCP, HTTP API",
+    "sources": [
+     {
+      "url": "https://github.com/unclecode/crawl4ai",
+      "quote": "Run it yourself with Python or Docker."
+     },
+     {
+      "url": "https://crawl4ai.com/llms.txt",
+      "quote": "The server is `https://api.crawl4ai.com/mcp` (streamable HTTP)."
+     },
+     {
+      "url": "https://crawl4ai.com/llms.txt",
+      "quote": "call the HTTP API with the same header."
+     },
+     {
+      "url": "https://github.com/unclecode/crawl4ai",
+      "quote": "**MCP**: connect Claude Code and other agents to your own server."
+     }
+    ]
+   },
+   "price": {
+    "zh": "自己装免费；云服务每月送 1000 点免费额度，付费档每月 10 美元起",
+    "en": "Free to run yourself; the cloud gives 1,000 free credits a month, plans from $10 a month",
+    "sources": [
+     {
+      "url": "https://github.com/unclecode/crawl4ai",
+      "quote": "Free, Apache-2.0. You cover infrastructure."
+     },
+     {
+      "url": "https://crawl4ai.com/llms.txt",
+      "quote": "Free plan: 10 requests a minute, 2 at a time, 1,000 credits every month."
+     },
+     {
+      "url": "https://crawl4ai.com/llms.txt",
+      "quote": "Paid plans start at $10 a month (Starter: 10,000 credits, 120 requests a minute, 10 at a time), then Builder $99 and Scale $499."
+     }
+    ]
+   },
+   "licence": {
+    "zh": "库开源（Apache-2.0），云服务是另一个产品",
+    "en": "The library is open source (Apache-2.0); the cloud is a separate product",
+    "sources": [
+     {
+      "url": "https://github.com/unclecode/crawl4ai",
+      "quote": "This project is licensed under the Apache License 2.0, attribution is recommended via the badges below."
+     },
+     {
+      "url": "https://crawl4ai.com/llms.txt",
+      "quote": "The open-source Crawl4AI library is a separate project you run yourself"
+     }
+    ]
+   },
+   "systems": {
+    "zh": "Python 或者 Docker 都能装",
+    "en": "Python or Docker",
+    "sources": [
+     {
+      "url": "https://github.com/unclecode/crawl4ai",
+      "quote": "Run it yourself with Python or Docker."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-25",
+    "read": "2026-12-26",
+    "stars": 89443
+   }
+  },
+  {
+   "name": "Defuddle",
+   "category": "page-to-text",
+   "url": "https://defuddle.md",
+   "repo": "kepano/defuddle",
+   "pages": [
+    "https://github.com/kepano/defuddle"
+   ],
+   "what": {
+    "zh": "给一个网址或者一份 HTML，去掉菜单、侧栏、评论、页尾，只留正文。",
+    "en": "Give it an address or HTML; it drops menus, sidebars, comments and footers and keeps the main text.",
+    "sources": [
+     {
+      "url": "https://github.com/kepano/defuddle",
+      "quote": "Defuddle extracts the main content from web pages."
+     },
+     {
+      "url": "https://github.com/kepano/defuddle",
+      "quote": "The CLI accepts a file path, a URL, or HTML piped over stdin."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "作者说可以用来替换 Readability：拿不准的地方会留着，删得没那么狠。",
+     "en": "Its author offers it in place of Readability: it is more forgiving and removes less when unsure.",
+     "sources": [
+      {
+       "url": "https://github.com/kepano/defuddle",
+       "quote": "Defuddle can be used as a replacement for Mozilla Readability with a few differences:"
+      },
+      {
+       "url": "https://github.com/kepano/defuddle",
+       "quote": "More forgiving, removes fewer uncertain elements."
+      }
+     ]
+    },
+    {
+     "zh": "会看网页的手机版样式，猜哪些东西是多余的。",
+     "en": "It looks at a page's mobile styles to guess what is not needed.",
+     "sources": [
+      {
+       "url": "https://github.com/kepano/defuddle",
+       "quote": "Uses a page's mobile styles to guess at unnecessary elements."
+      }
+     ]
+    },
+    {
+     "zh": "网页里的数学公式会统一成一种写法。",
+     "en": "Math on the page is turned into one standard form.",
+     "sources": [
+      {
+       "url": "https://github.com/kepano/defuddle",
+       "quote": "Math elements, including MathJax and KaTeX, are converted to standard MathML:"
+      }
+     ]
+    },
+    {
+     "zh": "作者自己说还没做完，会常改。",
+     "en": "Its author calls it very much a work in progress.",
+     "sources": [
+      {
+       "url": "https://github.com/kepano/defuddle",
+       "quote": "Beware! Defuddle is very much a work in progress!"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、JavaScript 库",
+    "en": "Command line, JavaScript library",
+    "sources": [
+     {
+      "url": "https://github.com/kepano/defuddle",
+      "quote": "npm install defuddle"
+     },
+     {
+      "url": "https://github.com/kepano/defuddle",
+      "quote": "Defuddle includes a command-line interface for parsing web pages directly from the terminal."
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "在 Node.js 里用要另装一个读 HTML 的库",
+    "en": "In Node.js it needs a DOM library as well",
+    "sources": [
+     {
+      "url": "https://github.com/kepano/defuddle",
+      "quote": "For Node.js usage, install a DOM implementation:"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 10587
+   }
+  },
+  {
+   "name": "Firecrawl",
+   "category": "page-to-text",
+   "url": "https://www.firecrawl.dev",
+   "repo": "firecrawl/firecrawl",
+   "pages": [
+    "https://github.com/firecrawl/firecrawl",
+    "https://www.firecrawl.dev/pricing.md"
+   ],
+   "what": {
+    "zh": "读网页的服务。你给一个网址，就能拿到干净的 Markdown。也能读完一整个网站，或者先搜索再读。",
+    "en": "A service that reads the web: one page, a whole site, or the results of a search, as clean Markdown.",
+    "sources": [
+     {
+      "url": "https://github.com/firecrawl/firecrawl",
+      "quote": "firecrawl-local scrape https://firecrawl.dev --markdown"
+     },
+     {
+      "url": "https://github.com/firecrawl/firecrawl",
+      "quote": "Crawl an entire website and get content from all pages."
+     },
+     {
+      "url": "https://github.com/firecrawl/firecrawl",
+      "quote": "Search the web and get full content from results."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "有两种用法：在自己电脑上跑一个程序，或者用官方的云服务。整理成 JSON、截图、替你点网页这些，只有云服务才有。",
+     "en": "Run one program on your own machine, or use the cloud. JSON extraction, screenshots and clicking need the cloud.",
+     "sources": [
+      {
+       "url": "https://github.com/firecrawl/firecrawl",
+       "quote": "One binary on your own machine. Clean Markdown, an MCP server for your agent, and the Firecrawl API on localhost."
+      },
+      {
+       "url": "https://github.com/firecrawl/firecrawl",
+       "quote": "Scrape | Markdown, HTML, raw HTML and links | Adds structured JSON, summaries, screenshots and browser actions"
+      },
+      {
+       "url": "https://github.com/firecrawl/firecrawl",
+       "quote": "Move to Firecrawl Cloud when you need structured JSON, Interact, the Agent or scale beyond one machine."
+      }
+     ]
+    },
+    {
+     "zh": "除了网页，还接了公司财报、法院记录、论文这些资料库。",
+     "en": "Besides the web it reaches libraries of company filings, court records and papers.",
+     "sources": [
+      {
+       "url": "https://github.com/firecrawl/firecrawl",
+       "quote": "it calls data providers for company filings, court records, research papers and more"
+      }
+     ]
+    },
+    {
+     "zh": "PDF 和 Office 文件也能读。",
+     "en": "It reads PDFs and Office files too.",
+     "sources": [
+      {
+       "url": "https://github.com/firecrawl/firecrawl",
+       "quote": "PDFs and Office documents are parsed locally too."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "MCP、命令行、HTTP API",
+    "en": "MCP, command line, HTTP API",
+    "sources": [
+     {
+      "url": "https://github.com/firecrawl/firecrawl",
+      "quote": "Any MCP client can connect with this config."
+     },
+     {
+      "url": "https://github.com/firecrawl/firecrawl",
+      "quote": "firecrawl https://firecrawl.dev --only-main-content"
+     },
+     {
+      "url": "https://github.com/firecrawl/firecrawl",
+      "quote": "`serve` answers the Firecrawl v2 API on port 3002, so code written for Firecrawl runs against it unchanged and local routes need no API key."
+     }
+    ]
+   },
+   "price": {
+    "zh": "云服务每月送 1000 点免费额度，付费档每月 19 美元起",
+    "en": "The cloud gives 1,000 free credits a month; plans start at $19 a month",
+    "sources": [
+     {
+      "url": "https://www.firecrawl.dev/pricing.md",
+      "quote": "Yes. Firecrawl gives you 1,000 free credits every month, which covers about 1,000 pages, and no card is required."
+     },
+     {
+      "url": "https://www.firecrawl.dev/pricing.md",
+      "quote": "Hobby: $19/month billed monthly ($16/month billed annually), 15,000 credits/month"
+     }
+    ]
+   },
+   "licence": {
+    "zh": "主体开源（AGPL-3.0），开发包是 MIT",
+    "en": "Mostly AGPL-3.0; the SDKs are MIT",
+    "sources": [
+     {
+      "url": "https://github.com/firecrawl/firecrawl",
+      "quote": "This project is primarily licensed under the GNU Affero General Public License v3.0 (AGPL-3.0)."
+     },
+     {
+      "url": "https://github.com/firecrawl/firecrawl",
+      "quote": "The SDKs and some UI components are licensed under the MIT License."
+     }
+    ]
+   },
+   "systems": {
+    "zh": "本机版要先装 Rust 和 C 编译器",
+    "en": "The local version needs Rust and a C compiler",
+    "sources": [
+     {
+      "url": "https://github.com/firecrawl/firecrawl",
+      "quote": "You need Rust and a C compiler, which on macOS means `xcode-select --install` and on Debian or Ubuntu means `build-essential`."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "AGPL-3.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 224116
+   }
+  },
+  {
+   "name": "Jina Reader",
+   "category": "page-to-text",
+   "url": "https://jina.ai/reader",
+   "repo": "jina-ai/reader",
+   "pages": [
+    "https://github.com/jina-ai/reader",
+    "https://jina.ai/reader"
+   ],
+   "what": {
+    "zh": "在任何网址前面加上 https://r.jina.ai/ ，打开就是整理好的文字版。",
+    "en": "Put https://r.jina.ai/ in front of any address and you get the page as clean text.",
+    "sources": [
+     {
+      "url": "https://github.com/jina-ai/reader",
+      "quote": "It converts any URL to an **LLM-friendly** input with `https://r.jina.ai/https://your.url`."
+     },
+     {
+      "url": "https://github.com/jina-ai/reader",
+      "quote": "Simply prepend `https://r.jina.ai/` to any URL."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "什么都不用装，也可以不注册。",
+     "en": "Nothing to install, and no account needed.",
+     "sources": [
+      {
+       "url": "https://jina.ai/reader",
+       "quote": "Use it without an API key, or add one for a higher rate limit."
+      }
+     ]
+    },
+    {
+     "zh": "在云端用真的 Chrome 打开网页，所以靠 JavaScript 显示内容的网页也能读。",
+     "en": "It opens the page in a real Chrome in the cloud, so pages built by JavaScript work.",
+     "sources": [
+      {
+       "url": "https://github.com/jina-ai/reader",
+       "quote": "Thanks to Puppeteer and headless Chrome, Reader natively supports fetching these websites."
+      }
+     ]
+    },
+    {
+     "zh": "把网址换成 s.jina.ai，就是先搜索，再把前 5 个结果的全文都读回来。",
+     "en": "With s.jina.ai it searches and returns the full text of the top 5 results.",
+     "sources": [
+      {
+       "url": "https://github.com/jina-ai/reader",
+       "quote": "Behind the scenes, Reader searches the web, fetches the top 5 results, visits each URL, and applies `r.jina.ai` to it."
+      }
+     ]
+    },
+    {
+     "zh": "有的网页先显示“加载中”，过一会儿才出正文。碰到这种网页，有时只抓到“加载中”。",
+     "en": "If a page shows a placeholder first, it may capture only that.",
+     "sources": [
+      {
+       "url": "https://github.com/jina-ai/reader",
+       "quote": "In this case, Reader may capture the preload content instead."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "HTTP（一个网址就行）、MCP",
+    "en": "HTTP (just an address), MCP",
+    "sources": [
+     {
+      "url": "https://jina.ai/reader",
+      "quote": "curl \"https://r.jina.ai/https://www.apple.com\""
+     },
+     {
+      "url": "https://jina.ai/reader",
+      "quote": "Connect an LLM with `mcp.jina.ai`"
+     }
+    ]
+   },
+   "price": {
+    "zh": "不注册也能用；每个新密钥（key）送 1000 万 token，之后按量收费。搜索必须有密钥",
+    "en": "Usable without a key; a new key comes with 10M free tokens, then pay by use. Search needs a key",
+    "sources": [
+     {
+      "url": "https://jina.ai/reader",
+      "quote": "Use it without an API key, or add one for a higher rate limit. Every new API key comes with 10M free tokens."
+     },
+     {
+      "url": "https://jina.ai/reader",
+      "quote": "Minimum 10,000 tokens per search request; requires an API key."
+     },
+     {
+      "url": "https://jina.ai/reader",
+      "quote": "API pricing is based on the token usage."
+     }
+    ]
+   },
+   "licence": {
+    "zh": "开源（Apache-2.0），官方云服务存数据的那部分代码没有公开",
+    "en": "Open source (Apache-2.0), without the storage layer of the hosted service",
+    "sources": [
+     {
+      "url": "https://github.com/jina-ai/reader",
+      "quote": "Reader is backed by Jina AI and licensed under Apache-2.0."
+     },
+     {
+      "url": "https://github.com/jina-ai/reader",
+      "quote": "the MongoDB-backed SaaS storage layer is not included here."
+     }
+    ]
+   },
+   "systems": {
+    "zh": "用云服务不挑系统；自己架可以用官方的 Docker 镜像",
+    "en": "Any system for the hosted service; a Docker image to host it yourself",
+    "sources": [
+     {
+      "url": "https://github.com/jina-ai/reader",
+      "quote": "Simply prepend `https://r.jina.ai/` to any URL."
+     },
+     {
+      "url": "https://github.com/jina-ai/reader",
+      "quote": "A prebuilt image of the open-source branch is published to GitHub Container Registry."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-23",
+    "read": "2026-12-26",
+    "stars": 12358
+   }
+  },
+  {
+   "name": "MarkItDown",
+   "category": "page-to-text",
+   "url": "https://github.com/microsoft/markitdown",
+   "repo": "microsoft/markitdown",
+   "pages": [
+    "https://github.com/microsoft/markitdown"
+   ],
+   "what": {
+    "zh": "微软做的，把各种文件变成 Markdown：PDF、Word、Excel、PPT、图片、录音、网页、YouTube 链接。",
+    "en": "By Microsoft. It turns files into Markdown: PDF, Word, Excel, PowerPoint, images, audio, web pages, YouTube links.",
+    "sources": [
+     {
+      "url": "https://github.com/microsoft/markitdown",
+      "quote": "MarkItDown is a lightweight Python utility for converting various files to Markdown for use with LLMs and related text analysis pipelines."
+     },
+     {
+      "url": "https://github.com/microsoft/markitdown",
+      "quote": "MarkItDown currently supports the conversion from:"
+     },
+     {
+      "url": "https://github.com/microsoft/markitdown",
+      "quote": "PowerPoint - Word - Excel - Images (EXIF metadata and captioning) - Audio (EXIF metadata and speech transcription) - HTML"
+     },
+     {
+      "url": "https://github.com/microsoft/markitdown",
+      "quote": "YouTube URLs"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "主要是用来转文件的，网页只是其中一种。",
+     "en": "It is mainly for files; web pages are only one of the kinds it takes.",
+     "sources": [
+      {
+       "url": "https://github.com/microsoft/markitdown",
+       "quote": "MarkItDown is a lightweight Python utility for converting various files to Markdown for use with LLMs and related text analysis pipelines."
+      },
+      {
+       "url": "https://github.com/microsoft/markitdown",
+       "quote": "MarkItDown currently supports the conversion from:"
+      }
+     ]
+    },
+    {
+     "zh": "保留标题、列表、表格和链接。",
+     "en": "It keeps headings, lists, tables and links.",
+     "sources": [
+      {
+       "url": "https://github.com/microsoft/markitdown",
+       "quote": "preserving important document structure and content as Markdown (including: headings, lists, tables, links, etc.)"
+      }
+     ]
+    },
+    {
+     "zh": "官方说，转出来的文字是给程序读的。要给人看，还要排得跟原来一样，可能就不是最好的选择。",
+     "en": "Its makers say the result is meant for text tools and may not be the best choice for people who need the exact layout.",
+     "sources": [
+      {
+       "url": "https://github.com/microsoft/markitdown",
+       "quote": "it is meant to be consumed by text analysis tools -- and may not be the best option for high-fidelity document conversions for human consumption."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、Python 库、MCP",
+    "en": "Command line, Python library, MCP",
+    "sources": [
+     {
+      "url": "https://github.com/microsoft/markitdown",
+      "quote": "The `markitdown` command-line interface"
+     },
+     {
+      "url": "https://github.com/microsoft/markitdown",
+      "quote": "This repository is intended to provide Python libraries that can be incorporated into other systems — not the end-user applications built on top of them."
+     },
+     {
+      "url": "https://github.com/microsoft/markitdown",
+      "quote": "The `markitdown-mcp` package"
+     }
+    ]
+   },
+   "price": {
+    "zh": "自带的转换在本机跑，不花钱；选用微软 Azure 的识别服务才收费",
+    "en": "The built-in converters run locally; only the optional Azure services cost money",
+    "sources": [
+     {
+      "url": "https://github.com/microsoft/markitdown",
+      "quote": "| Cost | Local compute only | Billable Azure API calls | Billable Azure API calls |"
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "要先装 Python 3.10 到 3.14",
+    "en": "Needs Python 3.10 to 3.14",
+    "sources": [
+     {
+      "url": "https://github.com/microsoft/markitdown",
+      "quote": "MarkItDown requires Python 3.10 through 3.14."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-14",
+    "read": "2026-12-26",
+    "stars": 204490
+   }
+  },
+  {
+   "name": "mdream",
+   "category": "page-to-text",
+   "url": "https://mdream.dev",
+   "repo": "harlan-zw/mdream",
+   "pages": [
+    "https://github.com/harlan-zw/mdream"
+   ],
+   "what": {
+    "zh": "把 HTML 改写成 Markdown 给 AI 读，尽量少占 token。",
+    "en": "It rewrites HTML as Markdown for an AI to read, with as few tokens as it can.",
+    "sources": [
+     {
+      "url": "https://github.com/harlan-zw/mdream",
+      "quote": "Mdream converts HTML to Markdown for LLM input."
+     },
+     {
+      "url": "https://github.com/harlan-zw/mdream",
+      "quote": "Up to 92% fewer tokens than raw HTML in the measured pages."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "和 Turndown 一样是转格式的。打开一个选项，能顺手删掉空链接、跟踪用的参数这类没用的东西。",
+     "en": "Like Turndown it converts a format. An option also removes empty links, tracking parameters and the like.",
+     "sources": [
+      {
+       "url": "https://github.com/harlan-zw/mdream",
+       "quote": "Mdream converts HTML to Markdown for LLM input."
+      },
+      {
+       "url": "https://github.com/harlan-zw/mdream",
+       "quote": "to remove empty links, tracking parameters, and other unwanted output"
+      },
+      {
+       "url": "https://github.com/harlan-zw/mdream",
+       "quote": "Pure JS comparison. mdream uses no plugins, Turndown uses GFM plugin for equivalent table/strikethrough support."
+      }
+     ]
+    },
+    {
+     "zh": "另有一个配套的爬虫，把整个网站做成一份 llms.txt（给 AI 看的网站目录）。",
+     "en": "A companion crawler turns a whole site into an llms.txt, a guide to the site for an AI.",
+     "sources": [
+      {
+       "url": "https://github.com/harlan-zw/mdream",
+       "quote": "Site-wide crawler to generate `llms.txt` artifacts from entire websites"
+      }
+     ]
+    },
+    {
+     "zh": "有 Rust、JavaScript、Python 三种版本。",
+     "en": "It comes for Rust, JavaScript and Python.",
+     "sources": [
+      {
+       "url": "https://github.com/harlan-zw/mdream",
+       "quote": "Native Rust crate with CLI."
+      },
+      {
+       "url": "https://github.com/harlan-zw/mdream",
+       "quote": "PyO3 Python binding. One-shot and streaming conversion with GIL release."
+      },
+      {
+       "url": "https://github.com/harlan-zw/mdream",
+       "quote": "Rust NAPI engine in Node.js, WASM in edge runtimes"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、JavaScript 库、Python 库、skill",
+    "en": "Command line, JavaScript and Python libraries, skill",
+    "sources": [
+     {
+      "url": "https://github.com/harlan-zw/mdream",
+      "quote": "Pipe any HTML into `mdream` to get clean, LLM-ready Markdown:"
+     },
+     {
+      "url": "https://github.com/harlan-zw/mdream",
+      "quote": "PyO3 Python binding. One-shot and streaming conversion with GIL release."
+     },
+     {
+      "url": "https://github.com/harlan-zw/mdream",
+      "quote": "Using an AI agent? Get the mdream Skill on skilld.dev/gh/harlan-zw/mdream."
+     },
+     {
+      "url": "https://github.com/harlan-zw/mdream",
+      "quote": "pnpm add mdream"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "用 npm 安装，在 Node.js 里跑",
+    "en": "Installed from npm, runs in Node.js",
+    "sources": [
+     {
+      "url": "https://github.com/harlan-zw/mdream",
+      "quote": "Rust NAPI engine in Node.js, WASM in edge runtimes"
+     },
+     {
+      "url": "https://github.com/harlan-zw/mdream",
+      "quote": "pnpm add mdream"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-25",
+    "read": "2026-12-26",
+    "stars": 1035
+   }
+  },
+  {
+   "name": "Readability.js",
+   "category": "page-to-text",
+   "url": "https://github.com/mozilla/readability",
+   "repo": "mozilla/readability",
+   "pages": [
+    "https://github.com/mozilla/readability"
+   ],
+   "what": {
+    "zh": "火狐浏览器“阅读模式”用的那段程序，单独拿出来给大家用。从一篇网页里取出标题、作者和正文。",
+    "en": "The code behind Firefox's Reader View, on its own. It takes the title, author and text out of a web page.",
+    "sources": [
+     {
+      "url": "https://github.com/mozilla/readability",
+      "quote": "A standalone version of the readability library used for Firefox Reader View."
+     },
+     {
+      "url": "https://github.com/mozilla/readability",
+      "quote": "`textContent`: text content of the article, with all the HTML tags removed;"
+     },
+     {
+      "url": "https://github.com/mozilla/readability",
+      "quote": "title: article title;"
+     },
+     {
+      "url": "https://github.com/mozilla/readability",
+      "quote": "byline: author metadata;"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "只是一个库，自己不会去下载网页，要由你的程序把读好的网页交给它。",
+     "en": "It is only a library: it does not fetch pages, your program must hand one over.",
+     "sources": [
+      {
+       "url": "https://github.com/mozilla/readability",
+       "quote": "To parse a document, you must create a new `Readability` object from a DOM document object, and then call the `parse()` method."
+      }
+     ]
+    },
+    {
+     "zh": "给出的是 HTML 和纯文字，不是 Markdown。",
+     "en": "It returns HTML and plain text, not Markdown.",
+     "sources": [
+      {
+       "url": "https://github.com/mozilla/readability",
+       "quote": "`content`: HTML string of processed article content;"
+      },
+      {
+       "url": "https://github.com/mozilla/readability",
+       "quote": "`textContent`: text content of the article, with all the HTML tags removed;"
+      }
+     ]
+    },
+    {
+     "zh": "能先快速判断一个网页像不像文章，不过官方说会有判断错的时候。",
+     "en": "It can guess quickly whether a page is an article, though it warns that the guess may be wrong.",
+     "sources": [
+      {
+       "url": "https://github.com/mozilla/readability",
+       "quote": "It is likely to produce both false positives and false negatives."
+      },
+      {
+       "url": "https://github.com/mozilla/readability",
+       "quote": "A quick-and-dirty way of figuring out"
+      },
+      {
+       "url": "https://github.com/mozilla/readability",
+       "quote": "used to decide if the document is readerable"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "JavaScript 库，要自己写程序调用",
+    "en": "JavaScript library, called from your own code",
+    "sources": [
+     {
+      "url": "https://github.com/mozilla/readability",
+      "quote": "You can then `require()` it, or for web-based projects, load the `Readability.js` script from your webpage."
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "浏览器里直接能用；在 Node.js 里要另装 jsdom 这类库",
+    "en": "Works in browsers; in Node.js it needs a library such as jsdom",
+    "sources": [
+     {
+      "url": "https://github.com/mozilla/readability",
+      "quote": "Since Node.js does not come with its own DOM implementation, we rely on external libraries like jsdom."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-08-04",
+    "read": "2026-12-26",
+    "stars": 11595
+   }
+  },
+  {
+   "name": "Scrapling",
+   "category": "page-to-text",
+   "url": "https://scrapling.readthedocs.io",
+   "repo": "D4Vinci/Scrapling",
+   "pages": [
+    "https://github.com/D4Vinci/Scrapling"
+   ],
+   "what": {
+    "zh": "Python 写的抓网页工具。能从网页里取出想要的几样东西，也能把整个网站存成 Markdown，遇到不让抓的网站也有办法。",
+    "en": "A Python tool for collecting web pages. It picks out fields or saves a whole site as Markdown, and has ways around sites that block it.",
+    "sources": [
+     {
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "quote": "Scrapling is a Python Web Scraping framework that brings fast HTTP requests, stealth browsers, powerful parsing, and concurrent crawling into one library."
+     },
+     {
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "quote": "crawl a whole website into a Markdown corpus with the `ContentSpider` template"
+     },
+     {
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "quote": "Can easily bypass all types of Cloudflare's Turnstile/Interstitial with automation."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "官方说能自动通过 Cloudflare 的“确认你是真人”那一关。还能轮着换代理，也就是换着网络地址去访问。",
+     "en": "Its author says it passes Cloudflare's checks by itself, and it rotates proxies.",
+     "sources": [
+      {
+       "url": "https://github.com/D4Vinci/Scrapling",
+       "quote": "Can easily bypass all types of Cloudflare's Turnstile/Interstitial with automation."
+      },
+      {
+       "url": "https://github.com/D4Vinci/Scrapling",
+       "quote": "Built-in `ProxyRotator` with cyclic or custom rotation strategies across all session types"
+      }
+     ]
+    },
+    {
+     "zh": "网站嫌你抓得太快时，会自己放慢。",
+     "en": "It slows down by itself when a site limits it.",
+     "sources": [
+      {
+       "url": "https://github.com/D4Vinci/Scrapling",
+       "quote": "then doubles it (or waits what `Retry-After` asks) when the website starts blocking or rate-limiting you"
+      }
+     ]
+    },
+    {
+     "zh": "可以自己指定要网页里的哪一块（用 CSS 选择器），也可以让程序取出网页的主体（body），再清理一遍。",
+     "en": "You point at the part you want with a selector, or let it take the page body and clean it.",
+     "sources": [
+      {
+       "url": "https://github.com/D4Vinci/Scrapling",
+       "quote": "Use `--css-selector` to pick the content, or `--ai-targeted` to select and sanitize the `body` content."
+      }
+     ]
+    },
+    {
+     "zh": "作者说只供学习和研究。",
+     "en": "Its author says it is for education and research only.",
+     "sources": [
+      {
+       "url": "https://github.com/D4Vinci/Scrapling",
+       "quote": "This library is provided for educational and research purposes only."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、Python 库、MCP、skill",
+    "en": "Command line, Python library, MCP, skill",
+    "sources": [
+     {
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "quote": "Use it from Python, the terminal, or your AI agent through its MCP server and Agent Skill."
+     },
+     {
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "quote": "scrapling extract get 'https://quotes.toscrape.com/' quotes.md"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "要先装 Python 3.10 以上；要用到浏览器的功能，还得再装一个浏览器",
+    "en": "Needs Python 3.10 or newer, and a browser install for browser features",
+    "sources": [
+     {
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "quote": "Scrapling requires Python 3.10 or higher:"
+     },
+     {
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "quote": "Run `scrapling install` when you need browser fetchers. HTTP requests don't require a browser installation."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "BSD-3-Clause",
+    "pushed": "2026-12-25",
+    "read": "2026-12-26",
+    "stars": 110600
+   }
+  },
+  {
+   "name": "Trafilatura",
+   "category": "page-to-text",
+   "url": "https://trafilatura.readthedocs.io",
+   "repo": "adbar/trafilatura",
+   "pages": [
+    "https://github.com/adbar/trafilatura",
+    "https://trafilatura.readthedocs.io/en/latest/troubleshooting.html"
+   ],
+   "what": {
+    "zh": "Python 写的，下载网页、取出正文和作者、日期等信息，也能顺着网站一篇一篇收。",
+    "en": "A Python package that downloads pages and takes out the text, author, date and more. It can crawl a site too.",
+    "sources": [
+     {
+      "url": "https://github.com/adbar/trafilatura",
+      "quote": "Trafilatura is a comprehensive **Python package and command-line tool**"
+     },
+     {
+      "url": "https://github.com/adbar/trafilatura",
+      "quote": "Live URLs, efficient and polite processing of download queues"
+     },
+     {
+      "url": "https://github.com/adbar/trafilatura",
+      "quote": "Metadata (title, author, date, site name, categories and tags, image, language)"
+     },
+     {
+      "url": "https://github.com/adbar/trafilatura",
+      "quote": "Smart crawling and URL management (filtering and deduplication)"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "用自己的办法取不好正文时，会改用另外两个工具（Readability 和 jusText）的办法再试。",
+     "en": "When its own rules fail it falls back on Readability and jusText.",
+     "sources": [
+      {
+       "url": "https://github.com/adbar/trafilatura",
+       "quote": "Main text (own rule-based extractor with built-in versions of readability and jusText as fallbacks)"
+      }
+     ]
+    },
+    {
+     "zh": "能从网站地图和 RSS 里找文章的网址。",
+     "en": "It finds a site's articles through sitemaps and RSS feeds.",
+     "sources": [
+      {
+       "url": "https://github.com/adbar/trafilatura",
+       "quote": "Support for sitemaps (TXT, XML) and feeds (ATOM, JSON, RSS)"
+      }
+     ]
+    },
+    {
+     "zh": "不会运行网页里的 JavaScript。要靠 JavaScript 才显示内容的网页，得先用别的工具打开，再交给 Trafilatura。",
+     "en": "It does not run JavaScript, so pages built by JavaScript must be rendered first.",
+     "sources": [
+      {
+       "url": "https://trafilatura.readthedocs.io/en/latest/troubleshooting.html",
+       "quote": "Trafilatura works on raw HTML."
+      }
+     ]
+    },
+    {
+     "zh": "网站不让抓，它就抓不到，官方说不会想办法绕过去。",
+     "en": "It does not get around a site that blocks it.",
+     "sources": [
+      {
+       "url": "https://trafilatura.readthedocs.io/en/latest/troubleshooting.html",
+       "quote": "Downloads may fail because your IP or user agent are blocked. Trafilatura’s download functions do not bypass such restrictions."
+      }
+     ]
+    },
+    {
+     "zh": "能输出 Markdown、JSON、CSV、XML 等好几种格式。",
+     "en": "It writes Markdown, JSON, CSV, XML and more.",
+     "sources": [
+      {
+       "url": "https://github.com/adbar/trafilatura",
+       "quote": "Multiple output formats:"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、Python 库",
+    "en": "Command line, Python library",
+    "sources": [
+     {
+      "url": "https://trafilatura.readthedocs.io/en/latest/troubleshooting.html",
+      "quote": "trafilatura -u \"https://example.org\" -vv"
+     },
+     {
+      "url": "https://github.com/adbar/trafilatura",
+      "quote": "Trafilatura is a comprehensive **Python package and command-line tool**"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "用 pip 安装，说明书没提限哪个系统",
+    "en": "Installed with pip; no system is named",
+    "sources": [
+     {
+      "url": "https://trafilatura.readthedocs.io/en/latest/troubleshooting.html",
+      "quote": "Make sure you have the latest version: `pip install -U trafilatura`."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-22",
+    "read": "2026-12-26",
+    "stars": 7381
+   }
+  },
+  {
+   "name": "Turndown",
+   "category": "page-to-text",
+   "url": "https://github.com/mixmark-io/turndown",
+   "repo": "mixmark-io/turndown",
+   "pages": [
+    "https://github.com/mixmark-io/turndown"
+   ],
+   "what": {
+    "zh": "把一段 HTML 改写成 Markdown。",
+    "en": "It rewrites HTML as Markdown.",
+    "sources": [
+     {
+      "url": "https://github.com/mixmark-io/turndown",
+      "quote": "Convert HTML into Markdown with JavaScript."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "给什么转什么，默认不删任何东西，菜单和广告也会一起转过来。",
+     "en": "It converts everything it is given; by default nothing is removed, menus and ads included.",
+     "sources": [
+      {
+       "url": "https://github.com/mixmark-io/turndown",
+       "quote": "By default, Turndown does not remove any elements."
+      }
+     ]
+    },
+    {
+     "zh": "自己不会去下载网页，要把 HTML 交给它。",
+     "en": "It does not fetch pages; you hand it the HTML.",
+     "sources": [
+      {
+       "url": "https://github.com/mixmark-io/turndown",
+       "quote": "Turndown also accepts DOM nodes as input (either element nodes, document nodes,  or document fragment nodes):"
+      }
+     ]
+    },
+    {
+     "zh": "在浏览器里和 Node.js 里都能用。",
+     "en": "It works in browsers and in Node.js.",
+     "sources": [
+      {
+       "url": "https://github.com/mixmark-io/turndown",
+       "quote": "For usage with RequireJS, UMD versions are located in `lib/turndown.umd.js` (for Node.js) and `lib/turndown.browser.umd.js` for browser usage."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "JavaScript 库，要自己写程序调用",
+    "en": "JavaScript library, called from your own code",
+    "sources": [
+     {
+      "url": "https://github.com/mixmark-io/turndown",
+      "quote": "For usage with RequireJS, UMD versions are located in `lib/turndown.umd.js` (for Node.js) and `lib/turndown.browser.umd.js` for browser usage."
+     },
+     {
+      "url": "https://github.com/mixmark-io/turndown",
+      "quote": "var markdown = turndownService.turndown('Hello world!')"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "浏览器、Node.js",
+    "en": "Browsers, Node.js",
+    "sources": [
+     {
+      "url": "https://github.com/mixmark-io/turndown",
+      "quote": "For usage with RequireJS, UMD versions are located in `lib/turndown.umd.js` (for Node.js) and `lib/turndown.browser.umd.js` for browser usage."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-06",
+    "read": "2026-12-26",
+    "stars": 11558
+   }
+  },
+  {
+   "name": "webclaw",
+   "category": "page-to-text",
+   "url": "https://webclaw.io",
+   "repo": "0xMassi/webclaw",
+   "pages": [
+    "https://github.com/0xMassi/webclaw",
+    "https://webclaw.io/pricing"
+   ],
+   "what": {
+    "zh": "你给一个网址，就能拿到干净的 Markdown 或 JSON。能读单页，也能读整个网站。",
+    "en": "One program that takes an address and returns clean Markdown or JSON, for one page or a whole site.",
+    "sources": [
+     {
+      "url": "https://github.com/0xMassi/webclaw",
+      "quote": "Turn websites into clean markdown, JSON, and LLM-ready context."
+     },
+     {
+      "url": "https://github.com/0xMassi/webclaw",
+      "quote": "webclaw turns a URL into clean content your tools can actually use."
+     },
+     {
+      "url": "https://github.com/0xMassi/webclaw",
+      "quote": "Follow same-origin links and extract discovered pages, most relevant first with a `query`, limited to paths with `include_paths` / `exclude_paths`"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "先用快的办法直接取网页，取不到内容，才打开你电脑上的 Chrome。",
+     "en": "It fetches the page the quick way first, and opens your Chrome only when that comes back empty.",
+     "sources": [
+      {
+       "url": "https://github.com/0xMassi/webclaw",
+       "quote": "webclaw renders pages in your local Chrome when the plain HTTP response has no content yet"
+      }
+     ]
+    },
+    {
+     "zh": "带一个选项，能通过 Cloudflare 的“确认你是真人”那一关。",
+     "en": "One option gets it past Cloudflare's challenge pages.",
+     "sources": [
+      {
+       "url": "https://github.com/0xMassi/webclaw",
+       "quote": "--solve gets past Cloudflare challenge pages"
+      }
+     ]
+    },
+    {
+     "zh": "能单独把网页里的表格取出来。",
+     "en": "It can take out just the tables.",
+     "sources": [
+      {
+       "url": "https://github.com/0xMassi/webclaw",
+       "quote": "`--tables` prints the page's data tables as a JSON array"
+      }
+     ]
+    },
+    {
+     "zh": "搜索网页要用官方的云服务。",
+     "en": "Searching the web needs the hosted service.",
+     "sources": [
+      {
+       "url": "https://github.com/0xMassi/webclaw",
+       "quote": "Search the web and scrape results"
+      },
+      {
+       "url": "https://github.com/0xMassi/webclaw",
+       "quote": "Search the web and scrape results | Hosted API"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、MCP、skill、HTTP API",
+    "en": "Command line, MCP, skill, HTTP API",
+    "sources": [
+     {
+      "url": "https://github.com/0xMassi/webclaw",
+      "quote": "CLI, MCP server, REST API, and SDKs for AI agents and RAG pipelines."
+     },
+     {
+      "url": "https://github.com/0xMassi/webclaw",
+      "quote": "webclaw ships with an MCP server for AI agents."
+     },
+     {
+      "url": "https://github.com/0xMassi/webclaw",
+      "quote": "curl -X POST https://api.webclaw.io/v1/scrape"
+     },
+     {
+      "url": "https://github.com/0xMassi/webclaw",
+      "quote": "npx skills add 0xMassi/webclaw-skill"
+     }
+    ]
+   },
+   "price": {
+    "zh": "自己跑，基本功能不用注册；云服务有 7 天试用，要绑银行卡",
+    "en": "No account needed for the core features on your own machine; the hosted service has a 7-day trial that needs a card",
+    "sources": [
+     {
+      "url": "https://github.com/0xMassi/webclaw",
+      "quote": "The CLI and MCP server work locally without an account for the core extraction path."
+     },
+     {
+      "url": "https://webclaw.io/pricing",
+      "quote": "Start your 7-day trial. Card required, cancel anytime."
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux、Windows",
+    "en": "macOS, Linux, Windows",
+    "sources": [
+     {
+      "url": "https://github.com/0xMassi/webclaw",
+      "quote": "Download macOS, Linux, and Windows binaries from GitHub Releases."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "AGPL-3.0",
+    "pushed": "2026-12-25",
+    "read": "2026-12-26",
+    "stars": 2531
+   }
+  }
+ ]
+}

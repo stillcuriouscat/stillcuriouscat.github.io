@@ -1,0 +1,109 @@
+---
+layout: single
+title: "Several agents on one project without clashes"
+description: "When two agents edit in the same folder, one overwrites the other. The usual answer is a separate copy of the project for each agent, merged at the end. Git calls such a copy a worktree."
+permalink: /tools/parallel-edits/
+zh: /zh/tools/parallel-edits/
+---
+{% raw %}
+<p>When two agents edit in the same folder, one overwrites the other. The usual answer is a separate copy of the project for each agent, merged at the end. Git calls such a copy a worktree.</p>
+<p>Look at two things: <strong>whether a new copy is ready for work</strong> (do the dependencies and .env come along?), and <strong>how the work comes back</strong> (a command, a button or a pull request). Several tools in the table above, such as Orca, Paseo, T3 Code and Orchestrator.inc, also give each agent its own copy.</p>
+<p>Click a name to jump to that tool:</p>
+<ul><li>Handles the copies; you start the agents: <a href="#worktrunk">Worktrunk</a>, <a href="#treehouse">Treehouse</a></li><li>In a terminal, starts the agents too: <a href="#workmux">workmux</a>, <a href="#claude-squad">Claude Squad</a>, <a href="#dmux">dmux</a>, and <a href="#claude-code-worktree">Claude Code's own --worktree</a></li><li>A desktop app that starts the agents too: <a href="#paradev">Paradev</a>, <a href="#emdash">Emdash Classic</a>, <a href="#parallel-code">Parallel Code</a></li><li>No copies, everyone works in one folder: <a href="#gitbutler">GitButler</a>, <a href="#mcp-agent-mail">MCP Agent Mail</a></li></ul>
+<details class="tool-terms"><summary>Words you will meet in the tables</summary><ul><li><strong>agent</strong>: an AI that does the work itself, such as Claude Code or Codex.</li><li><strong>command line</strong>: the agent uses the tool by typing a command.</li><li><strong>MCP</strong>: a common way to plug tools into an AI. Once added, the agent has new tools to use.</li><li><strong>skill</strong>: a guide written for an agent. The agent reads it and knows how to use the tool.</li><li><strong>SDK</strong>: a kit for programmers. You write a program that calls the tool.</li><li><strong>token</strong>: a small piece of text that an AI reads or writes. More tokens cost more money.</li><li><strong>HTML</strong>: the code behind a web page. A browser reads it to show the page.</li><li><strong>Markdown</strong>: plain text with simple marks for headings, lists and links. Easy to read for people and AI.</li><li><strong>JSON</strong>: a data format made for programs to read.</li><li><strong>pull request</strong>: a request to add your code changes to a project. Someone checks them first.</li><li><strong>virtual machine</strong>: a separate computer that runs inside your computer.</li><li><strong>WSL2</strong>: a Microsoft tool that lets Windows run Linux programs.</li></ul></details>
+<table class="tools">
+<thead><tr><th scope="col" class="tool">Tool</th><th scope="col" class="differs">How it differs from the others here</th><th scope="col" class="what">What it does</th><th scope="col" class="agent_use">How an agent uses it</th><th scope="col" class="price">Price and licence</th><th scope="col" class="systems">Runs on</th></tr></thead>
+<tbody>
+<tr id="claude-code-worktree">
+<th scope="row"><a href="https://code.claude.com/docs/en/worktrees">Claude Code's own --worktree</a><small>No public repository</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Nothing else to install, but it is for Claude Code only.</li><li>Files that git ignores, such as .env, come along only if a .worktreeinclude file lists them.</li><li>You install the dependencies, or ask Claude to.</li><li>On exit, an unnamed copy with no changes is removed by itself.</li></ul></td>
+<td class="what" data-label="What it does">A flag built into Claude Code. Start it with --worktree and that session works in its own copy of the project.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line; Claude can also make a copy in mid-session when asked</td>
+<td class="price" data-label="Price and licence">Needs a paid Claude plan or a Console account. Not open source</td>
+<td class="systems" data-label="Runs on">macOS, Linux, Windows</td>
+</tr>
+<tr id="claude-squad">
+<th scope="row"><a href="https://github.com/smtg-ai/claude-squad">Claude Squad</a><small>9,024 stars<br>updated 2026-11-13</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Single keys commit and push, pause, or delete a session.</li><li>You look at the changes before you accept them.</li><li>It starts Claude Code by default; Codex, Gemini or Aider can be set instead.</li></ul></td>
+<td class="what" data-label="What it does">A terminal program that runs several agents from one window, each in its own copy of the project.</td>
+<td class="agent_use" data-label="How an agent uses it">Not stated</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (AGPL-3.0)</td>
+<td class="systems" data-label="Runs on">Needs tmux and gh, GitHub's command line</td>
+</tr>
+<tr id="dmux">
+<th scope="row"><a href="https://dmux.ai">dmux</a><small>1,837 stars<br>updated 2026-08-16</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>You can put more than one agent on the same task.</li><li>One menu item commits, merges and cleans up.</li><li>A model can be added to name tasks and sum them up; it works without one.</li></ul></td>
+<td class="what" data-label="What it does">A terminal program. Press n and type a task; it makes the copy and the branch and starts the agent.</td>
+<td class="agent_use" data-label="How an agent uses it">HTTP API, on the same computer only</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">Needs tmux 3.0, Node.js 18 and Git 2.20 or newer</td>
+</tr>
+<tr id="emdash">
+<th scope="row"><a href="https://emdash.com/classic">Emdash Classic</a><small>6,408 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Changes, pull requests, test results and merging are all in one window.</li><li>It finds the agents installed on your computer.</li><li>Its makers say version 2.0 is on the way.</li></ul></td>
+<td class="what" data-label="What it does">A desktop app that runs many agents at once, each in its own copy of the project.</td>
+<td class="agent_use" data-label="How an agent uses it">Not stated</td>
+<td class="price" data-label="Price and licence">Free. Open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">macOS, Linux, Windows; you install the agents yourself</td>
+</tr>
+<tr id="gitbutler">
+<th scope="row"><a href="https://gitbutler.com">GitButler</a><small>22,155 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>The project is not copied, unlike with most tools here.</li><li>A conflict does not stop the work; it is recorded and solved later.</li><li>In its makers' own test, agents used about 80% fewer commands than with git and finished about 60% faster.</li><li>A set-up wizard teaches your agent to use GitButler.</li></ul></td>
+<td class="what" data-label="What it does">A version control tool used in place of git commands. Agents work in one folder and it sorts their changes into separate branches.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, skill; a desktop app for people</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Source is public under a Fair Source licence, which forbids building a competitor; it becomes MIT after two years</td>
+<td class="systems" data-label="Runs on">Not stated</td>
+</tr>
+<tr id="mcp-agent-mail">
+<th scope="row"><a href="https://github.com/Dicklesworthstone/mcp_agent_mail_rust">MCP Agent Mail</a><small>350 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>All agents share one folder. Its author holds that copies can slow the work and leave a debt of merging.</li><li>A booking is a notice, not a lock. A check at commit time can stop an agent, but can be skipped.</li><li>It is for agents on one machine or one shared disk.</li><li>The installer connects it to the agents on your computer that it supports.</li></ul></td>
+<td class="what" data-label="What it does">A mailbox for agents. Before editing, an agent books the file, so the others know to keep away.</td>
+<td class="agent_use" data-label="How an agent uses it">MCP, command line</td>
+<td class="price" data-label="Price and licence">Free; a skill that teaches agents to use it is sold separately. MIT licence with a rider about OpenAI and Anthropic</td>
+<td class="systems" data-label="Runs on">macOS, Linux</td>
+</tr>
+<tr id="paradev">
+<th scope="row"><a href="https://paradev.com">Paradev</a><small>17,716 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Agents can run the whole app: one of them can start others and share out the work.</li><li>Your set-up script runs by itself in every new copy.</li><li>Any agent that runs in a terminal works, on your own plan.</li><li>Copies stay on disk until you delete them.</li></ul></td>
+<td class="what" data-label="What it does">A desktop app that runs many agents at once, each with its own copy and terminal. Formerly Superset.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, MCP, SDK, skills</td>
+<td class="price" data-label="Price and licence">Free on your own computer; paid plans with cloud workspaces from $20 per person, billed monthly. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">macOS; Linux is experimental; no Windows</td>
+</tr>
+<tr id="parallel-code">
+<th scope="row"><a href="https://parallelcode.app">Parallel Code</a><small>1,141 stars<br>updated 2026-12-24</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>A new copy links to the existing node_modules and similar folders, so nothing is installed again.</li><li>Finished work is merged or pushed for a pull request; closing a task removes its copy.</li><li>There is no paid version and no account.</li><li>It runs only on your computer, so agents stop when the laptop is off.</li></ul></td>
+<td class="what" data-label="What it does">A desktop app that runs several agents at once, with a board that shows which one waits for you.</td>
+<td class="agent_use" data-label="How an agent uses it">Not stated</td>
+<td class="price" data-label="Price and licence">Free. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">macOS, Linux; needs at least one agent installed</td>
+</tr>
+<tr id="treehouse">
+<th scope="row"><a href="https://github.com/kunchenguid/treehouse">Treehouse</a><small>2,024 stars<br>updated 2026-12-24</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>A borrowed copy still has the dependencies and build files from last time, so work starts at once.</li><li>A copy in use, or with unmerged work, is not lent out.</li><li>A returned copy is reset, so commit and push first.</li><li>It only hands out folders: it starts no agents and leaves nothing running.</li></ul></td>
+<td class="what" data-label="What it does">A command-line tool that keeps a pool of project copies. An agent borrows one, gives it back, and the next agent uses it.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">macOS, Linux, Windows</td>
+</tr>
+<tr id="workmux">
+<th scope="row"><a href="https://workmux.dev">workmux</a><small>3,138 stars<br>updated 2026-12-21</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>It has no screen of its own; it works inside tmux or a similar program you already use.</li><li>Its skill lets an agent hand work to other agents from a chat.</li><li>After it makes a copy it can install dependencies or set up a database.</li><li>Its author says they no longer use it and are building a new app, Chasm.</li></ul></td>
+<td class="what" data-label="What it does">A command-line tool. One command makes a copy of the project and a terminal window for it, and starts the agent.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, skill</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">macOS, Linux; needs tmux, WezTerm, Kitty or Zellij</td>
+</tr>
+<tr id="worktrunk">
+<th scope="row"><a href="https://worktrunk.dev">Worktrunk</a><small>13,148 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>One command squashes the commits, merges them into the main branch and removes the copy.</li><li>It can bring build output into a new copy, and on some file systems that takes almost no extra space.</li><li>It runs your own commands when a copy is made and before or after a merge.</li><li>By default it refuses to remove a copy with uncommitted changes.</li></ul></td>
+<td class="what" data-label="What it does">A command-line tool that makes, switches, merges and removes copies of a project with a few short commands.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, with plugins for Claude Code and Codex</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">macOS, Linux, Windows; needs Git 2.43 or newer</td>
+</tr>
+</tbody>
+</table>
+<p class="tool-foot">Tools are in alphabetical order. Stars and dates were read from GitHub on 2026-12-26. Everything on this page comes from each tool's own documentation, repository page and price page. We have not installed or tested the tools. The source of every sentence is in <a href="/tools/parallel-edits.json">this data file</a>.</p>
+<p><a href="/tools/">See all 5 classes of tools</a></p>
+{% endraw %}

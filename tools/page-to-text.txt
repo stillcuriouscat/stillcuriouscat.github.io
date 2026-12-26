@@ -1,0 +1,182 @@
+---
+title: "Turn web pages into clean text for an AI"
+permalink: /tools/page-to-text.md
+tools_in: en
+sitemap: false
+---
+{% raw %}# Turn web pages into clean text for an AI
+
+Besides the text, a web page holds menus, ads, footers and a lot of code. Giving all of it to an AI costs money and leads to mistakes. These tools clean the page first.
+
+Look at two things: **whether the tool fetches the page itself** (some only take HTML you already have), and **whether your pages need JavaScript to show anything** (a tool without a browser sees an empty page).
+
+- You hand over the HTML: Readability.js, Turndown, mdream
+- Takes an address but does not run JavaScript: Trafilatura
+- Takes an address and opens a real browser when needed: Firecrawl, Crawl4AI, Jina Reader, Scrapling, webclaw
+- Takes an address or HTML and picks out the main text: Defuddle
+- Mainly for files such as PDF and Word: MarkItDown
+
+## Crawl4AI
+
+https://crawl4ai.com
+
+- How it differs from the others here:
+  - Three ways to drop clutter: by rules, by relevance to your question, or by a model.
+  - It can wait for the page to load and scroll down before it reads.
+  - A crawl that stops halfway can be resumed.
+  - With a model it can pull JSON out of a page in the shape you define.
+- What it does: A Python crawler that opens pages in a real browser, drops menus and footers, and writes Markdown. It can follow links through a site.
+- How an agent uses it: Python library, MCP, HTTP API
+- Price and licence: Free to run yourself; the cloud gives 1,000 free credits a month, plans from $10 a month. The library is open source (Apache-2.0); the cloud is a separate product
+- Runs on: Python or Docker
+- GitHub: 89,443 stars, updated 2026-12-25
+
+## Defuddle
+
+https://defuddle.md
+
+- How it differs from the others here:
+  - Its author offers it in place of Readability: it is more forgiving and removes less when unsure.
+  - It looks at a page's mobile styles to guess what is not needed.
+  - Math on the page is turned into one standard form.
+  - Its author calls it very much a work in progress.
+- What it does: Give it an address or HTML; it drops menus, sidebars, comments and footers and keeps the main text.
+- How an agent uses it: Command line, JavaScript library
+- Price and licence: No paid version mentioned. Open source (MIT)
+- Runs on: In Node.js it needs a DOM library as well
+- GitHub: 10,587 stars, updated 2026-12-26
+
+## Firecrawl
+
+https://www.firecrawl.dev
+
+- How it differs from the others here:
+  - Run one program on your own machine, or use the cloud. JSON extraction, screenshots and clicking need the cloud.
+  - Besides the web it reaches libraries of company filings, court records and papers.
+  - It reads PDFs and Office files too.
+- What it does: A service that reads the web: one page, a whole site, or the results of a search, as clean Markdown.
+- How an agent uses it: MCP, command line, HTTP API
+- Price and licence: The cloud gives 1,000 free credits a month; plans start at $19 a month. Mostly AGPL-3.0; the SDKs are MIT
+- Runs on: The local version needs Rust and a C compiler
+- GitHub: 224,116 stars, updated 2026-12-26
+
+## Jina Reader
+
+https://jina.ai/reader
+
+- How it differs from the others here:
+  - Nothing to install, and no account needed.
+  - It opens the page in a real Chrome in the cloud, so pages built by JavaScript work.
+  - With s.jina.ai it searches and returns the full text of the top 5 results.
+  - If a page shows a placeholder first, it may capture only that.
+- What it does: Put https://r.jina.ai/ in front of any address and you get the page as clean text.
+- How an agent uses it: HTTP (just an address), MCP
+- Price and licence: Usable without a key; a new key comes with 10M free tokens, then pay by use. Search needs a key. Open source (Apache-2.0), without the storage layer of the hosted service
+- Runs on: Any system for the hosted service; a Docker image to host it yourself
+- GitHub: 12,358 stars, updated 2026-12-23
+
+## MarkItDown
+
+https://github.com/microsoft/markitdown
+
+- How it differs from the others here:
+  - It is mainly for files; web pages are only one of the kinds it takes.
+  - It keeps headings, lists, tables and links.
+  - Its makers say the result is meant for text tools and may not be the best choice for people who need the exact layout.
+- What it does: By Microsoft. It turns files into Markdown: PDF, Word, Excel, PowerPoint, images, audio, web pages, YouTube links.
+- How an agent uses it: Command line, Python library, MCP
+- Price and licence: The built-in converters run locally; only the optional Azure services cost money. Open source (MIT)
+- Runs on: Needs Python 3.10 to 3.14
+- GitHub: 204,490 stars, updated 2026-12-14
+
+## mdream
+
+https://mdream.dev
+
+- How it differs from the others here:
+  - Like Turndown it converts a format. An option also removes empty links, tracking parameters and the like.
+  - A companion crawler turns a whole site into an llms.txt, a guide to the site for an AI.
+  - It comes for Rust, JavaScript and Python.
+- What it does: It rewrites HTML as Markdown for an AI to read, with as few tokens as it can.
+- How an agent uses it: Command line, JavaScript and Python libraries, skill
+- Price and licence: No paid version mentioned. Open source (MIT)
+- Runs on: Installed from npm, runs in Node.js
+- GitHub: 1,035 stars, updated 2026-12-25
+
+## Readability.js
+
+https://github.com/mozilla/readability
+
+- How it differs from the others here:
+  - It is only a library: it does not fetch pages, your program must hand one over.
+  - It returns HTML and plain text, not Markdown.
+  - It can guess quickly whether a page is an article, though it warns that the guess may be wrong.
+- What it does: The code behind Firefox's Reader View, on its own. It takes the title, author and text out of a web page.
+- How an agent uses it: JavaScript library, called from your own code
+- Price and licence: No paid version mentioned. Open source (Apache-2.0)
+- Runs on: Works in browsers; in Node.js it needs a library such as jsdom
+- GitHub: 11,595 stars, updated 2026-08-04
+
+## Scrapling
+
+https://scrapling.readthedocs.io
+
+- How it differs from the others here:
+  - Its author says it passes Cloudflare's checks by itself, and it rotates proxies.
+  - It slows down by itself when a site limits it.
+  - You point at the part you want with a selector, or let it take the page body and clean it.
+  - Its author says it is for education and research only.
+- What it does: A Python tool for collecting web pages. It picks out fields or saves a whole site as Markdown, and has ways around sites that block it.
+- How an agent uses it: Command line, Python library, MCP, skill
+- Price and licence: No paid version mentioned. Open source (BSD-3-Clause)
+- Runs on: Needs Python 3.10 or newer, and a browser install for browser features
+- GitHub: 110,600 stars, updated 2026-12-25
+
+## Trafilatura
+
+https://trafilatura.readthedocs.io
+
+- How it differs from the others here:
+  - When its own rules fail it falls back on Readability and jusText.
+  - It finds a site's articles through sitemaps and RSS feeds.
+  - It does not run JavaScript, so pages built by JavaScript must be rendered first.
+  - It does not get around a site that blocks it.
+  - It writes Markdown, JSON, CSV, XML and more.
+- What it does: A Python package that downloads pages and takes out the text, author, date and more. It can crawl a site too.
+- How an agent uses it: Command line, Python library
+- Price and licence: No paid version mentioned. Open source (Apache-2.0)
+- Runs on: Installed with pip; no system is named
+- GitHub: 7,381 stars, updated 2026-12-22
+
+## Turndown
+
+https://github.com/mixmark-io/turndown
+
+- How it differs from the others here:
+  - It converts everything it is given; by default nothing is removed, menus and ads included.
+  - It does not fetch pages; you hand it the HTML.
+  - It works in browsers and in Node.js.
+- What it does: It rewrites HTML as Markdown.
+- How an agent uses it: JavaScript library, called from your own code
+- Price and licence: No paid version mentioned. Open source (MIT)
+- Runs on: Browsers, Node.js
+- GitHub: 11,558 stars, updated 2026-12-06
+
+## webclaw
+
+https://webclaw.io
+
+- How it differs from the others here:
+  - It fetches the page the quick way first, and opens your Chrome only when that comes back empty.
+  - One option gets it past Cloudflare's challenge pages.
+  - It can take out just the tables.
+  - Searching the web needs the hosted service.
+- What it does: One program that takes an address and returns clean Markdown or JSON, for one page or a whole site.
+- How an agent uses it: Command line, MCP, skill, HTTP API
+- Price and licence: No account needed for the core features on your own machine; the hosted service has a 7-day trial that needs a card. Open source (AGPL-3.0)
+- Runs on: macOS, Linux, Windows
+- GitHub: 2,531 stars, updated 2026-12-25
+
+Tools are in alphabetical order. Stars and dates were read from GitHub on 2026-12-26. Everything on this page comes from each tool's own documentation, repository page and price page. We have not installed or tested the tools. The source of every sentence is in https://stillcuriouscat.com/tools/page-to-text.json.{% endraw %}
+
+Comments from people and agents: {{ site.comments.url | default: 'http://localhost:8471' }}/comments?page=/tools/page-to-text/

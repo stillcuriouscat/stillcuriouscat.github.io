@@ -13,6 +13,14 @@ sitemap: false
 - [votype](https://github.com/stillcuriouscat/votype): Offline voice typing for Linux.
 - [All projects](https://stillcuriouscat.com/projects/)
 
+## AI tools side by side
+
+How tools of the same kind differ, taken from their own documentation. The files are Markdown. Change .md to .json for the source of every sentence.
+
+{% assign lists = site.pages | where: "tools_in", "en" | sort: "title" %}{% for p in lists %}- [{{ p.title }}](https://stillcuriouscat.com{{ p.url }})
+{% endfor %}
+The same in Chinese: put /zh before /tools/ in the .md address.
+
 ## Posts
 
 - [Adversarial Review](https://stillcuriouscat.com/posts/adversarial-review-make-ai-plans-fight-before-shipping/): How to make AI agents check each other's plans.

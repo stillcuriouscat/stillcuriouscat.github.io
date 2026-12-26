@@ -1,0 +1,1289 @@
+{
+ "title": {
+  "zh": "几个 agent 同时改一个项目，互不打架",
+  "en": "Several agents on one project without clashes"
+ },
+ "intro": {
+  "zh": "两个 agent 在同一个文件夹里改代码，一个会盖掉另一个写的东西。最常见的办法是给每个 agent 一份单独的项目文件夹，改完再合到一起。这种文件夹在 git 里叫 worktree。\n\n挑的时候先看两点：**新文件夹能不能马上开工**（依赖包、.env 会不会一起带过去）；**改完怎么合回来**（一条命令、点按钮，还是走合并请求）。上一张表里的 Orca、Paseo、T3 Code、Orchestrator.inc 等也会给每个 agent 单独的文件夹。",
+  "en": "When two agents edit in the same folder, one overwrites the other. The usual answer is a separate copy of the project for each agent, merged at the end. Git calls such a copy a worktree.\n\nLook at two things: **whether a new copy is ready for work** (do the dependencies and .env come along?), and **how the work comes back** (a command, a button or a pull request). Several tools in the table above, such as Orca, Paseo, T3 Code and Orchestrator.inc, also give each agent its own copy."
+ },
+ "groups": [
+  {
+   "zh": "只管文件夹，agent 你自己启动：Worktrunk、Treehouse",
+   "en": "Handles the copies; you start the agents: Worktrunk, Treehouse"
+  },
+  {
+   "zh": "在终端里，连 agent 一起启动：workmux、Claude Squad、dmux，还有 Claude Code 自带的 --worktree",
+   "en": "In a terminal, starts the agents too: workmux, Claude Squad, dmux, and Claude Code's own --worktree"
+  },
+  {
+   "zh": "桌面软件，连 agent 一起启动：Paradev、Emdash Classic、Parallel Code",
+   "en": "A desktop app that starts the agents too: Paradev, Emdash Classic, Parallel Code"
+  },
+  {
+   "zh": "不复制项目，几个 agent 在同一个文件夹里改：GitButler、MCP Agent Mail",
+   "en": "No copies, everyone works in one folder: GitButler, MCP Agent Mail"
+  }
+ ],
+ "read_from_github": "2026-12-26",
+ "tools": [
+  {
+   "name": "Claude Code 自带的 --worktree",
+   "category": "parallel-edits",
+   "url": "https://code.claude.com/docs/en/worktrees",
+   "repo": null,
+   "pages": [
+    "https://code.claude.com/docs/en/worktrees.md",
+    "https://code.claude.com/docs/en/setup.md",
+    "https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md"
+   ],
+   "name_en": "Claude Code's own --worktree",
+   "what": {
+    "zh": "Claude Code 自己带的功能。启动时加一个 --worktree，这次对话就在项目的另一份文件夹里干活。",
+    "en": "A flag built into Claude Code. Start it with --worktree and that session works in its own copy of the project.",
+    "sources": [
+     {
+      "url": "https://code.claude.com/docs/en/worktrees.md",
+      "quote": "Running each Claude Code session in its own worktree gives it a separate copy of the files to edit, so one session can build a feature while a second fixes a bug."
+     },
+     {
+      "url": "https://code.claude.com/docs/en/worktrees.md",
+      "quote": "Pass `--worktree` or `-w` with a name to create a worktree and start Claude in it."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "不用另外装东西，但只管 Claude Code，管不了别的 agent。",
+     "en": "Nothing else to install, but it is for Claude Code only.",
+     "sources": [
+      {
+       "url": "https://code.claude.com/docs/en/worktrees.md",
+       "quote": "Pass `--worktree` or `-w` with a name to create a worktree and start Claude in it."
+      }
+     ]
+    },
+    {
+     "zh": ".env 这类 git 不管的文件不会自动带过去，要写一个 .worktreeinclude 列出来。",
+     "en": "Files that git ignores, such as .env, come along only if a .worktreeinclude file lists them.",
+     "sources": [
+      {
+       "url": "https://code.claude.com/docs/en/worktrees.md",
+       "quote": "A worktree is a fresh checkout, so untracked files like `.env` or `.env.local` from your main repository are not present."
+      },
+      {
+       "url": "https://code.claude.com/docs/en/worktrees.md",
+       "quote": "Only files that match a pattern and are also gitignored are copied, so tracked files are never duplicated."
+      },
+      {
+       "url": "https://code.claude.com/docs/en/worktrees.md",
+       "quote": "To carry gitignored files such as .env into every new worktree automatically, add a .worktreeinclude file"
+      }
+     ]
+    },
+    {
+     "zh": "依赖包要自己装，或者叫 Claude 装。",
+     "en": "You install the dependencies, or ask Claude to.",
+     "sources": [
+      {
+       "url": "https://code.claude.com/docs/en/worktrees.md",
+       "quote": "A worktree is a fresh checkout, so initialize your development environment there: ask Claude to install dependencies, or run your project's setup yourself in the worktree directory under `.claude/worktrees/`."
+      }
+     ]
+    },
+    {
+     "zh": "退出时，没改过东西、也没起名字的那份文件夹会自动删掉。",
+     "en": "On exit, an unnamed copy with no changes is removed by itself.",
+     "sources": [
+      {
+       "url": "https://code.claude.com/docs/en/worktrees.md",
+       "quote": "The worktree is clean: for an unnamed session, Claude removes the worktree and its branch automatically."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行；聊到一半，也能叫 Claude 自己开一份单独的文件夹",
+    "en": "Command line; Claude can also make a copy in mid-session when asked",
+    "sources": [
+     {
+      "url": "https://code.claude.com/docs/en/worktrees.md",
+      "quote": "You can skip this step for `claude -p --worktree`, unless you also pass `--restricted`."
+     },
+     {
+      "url": "https://code.claude.com/docs/en/worktrees.md",
+      "quote": "You can also ask Claude to \"work in a worktree\" during a session, and it creates one with the `EnterWorktree` tool."
+     }
+    ]
+   },
+   "price": {
+    "zh": "要有 Claude 的付费订阅或 API 账号",
+    "en": "Needs a paid Claude plan or a Console account",
+    "sources": [
+     {
+      "url": "https://code.claude.com/docs/en/setup.md",
+      "quote": "Claude Code requires a Pro, Max, Ultra, Team, Enterprise, or Console account."
+     }
+    ]
+   },
+   "licence": {
+    "zh": "不开源",
+    "en": "Not open source",
+    "sources": [
+     {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md",
+      "quote": "© Anthropic PBC. All rights reserved. Use is subject to Anthropic's Commercial Terms of Service."
+     }
+    ]
+   },
+   "systems": {
+    "zh": "macOS、Linux、Windows",
+    "en": "macOS, Linux, Windows",
+    "sources": [
+     {
+      "url": "https://code.claude.com/docs/en/setup.md",
+      "quote": "macOS 13.0+"
+     },
+     {
+      "url": "https://code.claude.com/docs/en/setup.md",
+      "quote": "Windows 10 1809+ or Windows Server 2019+"
+     },
+     {
+      "url": "https://code.claude.com/docs/en/setup.md",
+      "quote": "Ubuntu 20.04+"
+     }
+    ]
+   },
+   "github": null
+  },
+  {
+   "name": "Claude Squad",
+   "category": "parallel-edits",
+   "url": "https://github.com/smtg-ai/claude-squad",
+   "repo": "smtg-ai/claude-squad",
+   "pages": [
+    "https://github.com/smtg-ai/claude-squad"
+   ],
+   "what": {
+    "zh": "终端里的程序，一个窗口管好几个 agent，每个 agent 在自己的一份文件夹里干活。",
+    "en": "A terminal program that runs several agents from one window, each in its own copy of the project.",
+    "sources": [
+     {
+      "url": "https://github.com/smtg-ai/claude-squad",
+      "quote": "Claude Squad is a terminal app that manages multiple Claude Code, Codex, Gemini (and other local agents including Aider) in separate workspaces, allowing you to work on multiple tasks simultaneously."
+     },
+     {
+      "url": "https://github.com/smtg-ai/claude-squad",
+      "quote": "2. **git worktrees** to isolate codebases so each session works on its own branch"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "按一个键就能做一件事：提交并传到 GitHub，暂停一个 agent，或者删掉一个 agent。",
+     "en": "Single keys commit and push, pause, or delete a session.",
+     "sources": [
+      {
+       "url": "https://github.com/smtg-ai/claude-squad",
+       "quote": "- `s` - Commit and push branch to github"
+      },
+      {
+       "url": "https://github.com/smtg-ai/claude-squad",
+       "quote": "- `D` - Kill (delete) the selected session"
+      },
+      {
+       "url": "https://github.com/smtg-ai/claude-squad",
+       "quote": "- `c` - Checkout. Commits changes and pauses the session"
+      }
+     ]
+    },
+    {
+     "zh": "先看 agent 改了什么，再决定要不要这些改动。",
+     "en": "You look at the changes before you accept them.",
+     "sources": [
+      {
+       "url": "https://github.com/smtg-ai/claude-squad",
+       "quote": "Review changes before applying them, checkout changes before pushing them"
+      }
+     ]
+    },
+    {
+     "zh": "默认用 Claude Code，也能换成 Codex、Gemini、Aider。",
+     "en": "It starts Claude Code by default; Codex, Gemini or Aider can be set instead.",
+     "sources": [
+      {
+       "url": "https://github.com/smtg-ai/claude-squad",
+       "quote": "NOTE: The default program is `claude` and we recommend using the latest version."
+      },
+      {
+       "url": "https://github.com/smtg-ai/claude-squad",
+       "quote": "cs -p \"codex\""
+      },
+      {
+       "url": "https://github.com/smtg-ai/claude-squad",
+       "quote": "and other local agents including Aider"
+      }
+     ]
+    }
+   ],
+   "agent_use": null,
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "要先装 tmux 和 gh（GitHub 的命令行）",
+    "en": "Needs tmux and gh, GitHub's command line",
+    "sources": [
+     {
+      "url": "https://github.com/smtg-ai/claude-squad",
+      "quote": "### Prerequisites"
+     },
+     {
+      "url": "https://github.com/smtg-ai/claude-squad",
+      "quote": "1. **tmux** to create isolated terminal sessions for each agent"
+     },
+     {
+      "url": "https://github.com/smtg-ai/claude-squad",
+      "quote": "Prerequisites - tmux - gh"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "AGPL-3.0",
+    "pushed": "2026-11-13",
+    "read": "2026-12-26",
+    "stars": 9024
+   }
+  },
+  {
+   "name": "dmux",
+   "category": "parallel-edits",
+   "url": "https://dmux.ai",
+   "repo": "standardagents/dmux",
+   "pages": [
+    "https://github.com/standardagents/dmux",
+    "https://raw.githubusercontent.com/standardagents/dmux/main/context/API.md"
+   ],
+   "what": {
+    "zh": "终端里的程序。按 n 写一句要做什么，程序就开好文件夹和分支，把 agent 叫起来。",
+    "en": "A terminal program. Press n and type a task; it makes the copy and the branch and starts the agent.",
+    "sources": [
+     {
+      "url": "https://github.com/standardagents/dmux",
+      "quote": "dmux creates a tmux pane for each task. Every pane gets its own git worktree and branch so agents work in complete isolation."
+     },
+     {
+      "url": "https://github.com/standardagents/dmux",
+      "quote": "Press n to create a new pane, type a prompt, pick one or more agents"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "同一件事可以一次叫好几个 agent 来做。",
+     "en": "You can put more than one agent on the same task.",
+     "sources": [
+      {
+       "url": "https://github.com/standardagents/dmux",
+       "quote": "pick one or more agents (or none for a plain terminal), and dmux handles the rest"
+      }
+     ]
+    },
+    {
+     "zh": "在菜单里点一下“合并”，提交、合并、清理一次做完。",
+     "en": "One menu item commits, merges and cleans up.",
+     "sources": [
+      {
+       "url": "https://github.com/standardagents/dmux",
+       "quote": "choose Merge to bring it back into your main branch, or Create GitHub PR to push the branch and file a pull request."
+      },
+      {
+       "url": "https://github.com/standardagents/dmux",
+       "quote": "auto-commit, merge, and clean up in one step"
+      }
+     ]
+    },
+    {
+     "zh": "可以另接一个模型，替你给任务起名、写小结，不接也能用。",
+     "en": "A model can be added to name tasks and sum them up; it works without one.",
+     "sources": [
+      {
+       "url": "https://github.com/standardagents/dmux",
+       "quote": "An inference provider API key, a Codex CLI login backed by a ChatGPT subscription, or a Grok Build CLI login backed by a SpaceXAI subscription (optional, for AI naming, summaries, and pane analysis)"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "HTTP API，只在本机用",
+    "en": "HTTP API, on the same computer only",
+    "sources": [
+     {
+      "url": "https://raw.githubusercontent.com/standardagents/dmux/main/context/API.md",
+      "quote": "The dmux HTTP API allows you to interact with dmux programmatically, including creating new panes"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/standardagents/dmux/main/context/API.md",
+      "quote": "The server binds to localhost only"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "要先装 tmux 3.0、Node.js 18、Git 2.20 以上",
+    "en": "Needs tmux 3.0, Node.js 18 and Git 2.20 or newer",
+    "sources": [
+     {
+      "url": "https://github.com/standardagents/dmux",
+      "quote": "Node.js 18+"
+     },
+     {
+      "url": "https://github.com/standardagents/dmux",
+      "quote": "Git 2.20+"
+     },
+     {
+      "url": "https://github.com/standardagents/dmux",
+      "quote": "tmux 3.0+"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-08-16",
+    "read": "2026-12-26",
+    "stars": 1837
+   }
+  },
+  {
+   "name": "Emdash Classic",
+   "category": "parallel-edits",
+   "url": "https://emdash.com/classic",
+   "repo": "generalaction/emdash",
+   "pages": [
+    "https://github.com/generalaction/emdash",
+    "https://emdash.com/llms.txt",
+    "https://emdash.com/docs/tasks.md"
+   ],
+   "what": {
+    "zh": "桌面软件，同时开很多个 agent，每个 agent 在自己的一份文件夹里干活。",
+    "en": "A desktop app that runs many agents at once, each in its own copy of the project.",
+    "sources": [
+     {
+      "url": "https://github.com/generalaction/emdash",
+      "quote": "Emdash Classic is the open-source desktop app for running coding agents in parallel."
+     },
+     {
+      "url": "https://github.com/generalaction/emdash",
+      "quote": "Keep every agent isolated in its own Git worktree and branch."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "看改动、开合并请求、看测试过没过、合并，都在一个窗口里。",
+     "en": "Changes, pull requests, test results and merging are all in one window.",
+     "sources": [
+      {
+       "url": "https://github.com/generalaction/emdash",
+       "quote": "Review diffs, create pull requests, inspect CI checks, and merge from one place."
+      }
+     ]
+    },
+    {
+     "zh": "会自己找出电脑上装了哪些 agent。",
+     "en": "It finds the agents installed on your computer.",
+     "sources": [
+      {
+       "url": "https://github.com/generalaction/emdash",
+       "quote": "The app automatically detects installed provider CLIs, including Claude Code, Codex, Cursor, OpenCode, Amp, Devin, Qwen Code, Droid, and GitHub Copilot."
+      }
+     ]
+    },
+    {
+     "zh": "官方说 2.0 快出了。",
+     "en": "Its makers say version 2.0 is on the way.",
+     "sources": [
+      {
+       "url": "https://emdash.com/llms.txt",
+       "quote": "What's next for Emdash: Emdash 2.0 is on the way. Early access is open."
+      }
+     ]
+    }
+   ],
+   "agent_use": null,
+   "price": {
+    "zh": "免费",
+    "en": "Free",
+    "sources": [
+     {
+      "url": "https://emdash.com/llms.txt",
+      "quote": "Emdash (YC W26) is a free, open-source agentic development environment: run coding agents like Claude Code and Codex in parallel, schedule agent work, and review changes in one place."
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux、Windows，agent 要自己先装好",
+    "en": "macOS, Linux, Windows; you install the agents yourself",
+    "sources": [
+     {
+      "url": "https://github.com/generalaction/emdash",
+      "quote": "Available for macOS, Windows, and Linux."
+     },
+     {
+      "url": "https://github.com/generalaction/emdash",
+      "quote": "The app automatically detects installed provider CLIs, including Claude Code, Codex, Cursor, OpenCode, Amp, Devin, Qwen Code, Droid, and GitHub Copilot."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 6408
+   }
+  },
+  {
+   "name": "GitButler",
+   "category": "parallel-edits",
+   "url": "https://gitbutler.com",
+   "repo": "gitbutlerapp/gitbutler",
+   "pages": [
+    "https://github.com/gitbutlerapp/gitbutler",
+    "https://docs.gitbutler.com/features/branch-management/virtual-branches",
+    "https://docs.gitbutler.com/ai-agents/overview",
+    "https://docs.gitbutler.com/features/branch-management/merging"
+   ],
+   "what": {
+    "zh": "用来代替 git 命令的版本管理工具。几个 agent 在同一个文件夹里改，程序替他们把改动分到不同的分支上。",
+    "en": "A version control tool used in place of git commands. Agents work in one folder and it sorts their changes into separate branches.",
+    "sources": [
+     {
+      "url": "https://github.com/gitbutlerapp/gitbutler",
+      "quote": "GitButler is a powerful new Git-based version control system, designed from scratch to be simple, powerful and flexible."
+     },
+     {
+      "url": "https://docs.gitbutler.com/ai-agents/overview",
+      "quote": "GitButler keeps one working directory while organizing changes into separate branches and commits."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "不用把项目复制好几份，这一点和表里大多数工具都不同。",
+     "en": "The project is not copied, unlike with most tools here.",
+     "sources": [
+      {
+       "url": "https://docs.gitbutler.com/ai-agents/overview",
+       "quote": "GitButler keeps one working directory while organizing changes into separate branches and commits."
+      }
+     ]
+    },
+    {
+     "zh": "两边改了同一处、对不上的时候，不会停下来，先记着，等你有空再解决。",
+     "en": "A conflict does not stop the work; it is recorded and solved later.",
+     "sources": [
+      {
+       "url": "https://docs.gitbutler.com/features/branch-management/merging",
+       "quote": "Instead, it will apply the changes that it can and store the commit as a \"conflicted\" commit and continue the rebasing process."
+      }
+     ]
+    },
+    {
+     "zh": "官方自己测的结果：agent 用 GitButler，比直接用 git 少打八成的命令，快六成左右。",
+     "en": "In its makers' own test, agents used about 80% fewer commands than with git and finished about 60% faster.",
+     "sources": [
+      {
+       "url": "https://docs.gitbutler.com/ai-agents/overview",
+       "quote": "With GitButler, agents used about 80% fewer commands and finished around 60% faster than with plain Git, at similar reliability."
+      }
+     ]
+    },
+    {
+     "zh": "带一个向导，教你的 agent 改用 GitButler。",
+     "en": "A set-up wizard teaches your agent to use GitButler.",
+     "sources": [
+      {
+       "url": "https://docs.gitbutler.com/ai-agents/overview",
+       "quote": "The wizard can install the GitButler skill and write GitButler version-control instructions for your agent."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、skill，另有桌面软件给人看",
+    "en": "Command line, skill; a desktop app for people",
+    "sources": [
+     {
+      "url": "https://docs.gitbutler.com/ai-agents/overview",
+      "quote": "Agents can do that through the `but` CLI, and you can inspect the same state in the Desktop Client."
+     },
+     {
+      "url": "https://docs.gitbutler.com/ai-agents/overview",
+      "quote": "The wizard can install the GitButler skill and write GitButler version-control instructions for your agent."
+     },
+     {
+      "url": "https://docs.gitbutler.com/ai-agents/overview",
+      "quote": "Agents can do that through the `but` CLI, and you can inspect the same state in the Desktop Client."
+     }
+    ]
+   },
+   "price": null,
+   "licence": {
+    "zh": "源代码公开，但不许拿去做竞争产品；两年后变成 MIT 许可证",
+    "en": "Source is public under a Fair Source licence, which forbids building a competitor; it becomes MIT after two years",
+    "sources": [
+     {
+      "url": "https://github.com/gitbutlerapp/gitbutler",
+      "quote": "The TLDR is that GitButler is under a Fair Source software license, meaning that you can use it, view the source, contribute, etc."
+     },
+     {
+      "url": "https://github.com/gitbutlerapp/gitbutler",
+      "quote": "You just can't build a competitor with it. It also becomes MIT after 2 years"
+     }
+    ]
+   },
+   "systems": null,
+   "github": {
+    "archived": false,
+    "license": "NOASSERTION",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 22155
+   }
+  },
+  {
+   "name": "MCP Agent Mail",
+   "category": "parallel-edits",
+   "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+   "repo": "Dicklesworthstone/mcp_agent_mail_rust",
+   "pages": [
+    "https://github.com/Dicklesworthstone/mcp_agent_mail_rust"
+   ],
+   "what": {
+    "zh": "让几个 agent 互相发信。改文件之前先登记“这个文件我在改”，别的 agent 就知道要避开。",
+    "en": "A mailbox for agents. Before editing, an agent books the file, so the others know to keep away.",
+    "sources": [
+     {
+      "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+      "quote": "A mail-like coordination layer for AI coding agents, exposed as an MCP server with 47 tools and 25 resources"
+     },
+     {
+      "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+      "quote": "Advisory, not mandatory. File reservations are advisory leases, not hard locks."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "所有 agent 在同一个文件夹里改，不复制项目。作者觉得复制多份可能拖慢进度，最后还得花力气合到一起。",
+     "en": "All agents share one folder. Its author holds that copies can slow the work and leave a debt of merging.",
+     "sources": [
+      {
+       "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+       "quote": "Worktrees can slow development velocity and create reconciliation debt when agents diverge."
+      },
+      {
+       "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+       "quote": "keep agents in one shared space"
+      }
+     ]
+    },
+    {
+     "zh": "登记只是打招呼，不是真的锁住。可以在提交那一步拦下来，但 agent 也能绕过去。",
+     "en": "A booking is a notice, not a lock. A check at commit time can stop an agent, but can be skipped.",
+     "sources": [
+      {
+       "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+       "quote": "Advisory, not mandatory. File reservations are advisory leases, not hard locks."
+      },
+      {
+       "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+       "quote": "The pre-commit guard (`mcp-agent-mail-guard`) installs as a Git hook and blocks commits that touch files reserved by other agents."
+      },
+      {
+       "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+       "quote": "Agents can bypass the pre-commit guard with `--no-verify`."
+      }
+     ]
+    },
+    {
+     "zh": "只能管同一台电脑上、或者共用同一个硬盘的 agent。",
+     "en": "It is for agents on one machine or one shared disk.",
+     "sources": [
+      {
+       "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+       "quote": "Designed for agents running on the same machine or accessing the same filesystem. Not a distributed system."
+      }
+     ]
+    },
+    {
+     "zh": "安装程序会找出电脑上它认得的 agent，自动帮这些 agent 接好。",
+     "en": "The installer connects it to the agents on your computer that it supports.",
+     "sources": [
+      {
+       "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+       "quote": "The installer detects supported coding agents and configures their MCP connections in HTTP URL mode."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "MCP、命令行",
+    "en": "MCP, command line",
+    "sources": [
+     {
+      "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+      "quote": "Once the server is running, agents use MCP tools to coordinate:"
+     },
+     {
+      "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+      "quote": "Or use the robot CLI for non-interactive agent workflows:"
+     },
+     {
+      "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+      "quote": "HTTP: Connect to `http://127.0.0.1:8765/mcp/` when the server is running via `am` or `mcp-agent-mail serve`"
+     }
+    ]
+   },
+   "price": {
+    "zh": "免费；另卖一个教 agent 怎么用的 skill",
+    "en": "Free; a skill that teaches agents to use it is sold separately",
+    "sources": [
+     {
+      "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+      "quote": "It needs a paid subscription; Agent Mail works without it."
+     },
+     {
+      "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+      "quote": "It needs a paid subscription; Agent Mail works without it."
+     },
+     {
+      "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+      "quote": "skill on Jeffrey's Skills.md teaches Claude Code, Codex and other coding"
+     }
+    ]
+   },
+   "licence": {
+    "zh": "MIT 许可证，对 OpenAI 和 Anthropic 另有附加条款",
+    "en": "MIT licence with a rider about OpenAI and Anthropic",
+    "sources": [
+     {
+      "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+      "quote": "MIT License (with OpenAI/Anthropic Rider). See `LICENSE`."
+     }
+    ]
+   },
+   "systems": {
+    "zh": "macOS、Linux",
+    "en": "macOS, Linux",
+    "sources": [
+     {
+      "url": "https://github.com/Dicklesworthstone/mcp_agent_mail_rust",
+      "quote": "Works on Linux and macOS (x86_64 and aarch64). Auto-detects your platform, downloads the right binary"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "NOASSERTION",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 350
+   }
+  },
+  {
+   "name": "Paradev",
+   "category": "parallel-edits",
+   "url": "https://paradev.com",
+   "repo": "ParadevAI/Paradev",
+   "pages": [
+    "https://github.com/ParadevAI/Paradev",
+    "https://paradev.com/pricing"
+   ],
+   "what": {
+    "zh": "桌面软件，同时开很多个 agent，每个 agent 有自己的文件夹和终端。原名 Superset。",
+    "en": "A desktop app that runs many agents at once, each with its own copy and terminal. Formerly Superset.",
+    "sources": [
+     {
+      "url": "https://github.com/ParadevAI/Paradev",
+      "quote": "Paradev is the workspace for running parallel coding agents. You can run any coding agent, like Claude Code or Codex."
+     },
+     {
+      "url": "https://github.com/ParadevAI/Paradev",
+      "quote": "Every agent runs in its own Git worktree and branch, keeping working files separate."
+     },
+     {
+      "url": "https://github.com/ParadevAI/Paradev",
+      "quote": "Paradev was previously named Superset, so `superset` still works as an alias."
+     },
+     {
+      "url": "https://github.com/ParadevAI/Paradev",
+      "quote": "Every task gets its own worktree, branch, and terminal."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "整个软件都能让 agent 来操作：一个 agent 可以开出别的 agent，再把活分下去。",
+     "en": "Agents can run the whole app: one of them can start others and share out the work.",
+     "sources": [
+      {
+       "url": "https://github.com/ParadevAI/Paradev",
+       "quote": "Agents can drive it too. Our CLI, MCP server, and skills let agents drive the entire app and orchestrate other agents."
+      },
+      {
+       "url": "https://github.com/ParadevAI/Paradev",
+       "quote": "The desktop app includes an orchestrate skill that lets one agent coordinate workers in separate workspaces."
+      }
+     ]
+    },
+    {
+     "zh": "开好文件夹以后，会自动跑你写好的准备命令。",
+     "en": "Your set-up script runs by itself in every new copy.",
+     "sources": [
+      {
+       "url": "https://github.com/ParadevAI/Paradev",
+       "quote": "set per-workspace config in a setup script, which runs in each new workspace with variables such as `SUPERSET_WORKSPACE_PATH`."
+      }
+     ]
+    },
+    {
+     "zh": "终端里能跑的 agent 都能用，用你自己的订阅。",
+     "en": "Any agent that runs in a terminal works, on your own plan.",
+     "sources": [
+      {
+       "url": "https://github.com/ParadevAI/Paradev",
+       "quote": "Paradev runs Claude Code, Codex, OpenCode, Gemini, Cursor Agent, and any other CLI agent on the plans and API keys you already have, in a terminal or as a chat."
+      },
+      {
+       "url": "https://github.com/ParadevAI/Paradev",
+       "quote": "Agents use your own subscriptions and API keys, and Paradev does not proxy model calls."
+      }
+     ]
+    },
+    {
+     "zh": "文件夹会一直留着，要你自己删。",
+     "en": "Copies stay on disk until you delete them.",
+     "sources": [
+      {
+       "url": "https://github.com/ParadevAI/Paradev",
+       "quote": "a Paradev workspace stays on disk as a Git worktree on its branch until you delete it."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、MCP、开发包、skill",
+    "en": "Command line, MCP, SDK, skills",
+    "sources": [
+     {
+      "url": "https://github.com/ParadevAI/Paradev",
+      "quote": "Agents can drive it too. Our CLI, MCP server, and skills let agents drive the entire app and orchestrate other agents."
+     },
+     {
+      "url": "https://github.com/ParadevAI/Paradev",
+      "quote": "Drive the entire app and cloud from the CLI, the SDK, or over MCP."
+     }
+    ]
+   },
+   "price": {
+    "zh": "在自己电脑上用免费；付费版带云端，按月付每人 20 美元起",
+    "en": "Free on your own computer; paid plans with cloud workspaces from $20 per person, billed monthly",
+    "sources": [
+     {
+      "url": "https://github.com/ParadevAI/Paradev",
+      "quote": "The Free plan covers local workspaces, the desktop app, and the CLI, with no credit card required."
+     },
+     {
+      "url": "https://paradev.com/pricing",
+      "quote": "Pro: $20 per user/month, or $16 billed yearly, Team: $60 per user/month, or $54 billed yearly, and Ultra: $200 per user/month."
+     },
+     {
+      "url": "https://github.com/ParadevAI/Paradev",
+      "quote": "Cloud workspaces are included with every paid plan."
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "macOS；Linux 版还在试验；没有 Windows 版",
+    "en": "macOS; Linux is experimental; no Windows",
+    "sources": [
+     {
+      "url": "https://github.com/ParadevAI/Paradev",
+      "quote": "The desktop app runs on macOS, with an experimental Linux AppImage; Windows is not available yet."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 17716
+   }
+  },
+  {
+   "name": "Parallel Code",
+   "category": "parallel-edits",
+   "url": "https://parallelcode.app",
+   "repo": "johannesjo/parallel-code",
+   "pages": [
+    "https://github.com/johannesjo/parallel-code",
+    "https://parallelcode.app/compare/parallel-code-vs-claude-squad/"
+   ],
+   "what": {
+    "zh": "桌面软件，同时开几个 agent，用一块看板告诉你哪个在等你。",
+    "en": "A desktop app that runs several agents at once, with a board that shows which one waits for you.",
+    "sources": [
+     {
+      "url": "https://github.com/johannesjo/parallel-code",
+      "quote": "Parallel Code is a free, open-source desktop app for macOS and Linux that runs Claude Code, Codex, OpenCode, Copilot CLI and Antigravity CLI side by side, each in its own git worktree."
+     },
+     {
+      "url": "https://github.com/johannesjo/parallel-code",
+      "quote": "Worktrees, branches and merges handled for you, and one board that shows which agent is waiting for you"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "装好的依赖包（node_modules 这类文件夹）跟原来的共用一份，不用重新装。",
+     "en": "A new copy links to the existing node_modules and similar folders, so nothing is installed again.",
+     "sources": [
+      {
+       "url": "https://github.com/johannesjo/parallel-code",
+       "quote": "Parallel Code creates a branch and a git worktree, links `node_modules` and other git-ignored directories into it, and starts the agent there."
+      }
+     ]
+    },
+    {
+     "zh": "做完可以直接合并，也可以推上去开合并请求。关掉任务，文件夹也一起删掉。",
+     "en": "Finished work is merged or pushed for a pull request; closing a task removes its copy.",
+     "sources": [
+      {
+       "url": "https://github.com/johannesjo/parallel-code",
+       "quote": "Finish merges the branch or pushes it for a pull request."
+      },
+      {
+       "url": "https://github.com/johannesjo/parallel-code",
+       "quote": "Closing a task removes its worktree."
+      }
+     ]
+    },
+    {
+     "zh": "没有收费版，也不用注册。",
+     "en": "There is no paid version and no account.",
+     "sources": [
+      {
+       "url": "https://github.com/johannesjo/parallel-code",
+       "quote": "MIT licensed, no account, no extra subscription."
+      },
+      {
+       "url": "https://github.com/johannesjo/parallel-code",
+       "quote": "Free and MIT licensed with no paid tier, macOS and Linux, a review loop you can send back to the agent, and phone access that connects straight to your computer"
+      }
+     ]
+    },
+    {
+     "zh": "只在你的电脑上跑，笔记本一关，agent 就停了。",
+     "en": "It runs only on your computer, so agents stop when the laptop is off.",
+     "sources": [
+      {
+       "url": "https://github.com/johannesjo/parallel-code",
+       "quote": "Parallel Code runs agents on your computer, so it is not for agents that keep working in the cloud while your laptop is off."
+      }
+     ]
+    }
+   ],
+   "agent_use": null,
+   "price": {
+    "zh": "免费",
+    "en": "Free",
+    "sources": [
+     {
+      "url": "https://github.com/johannesjo/parallel-code",
+      "quote": "MIT licensed, no account, no extra subscription."
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux，要先装至少一个 agent",
+    "en": "macOS, Linux; needs at least one agent installed",
+    "sources": [
+     {
+      "url": "https://github.com/johannesjo/parallel-code",
+      "quote": "Parallel Code is a free, open-source desktop app for macOS and Linux"
+     },
+     {
+      "url": "https://github.com/johannesjo/parallel-code",
+      "quote": "Install at least one agent CLI — Claude Code, Codex CLI, OpenCode, Copilot CLI or Antigravity CLI."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-24",
+    "read": "2026-12-26",
+    "stars": 1141
+   }
+  },
+  {
+   "name": "Treehouse",
+   "category": "parallel-edits",
+   "url": "https://github.com/kunchenguid/treehouse",
+   "repo": "kunchenguid/treehouse",
+   "pages": [
+    "https://github.com/kunchenguid/treehouse"
+   ],
+   "what": {
+    "zh": "命令行程序。先备好一批项目文件夹，agent 来了借走一份，用完还回来，下一个 agent 接着用。",
+    "en": "A command-line tool that keeps a pool of project copies. An agent borrows one, gives it back, and the next agent uses it.",
+    "sources": [
+     {
+      "url": "https://github.com/kunchenguid/treehouse",
+      "quote": "Treehouse keeps a pool of worktrees and hands them out again, so your agents start warm and never step on each other."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "借到的文件夹里，上次装的依赖和编译好的文件都还在，拿来就能开工。",
+     "en": "A borrowed copy still has the dependencies and build files from last time, so work starts at once.",
+     "sources": [
+      {
+       "url": "https://github.com/kunchenguid/treehouse",
+       "quote": "Ready at once - dependencies and build cache are still there from last time."
+      }
+     ]
+    },
+    {
+     "zh": "有人在用的，或者还有改动没合并的，不会借给别人。",
+     "en": "A copy in use, or with unmerged work, is not lent out.",
+     "sources": [
+      {
+       "url": "https://github.com/kunchenguid/treehouse",
+       "quote": "No collisions - a worktree in use is never handed to someone else."
+      },
+      {
+       "url": "https://github.com/kunchenguid/treehouse",
+       "quote": "Hand out a worktree that still has uncommitted or unmerged work, or that belongs to another clone."
+      }
+     ]
+    },
+    {
+     "zh": "还回去的时候，文件夹里的改动会被清掉，所以要先提交，再传到 GitHub 这类地方。",
+     "en": "A returned copy is reset, so commit and push first.",
+     "sources": [
+      {
+       "url": "https://github.com/kunchenguid/treehouse",
+       "quote": "Commit and push before you `exit`: a returned worktree is reset."
+      }
+     ]
+    },
+    {
+     "zh": "只管文件夹，不启动 agent，后台也没有程序一直开着。",
+     "en": "It only hands out folders: it starts no agents and leaves nothing running.",
+     "sources": [
+      {
+       "url": "https://github.com/kunchenguid/treehouse",
+       "quote": "run any agent, make changes, push your branch"
+      },
+      {
+       "url": "https://github.com/kunchenguid/treehouse",
+       "quote": "Nothing running in the background - no daemon, only a command."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行",
+    "en": "Command line",
+    "sources": [
+     {
+      "url": "https://github.com/kunchenguid/treehouse",
+      "quote": "path=$(treehouse get --lease)"
+     },
+     {
+      "url": "https://github.com/kunchenguid/treehouse",
+      "quote": "give each agent you start in this repository its own worktree with `treehouse get --lease`, and return it when that agent is done."
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux、Windows",
+    "en": "macOS, Linux, Windows",
+    "sources": [
+     {
+      "url": "https://github.com/kunchenguid/treehouse",
+      "quote": "Windows: `irm https://kunchenguid.github.io/treehouse/install.ps1 | iex`."
+     },
+     {
+      "url": "https://github.com/kunchenguid/treehouse",
+      "quote": "platform-macOS%20%7C%20Linux%20%7C%20Windows"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-24",
+    "read": "2026-12-26",
+    "stars": 2024
+   }
+  },
+  {
+   "name": "workmux",
+   "category": "parallel-edits",
+   "url": "https://workmux.dev",
+   "repo": "raine/workmux",
+   "pages": [
+    "https://github.com/raine/workmux"
+   ],
+   "what": {
+    "zh": "命令行程序。一条命令，给一件事开好一份文件夹和一个终端窗口，再把 agent 叫起来。",
+    "en": "A command-line tool. One command makes a copy of the project and a terminal window for it, and starts the agent.",
+    "sources": [
+     {
+      "url": "https://github.com/raine/workmux",
+      "quote": "Create git worktrees with matching tmux windows in a single command (`add`)"
+     },
+     {
+      "url": "https://github.com/raine/workmux",
+      "quote": "Panes with a command matching the configured agent are automatically started"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "没有自己的界面，直接用你平时用的 tmux 这类终端窗口工具。",
+     "en": "It has no screen of its own; it works inside tmux or a similar program you already use.",
+     "sources": [
+      {
+       "url": "https://github.com/raine/workmux",
+       "quote": "interfaces, like a TUI or kanban board. In contrast, workmux adheres to its"
+      },
+      {
+       "url": "https://github.com/raine/workmux",
+       "quote": "workmux requires a terminal multiplexer. Make sure you have"
+      }
+     ]
+    },
+    {
+     "zh": "自带的 skill 能让 agent 在聊天里把活分给别的 agent。",
+     "en": "Its skill lets an agent hand work to other agents from a chat.",
+     "sources": [
+      {
+       "url": "https://github.com/raine/workmux",
+       "quote": "delegate tasks to parallel worktree agents directly from your conversation. A"
+      }
+     ]
+    },
+    {
+     "zh": "开好文件夹以后，能自动装依赖、建数据库。",
+     "en": "After it makes a copy it can install dependencies or set up a database.",
+     "sources": [
+      {
+       "url": "https://github.com/raine/workmux",
+       "quote": "Run post-creation hooks (install dependencies, setup database, etc.)"
+      }
+     ]
+    },
+    {
+     "zh": "作者说自己已经不用了，正在做一个新软件叫 Chasm。",
+     "en": "Its author says they no longer use it and are building a new app, Chasm.",
+     "sources": [
+      {
+       "url": "https://github.com/raine/workmux",
+       "quote": "I've now moved on from tmux after 15 years"
+      },
+      {
+       "url": "https://github.com/raine/workmux",
+       "quote": "I've been recently building Chasm, a native,"
+      },
+      {
+       "url": "https://github.com/raine/workmux",
+       "quote": "use workmux anymore"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、skill",
+    "en": "Command line, skill",
+    "sources": [
+     {
+      "url": "https://github.com/raine/workmux",
+      "quote": "# Use in a script to run sequential agent tasks"
+     },
+     {
+      "url": "https://github.com/raine/workmux",
+      "quote": "delegate tasks to parallel worktree agents directly from your conversation. A"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux，要先装 tmux、WezTerm、Kitty 或 Zellij",
+    "en": "macOS, Linux; needs tmux, WezTerm, Kitty or Zellij",
+    "sources": [
+     {
+      "url": "https://github.com/raine/workmux",
+      "quote": "Homebrew (macOS/Linux)"
+     },
+     {
+      "url": "https://github.com/raine/workmux",
+      "quote": "workmux requires a terminal multiplexer. Make sure you have"
+     },
+     {
+      "url": "https://github.com/raine/workmux",
+      "quote": "windowing, git for worktrees"
+     },
+     {
+      "url": "https://github.com/raine/workmux",
+      "quote": "https://workmux.dev/guide/kitty"
+     },
+     {
+      "url": "https://github.com/raine/workmux",
+      "quote": "https://workmux.dev/guide/wezterm"
+     },
+     {
+      "url": "https://github.com/raine/workmux",
+      "quote": "Zellij as alternative"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-21",
+    "read": "2026-12-26",
+    "stars": 3138
+   }
+  },
+  {
+   "name": "Worktrunk",
+   "category": "parallel-edits",
+   "url": "https://worktrunk.dev",
+   "repo": "max-sixty/worktrunk",
+   "pages": [
+    "https://github.com/max-sixty/worktrunk",
+    "https://worktrunk.dev/faq.md"
+   ],
+   "what": {
+    "zh": "命令行程序，让人和 agent 用几条短命令开、切换、合并、删除项目的多份文件夹。",
+    "en": "A command-line tool that makes, switches, merges and removes copies of a project with a few short commands.",
+    "sources": [
+     {
+      "url": "https://github.com/max-sixty/worktrunk",
+      "quote": "Worktrunk is a CLI for git worktree management, designed for running AI agents in parallel."
+     },
+     {
+      "url": "https://worktrunk.dev/faq.md",
+      "quote": "removes the worktree directory and deletes the branch if it's merged."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "合并只要一条命令：把零碎的几次提交合成一次，并进主分支，再删掉用完的文件夹。",
+     "en": "One command squashes the commits, merges them into the main branch and removes the copy.",
+     "sources": [
+      {
+       "url": "https://github.com/max-sixty/worktrunk",
+       "quote": "**Local merge** — squash, rebase onto main, fast-forward merge, clean up:"
+      },
+      {
+       "url": "https://github.com/max-sixty/worktrunk",
+       "quote": "squash, rebase, merge, clean up in one command"
+      }
+     ]
+    },
+    {
+     "zh": "能把编译好的文件带到新文件夹里，不用从头再编译；在有些硬盘格式上（比如苹果的 APFS）几乎不多占地方。",
+     "en": "It can bring build output into a new copy, and on some file systems that takes almost no extra space.",
+     "sources": [
+      {
+       "url": "https://worktrunk.dev/faq.md",
+       "quote": "Each adds a checkout of the tracked files, plus whatever gitignored build output you copy in."
+      },
+      {
+       "url": "https://worktrunk.dev/faq.md",
+       "quote": "On APFS, btrfs, and XFS (not ext4 or NTFS), `wt step copy-ignored` reflinks that output, so a new worktree shares the primary worktree's disk blocks."
+      }
+     ]
+    },
+    {
+     "zh": "开文件夹、合并前后，可以自动跑你写好的命令，比如先跑一遍测试。",
+     "en": "It runs your own commands when a copy is made and before or after a merge.",
+     "sources": [
+      {
+       "url": "https://github.com/max-sixty/worktrunk",
+       "quote": "**Hooks** — run commands on create, pre-merge, post-merge, etc"
+      }
+     ]
+    },
+    {
+     "zh": "还有改动没提交的文件夹，默认不让删。",
+     "en": "By default it refuses to remove a copy with uncommitted changes.",
+     "sources": [
+      {
+       "url": "https://worktrunk.dev/faq.md",
+       "quote": "`wt remove` mirrors `git worktree remove`: it refuses to remove worktrees with uncommitted changes (staged, modified, or untracked files)."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行，另有给 Claude Code、Codex 装的插件",
+    "en": "Command line, with plugins for Claude Code and Codex",
+    "sources": [
+     {
+      "url": "https://github.com/max-sixty/worktrunk",
+      "quote": "Run `wt --help` or `wt  --help` for quick CLI reference"
+     },
+     {
+      "url": "https://worktrunk.dev/faq.md",
+      "quote": "`wt config plugins antigravity install`, `wt config plugins claude install`, and `wt config plugins codex install` write nothing themselves"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux、Windows，要有 Git 2.43 以上",
+    "en": "macOS, Linux, Windows; needs Git 2.43 or newer",
+    "sources": [
+     {
+      "url": "https://worktrunk.dev/faq.md",
+      "quote": "Worktrunk requires Git 2.43 or newer."
+     },
+     {
+      "url": "https://github.com/max-sixty/worktrunk",
+      "quote": "**Homebrew (macOS & Linux):**"
+     },
+     {
+      "url": "https://worktrunk.dev/faq.md",
+      "quote": "**Git for Windows required** — Hooks use bash syntax and execute via Git Bash, so Git for Windows must be installed even when PowerShell is the interactive shell."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 13148
+   }
+  }
+ ]
+}

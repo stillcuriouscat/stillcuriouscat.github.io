@@ -1,0 +1,109 @@
+---
+layout: single
+title: "One person, many agents"
+description: "With five or six agents open, the hard part is knowing which has finished and which is waiting for you. These tools put them all in one place and show who needs an answer."
+permalink: /tools/many-agents/
+zh: /zh/tools/many-agents/
+---
+{% raw %}
+<p>With five or six agents open, the hard part is knowing which has finished and which is waiting for you. These tools put them all in one place and show who needs an answer.</p>
+<p>Look at two things: <strong>where you want to manage them</strong> (terminal, desktop app, phone, Slack), and <strong>who hands out the work</strong> (you, one by one, or a lead agent that splits it).</p>
+<p>Click a name to jump to that tool:</p>
+<ul><li>From a terminal: <a href="#herdr">Herdr</a>, <a href="#cmux">cmux</a> (Mac only), <a href="#gas-town">Gas Town</a></li><li>From a desktop app: <a href="#orca">Orca</a>, <a href="#t3-code">T3 Code</a>, <a href="#agent-orchestrator">Orchestrator.inc</a>, <a href="#paseo">Paseo</a>, <a href="#happy">Happy</a>, <a href="#nimbalyst">Nimbalyst</a></li><li>From a web page: <a href="#vibe-kanban">Vibe Kanban</a> (its company has closed), <a href="#t3-code">T3 Code</a>, <a href="#paseo">Paseo</a></li><li>From Slack: <a href="#orchplay">OrchPlay</a>, <a href="#orca">Orca</a></li><li>A lead agent splits the work and hands it out: <a href="#orchplay">OrchPlay</a>, <a href="#orca">Orca</a>, <a href="#agent-orchestrator">Orchestrator.inc</a>, <a href="#gas-town">Gas Town</a></li></ul>
+<details class="tool-terms"><summary>Words you will meet in the tables</summary><ul><li><strong>agent</strong>: an AI that does the work itself, such as Claude Code or Codex.</li><li><strong>command line</strong>: the agent uses the tool by typing a command.</li><li><strong>MCP</strong>: a common way to plug tools into an AI. Once added, the agent has new tools to use.</li><li><strong>skill</strong>: a guide written for an agent. The agent reads it and knows how to use the tool.</li><li><strong>SDK</strong>: a kit for programmers. You write a program that calls the tool.</li><li><strong>token</strong>: a small piece of text that an AI reads or writes. More tokens cost more money.</li><li><strong>HTML</strong>: the code behind a web page. A browser reads it to show the page.</li><li><strong>Markdown</strong>: plain text with simple marks for headings, lists and links. Easy to read for people and AI.</li><li><strong>JSON</strong>: a data format made for programs to read.</li><li><strong>pull request</strong>: a request to add your code changes to a project. Someone checks them first.</li><li><strong>virtual machine</strong>: a separate computer that runs inside your computer.</li><li><strong>WSL2</strong>: a Microsoft tool that lets Windows run Linux programs.</li></ul></details>
+<table class="tools">
+<thead><tr><th scope="col" class="tool">Tool</th><th scope="col" class="differs">How it differs from the others here</th><th scope="col" class="what">What it does</th><th scope="col" class="agent_use">How an agent uses it</th><th scope="col" class="price">Price and licence</th><th scope="col" class="systems">Runs on</th></tr></thead>
+<tbody>
+<tr id="cmux">
+<th scope="row"><a href="https://cmux.com">cmux</a><small>29,328 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Mac only, and a native Mac app rather than a web page in a frame.</li><li>A browser opens next to the terminal, and agents can drive it.</li><li>The helpers that an agent starts show up as panes of their own.</li><li>An iPhone app is in beta.</li></ul></td>
+<td class="what" data-label="What it does">A terminal app for the Mac. The pane of an agent that waits for you gets a blue ring.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, local socket API, skills</td>
+<td class="price" data-label="Price and licence">Free on your own Mac; agents in the cloud from $50 a month, billed monthly. The app is open source (GPL-3.0); the server part needs a licence for production use</td>
+<td class="systems" data-label="Runs on">macOS only</td>
+</tr>
+<tr id="gas-town">
+<th scope="row"><a href="https://github.com/gastownhall/gastown">Gas Town</a><small>19,203 stars<br>updated 2026-12-18</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Finished code waits in a queue and is merged only after checks.</li><li>Work is kept in git, so it survives crashes and restarts.</li><li>It shows which agents are stuck.</li><li>Its makers now advise using it inside Gas City, where new work lands first.</li></ul></td>
+<td class="what" data-label="What it does">A command-line program. You tell an agent called the Mayor what you want; it splits the work and calls in other agents.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">macOS, Linux; Windows through WSL. Needs several other programs, tmux and Claude Code among them</td>
+</tr>
+<tr id="happy">
+<th scope="row"><a href="https://happy.engineering">Happy</a><small>25,201 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Pick one model for a task, or put several on it.</li><li>You sign in with the Claude, Codex and Grok plans you already pay for.</li><li>The older command-line version handles only Claude Code and Codex; other models need the desktop app.</li></ul></td>
+<td class="what" data-label="What it does">Goes on with the Claude Code or Codex on your computer from your phone.</td>
+<td class="agent_use" data-label="How an agent uses it">Not stated</td>
+<td class="price" data-label="Price and licence">Adds no bill of its own; uses your plans. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">macOS, Linux, Windows, plus the phone app</td>
+</tr>
+<tr id="herdr">
+<th scope="row"><a href="https://herdr.dev">Herdr</a><small>56,516 stars<br>updated 2026-12-05</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>It runs inside the terminal you already use; there is no separate desktop app to open.</li><li>Close the window or lose the connection and the agents go on. A restart stops them, but supported sessions can be resumed.</li><li>Agents on several machines show up in one window.</li><li>Agents can use it too: start other agents and send them messages.</li></ul></td>
+<td class="what" data-label="What it does">A terminal program that keeps all your agents in one place and shows which is working, which is waiting for you and which is idle.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, local socket API</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">macOS, Linux, Windows</td>
+</tr>
+<tr id="nimbalyst">
+<th scope="row"><a href="https://nimbalyst.com">Nimbalyst</a><small>2,245 stars<br>updated 2026-12-25</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>What an agent changed is marked red and green in the document; you accept or refuse each change.</li><li>It has a task list that agents can add to, edit and carry out.</li><li>Your iPhone is told when an agent is waiting.</li></ul></td>
+<td class="what" data-label="What it does">A desktop app. Run several agents, and edit documents, diagrams and code together with them.</td>
+<td class="agent_use" data-label="How an agent uses it">Agents inside the app get its built-in MCP tools; calling it from outside is not described</td>
+<td class="price" data-label="Price and licence">Free. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">macOS 13 or newer, Linux, Windows; phone app for iOS</td>
+</tr>
+<tr id="orca">
+<th scope="row"><a href="https://orca.dev">Orca</a><small>214,130 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Ask from Slack, Linear or GitHub and get back a tested pull request.</li><li>Give one agent a big task; it splits the work and starts other agents.</li><li>Agents can run on a remote machine or in the cloud and go on when your laptop sleeps.</li><li>Any agent that runs in a terminal works.</li></ul></td>
+<td class="what" data-label="What it does">A desktop app that runs many agents at once, and bots you can ask from Slack to fix a bug.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line</td>
+<td class="price" data-label="Price and licence">Free; it uses your own Claude Code or Codex. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">macOS, Linux, Windows; phone app for iOS and Android</td>
+</tr>
+<tr id="agent-orchestrator">
+<th scope="row"><a href="https://orchestrator.inc">Orchestrator.inc</a><small>16,206 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>It follows the work until it is ready to merge: failed checks, review comments and conflicts go back to the agent that wrote the code.</li><li>It has a reviewer agent built in.</li><li>It works with 45 kinds of agent.</li><li>Your phone is told when an agent has a question, but the computer must be awake and within reach.</li></ul></td>
+<td class="what" data-label="What it does">A desktop app. You say what you want, a main agent plans it and starts one agent for each piece. Formerly Agent Orchestrator.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line</td>
+<td class="price" data-label="Price and licence">Free and unlimited on your own machine; agents in the cloud from $20 a month. The desktop app is open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">macOS, Linux, Windows; phone apps for iOS and Android</td>
+</tr>
+<tr id="orchplay">
+<th scope="row"><a href="https://stillcuriouscat.com/orchplay/">OrchPlay</a> (made by us)<small>1 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Questions and reports come to Slack, so you can answer from a phone.</li><li>A second agent checks finished work against your own words and sends back what falls short.</li><li>It needs Herdr and Slack, and the lead agent must be Claude Code.</li><li>One setup serves one person, and nothing scheduled runs while the computer sleeps.</li></ul></td>
+<td class="what" data-label="What it does">You talk to one lead agent. It gives the work to the other agents and sees it through.</td>
+<td class="agent_use" data-label="How an agent uses it">Skills, command line</td>
+<td class="price" data-label="Price and licence">Free; it uses your own Claude Code or Codex plan. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">Linux only; needs Herdr and a Slack workspace</td>
+</tr>
+<tr id="paseo">
+<th scope="row"><a href="https://paseo.sh">Paseo</a><small>28,937 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Everything the app does can be done by command, and there is a kit for programmers.</li><li>Agents can start and talk to other agents, across makers.</li><li>No account is needed.</li><li>Notices are pushed to your phone.</li></ul></td>
+<td class="what" data-label="What it does">Runs agents on your own machine; you manage them from a desktop app, phone, web page or command line.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, MCP, SDK, skills</td>
+<td class="price" data-label="Price and licence">No account; it uses the agents you have installed and signed in to. Open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">Desktop, web, iOS, Android, command line</td>
+</tr>
+<tr id="t3-code">
+<th scope="row"><a href="https://t3.codes">T3 Code</a><small>112,666 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>One conversation can split its work among several agents, and Claude can hand a task to Codex.</li><li>The phone is only a remote control; the computer must stay on.</li><li>After you read the changes, one button commits them and opens a pull request.</li><li>It does not support local models.</li></ul></td>
+<td class="what" data-label="What it does">Runs agents on your own computer, and lets you direct them from a desktop app, the web or a phone.</td>
+<td class="agent_use" data-label="How an agent uses it">MCP</td>
+<td class="price" data-label="Price and licence">Free; its connection service is free for up to 3 computers. Open source (MIT)</td>
+<td class="systems" data-label="Runs on">macOS, Linux, Windows; needs at least one agent installed and signed in</td>
+</tr>
+<tr id="vibe-kanban">
+<th scope="row"><a href="https://www.vibekanban.com">Vibe Kanban</a><small>29,082 stars<br>updated 2026-12-05</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>The company behind it announced in April 2026 that it was closing; the community keeps the software, and online features such as the board are to be removed.</li><li>The part on your own computer goes on working.</li><li>You hand out the work yourself; no lead agent is described.</li></ul></td>
+<td class="what" data-label="What it does">A board of tasks. You write cards, and each card goes to an agent.</td>
+<td class="agent_use" data-label="How an agent uses it">MCP, on the same computer only</td>
+<td class="price" data-label="Price and licence">Paid plans have ended. Open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">Started with npx, opened in the browser</td>
+</tr>
+</tbody>
+</table>
+<p class="tool-foot">Tools are in alphabetical order. Stars and dates were read from GitHub on 2026-12-26. Everything on this page comes from each tool's own documentation, repository page and price page. We have not installed or tested the tools. The source of every sentence is in <a href="/tools/many-agents.json">this data file</a>.</p>
+<p><a href="/tools/">See all 5 classes of tools</a></p>
+{% endraw %}

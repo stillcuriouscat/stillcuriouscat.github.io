@@ -1,0 +1,76 @@
+---
+layout: single
+title: "同类 AI 工具放在一起看：5 类，56 个"
+description: "每一类先说什么时候用得上、挑的时候看什么，再列一张表。最重要的是“跟表里别的比，不一样在哪”这一栏。"
+permalink: /zh/tools/
+en: /tools/
+noindex: false
+sitemap: true
+---
+{% include zh-nav.html %}
+{% raw %}
+<p>每一类先说什么时候用得上、挑的时候看什么，再列一张表。最重要的是“跟表里别的比，不一样在哪”这一栏。</p>
+<p>表里写的都来自各个工具自己的说明书、仓库首页和价格页，我们没有装起来试过。说明书没写的，就写“没写”“没提”。官方自己测出来的数字，都写明是官方说的。</p>
+<h2 id="browser"><a href="/zh/tools/browser/">让 agent 上网、点网页</a></h2>
+<p class="tool-names"><a href="/zh/tools/browser/#agent-browser">agent-browser</a>
+<a href="/zh/tools/browser/#browser-use">Browser Use</a>
+<a href="/zh/tools/browser/#browserskill">BrowserSkill</a>
+<a href="/zh/tools/browser/#chrome-devtools-mcp">Chrome DevTools MCP</a>
+<a href="/zh/tools/browser/#ego-lite">ego lite</a>
+<a href="/zh/tools/browser/#lightpanda">Lightpanda</a>
+<a href="/zh/tools/browser/#opencli">OpenCLI</a>
+<a href="/zh/tools/browser/#playwright-cli">Playwright CLI</a>
+<a href="/zh/tools/browser/#playwright-mcp">Playwright MCP</a>
+<a href="/zh/tools/browser/#skyvern">Skyvern</a>
+<a href="/zh/tools/browser/#stagehand">Stagehand</a></p>
+<h2 id="page-to-text"><a href="/zh/tools/page-to-text/">把网页变成干净的文字给 AI 读</a></h2>
+<p class="tool-names"><a href="/zh/tools/page-to-text/#crawl4ai">Crawl4AI</a>
+<a href="/zh/tools/page-to-text/#defuddle">Defuddle</a>
+<a href="/zh/tools/page-to-text/#firecrawl">Firecrawl</a>
+<a href="/zh/tools/page-to-text/#jina-reader">Jina Reader</a>
+<a href="/zh/tools/page-to-text/#markitdown">MarkItDown</a>
+<a href="/zh/tools/page-to-text/#mdream">mdream</a>
+<a href="/zh/tools/page-to-text/#readability">Readability.js</a>
+<a href="/zh/tools/page-to-text/#scrapling">Scrapling</a>
+<a href="/zh/tools/page-to-text/#trafilatura">Trafilatura</a>
+<a href="/zh/tools/page-to-text/#turndown">Turndown</a>
+<a href="/zh/tools/page-to-text/#webclaw">webclaw</a></p>
+<h2 id="many-agents"><a href="/zh/tools/many-agents/">一个人管很多个 agent</a></h2>
+<p class="tool-names"><a href="/zh/tools/many-agents/#cmux">cmux</a>
+<a href="/zh/tools/many-agents/#gas-town">Gas Town</a>
+<a href="/zh/tools/many-agents/#happy">Happy</a>
+<a href="/zh/tools/many-agents/#herdr">Herdr</a>
+<a href="/zh/tools/many-agents/#nimbalyst">Nimbalyst</a>
+<a href="/zh/tools/many-agents/#orca">Orca</a>
+<a href="/zh/tools/many-agents/#agent-orchestrator">Orchestrator.inc</a>
+<a href="/zh/tools/many-agents/#orchplay">OrchPlay</a>
+<a href="/zh/tools/many-agents/#paseo">Paseo</a>
+<a href="/zh/tools/many-agents/#t3-code">T3 Code</a>
+<a href="/zh/tools/many-agents/#vibe-kanban">Vibe Kanban</a></p>
+<h2 id="parallel-edits"><a href="/zh/tools/parallel-edits/">几个 agent 同时改一个项目，互不打架</a></h2>
+<p class="tool-names"><a href="/zh/tools/parallel-edits/#claude-code-worktree">Claude Code 自带的 --worktree</a>
+<a href="/zh/tools/parallel-edits/#claude-squad">Claude Squad</a>
+<a href="/zh/tools/parallel-edits/#dmux">dmux</a>
+<a href="/zh/tools/parallel-edits/#emdash">Emdash Classic</a>
+<a href="/zh/tools/parallel-edits/#gitbutler">GitButler</a>
+<a href="/zh/tools/parallel-edits/#mcp-agent-mail">MCP Agent Mail</a>
+<a href="/zh/tools/parallel-edits/#paradev">Paradev</a>
+<a href="/zh/tools/parallel-edits/#parallel-code">Parallel Code</a>
+<a href="/zh/tools/parallel-edits/#treehouse">Treehouse</a>
+<a href="/zh/tools/parallel-edits/#workmux">workmux</a>
+<a href="/zh/tools/parallel-edits/#worktrunk">Worktrunk</a></p>
+<h2 id="sandbox"><a href="/zh/tools/sandbox/">把 agent 关在安全的地方跑代码</a></h2>
+<p class="tool-names"><a href="/zh/tools/sandbox/#cloudflare-sandbox">Cloudflare Sandbox SDK</a>
+<a href="/zh/tools/sandbox/#daytona">Daytona</a>
+<a href="/zh/tools/sandbox/#docker-sandboxes">Docker Sandboxes</a>
+<a href="/zh/tools/sandbox/#e2b">E2B</a>
+<a href="/zh/tools/sandbox/#microsandbox">microsandbox</a>
+<a href="/zh/tools/sandbox/#modal">Modal Sandboxes</a>
+<a href="/zh/tools/sandbox/#nono">nono</a>
+<a href="/zh/tools/sandbox/#opensandbox">OpenSandbox</a>
+<a href="/zh/tools/sandbox/#openshell">OpenShell</a>
+<a href="/zh/tools/sandbox/#sandbox-runtime">Sandbox Runtime</a>
+<a href="/zh/tools/sandbox/#smolvm">smolvm</a>
+<a href="/zh/tools/sandbox/#vercel-sandbox">Vercel Sandbox</a></p>
+<details open class="tool-terms"><summary>表里常出现的几个词</summary><ul><li><strong>agent</strong>：能自己动手干活的 AI，比如 Claude Code、Codex。</li><li><strong>命令行</strong>：agent 打一条命令就能用。</li><li><strong>MCP</strong>：给 AI 接工具的一种通用接口，装上以后，agent 会多出一组新工具。</li><li><strong>skill</strong>：一份写给 agent 看的说明书，agent 读了就知道怎么用这个工具。</li><li><strong>开发包</strong>：给程序员的，要自己写程序来调用。</li><li><strong>token</strong>：AI 读和写的字数，用得越多越花钱。</li><li><strong>HTML</strong>：网页背后的代码，浏览器靠它显示网页。</li><li><strong>Markdown</strong>：一种纯文字，用简单的符号标出标题、列表和链接，人和 AI 都好读。</li><li><strong>JSON</strong>：一种给程序读的数据格式。</li><li><strong>合并请求（pull request）</strong>：把改好的代码交上去，等人看过、同意了，再并进项目里。</li><li><strong>虚拟机</strong>：在一台电脑里再开出一台隔开的电脑。</li><li><strong>WSL2</strong>：微软做的，让 Windows 能跑 Linux 程序。</li></ul></details>
+{% endraw %}

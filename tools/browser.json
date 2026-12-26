@@ -1,0 +1,1275 @@
+{
+ "title": {
+  "zh": "让 agent 上网、点网页",
+  "en": "Let an agent use the web"
+ },
+ "intro": {
+  "zh": "agent 自己只会读字、打命令。要它去网站上查东西、填表、下载文件，或者打开你刚写好的网页看看对不对，就要给它接上一个浏览器。\n\n挑的时候先看一点：**agent 用的是谁的浏览器**。要用你已经登录的账号，就挑能接你自己 Chrome 的；怕 agent 乱动你的账号，就挑会另开一个干净浏览器的。",
+  "en": "An agent can only read text and type commands. To look things up on sites, fill in forms, download files or check a page you have just built, it needs a browser.\n\nThe first thing to look at is **whose browser the agent uses**. If it must use accounts you are logged in to, pick a tool that connects to your own Chrome. If you would rather keep it away from them, pick one that opens a clean browser."
+ },
+ "groups": [
+  {
+   "zh": "要用你自己的、已经登录的浏览器：OpenCLI、BrowserSkill",
+   "en": "Uses your own browser, logged in: OpenCLI, BrowserSkill"
+  },
+  {
+   "zh": "默认另开一个浏览器，也能接到你正开着的浏览器上：agent-browser、Browser Use、Playwright MCP、Playwright CLI、Chrome DevTools MCP",
+   "en": "Opens its own, or connects to one you have open: agent-browser, Browser Use, Playwright MCP, Playwright CLI, Chrome DevTools MCP"
+  },
+  {
+   "zh": "给程序员写进自己程序里的：Stagehand",
+   "en": "Built into a program you write: Stagehand"
+  },
+  {
+   "zh": "本身就是一个新的浏览器：ego lite（人和 agent 一起用）、Lightpanda（没有窗口，给程序用）",
+   "en": "Is a new browser itself: ego lite (shared with you), Lightpanda (no window, for programs)"
+  },
+  {
+   "zh": "自带 AI，说一句话就去做：Browser Use、Skyvern",
+   "en": "Brings its own AI and takes a task in plain words: Browser Use, Skyvern"
+  }
+ ],
+ "read_from_github": "2026-12-26",
+ "tools": [
+  {
+   "name": "agent-browser",
+   "category": "browser",
+   "url": "https://agent-browser.dev",
+   "repo": "vercel-labs/agent-browser",
+   "pages": [
+    "https://github.com/vercel-labs/agent-browser",
+    "https://agent-browser.dev/llms.txt"
+   ],
+   "what": {
+    "zh": "命令行程序。agent 打一条命令，浏览器做一步，比如打开网页、点按钮、填表。",
+    "en": "A command-line program. The agent types one command and the browser does one step: open a page, click, fill in a form.",
+    "sources": [
+     {
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "quote": "agent-browser is a native Rust CLI that gives an AI agent a browser it can drive one command at a time."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "网页会整理成一段短短的文字，每个按钮和输入框都带一个编号，agent 说编号就能点到。",
+     "en": "The page comes back as short text in which every element has a number, and the agent clicks by number.",
+     "sources": [
+      {
+       "url": "https://github.com/vercel-labs/agent-browser",
+       "quote": "`snapshot` returns the page as compact text with a ref such as `@e1` for each element."
+      }
+     ]
+    },
+    {
+     "zh": "可以同时开好几个浏览器，让几个 agent 各用各的。",
+     "en": "Every session has a browser of its own, so several agents can work at once.",
+     "sources": [
+      {
+       "url": "https://github.com/vercel-labs/agent-browser",
+       "quote": "Each `--session` gets its own daemon and browser."
+      }
+     ]
+    },
+    {
+     "zh": "默认用它自己下载的 Chrome，也能接到你正开着的 Chrome 上。",
+     "en": "It uses a Chrome of its own by default, and can attach to one you have open.",
+     "sources": [
+      {
+       "url": "https://github.com/vercel-labs/agent-browser",
+       "quote": "Chrome for Testing is the default browser. You can also attach to a running Chrome with --cdp or --auto-connect"
+      }
+     ]
+    },
+    {
+     "zh": "按钮被别的东西挡住、点不到时会报错，不会说“点好了”。",
+     "en": "A click on something hidden or covered fails; it is not reported as done.",
+     "sources": [
+      {
+       "url": "https://github.com/vercel-labs/agent-browser",
+       "quote": "A click fails, instead of reporting success, when the target is hidden, disabled, outside the viewport, or covered by another element such as a consent banner."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、MCP、skill",
+    "en": "Command line, MCP, skills",
+    "sources": [
+     {
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "quote": "agent-browser is a native Rust CLI that gives an AI agent a browser it can drive one command at a time."
+     },
+     {
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "quote": "For MCP clients, `agent-browser mcp` starts an MCP server over stdio."
+     },
+     {
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "quote": "specialized skills: electron, slack, dogfood, and more"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux、Windows。第一次用要下载一个 Chrome",
+    "en": "macOS, Linux, Windows. It downloads a Chrome the first time",
+    "sources": [
+     {
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "quote": "Native binaries ship for macOS (ARM64, x64), Linux (ARM64, x64, glibc and musl), and Windows (x64)."
+     },
+     {
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "quote": "download Chrome for Testing (first time only)"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 56853
+   }
+  },
+  {
+   "name": "Browser Use",
+   "category": "browser",
+   "url": "https://browser-use.com",
+   "repo": "browser-use/browser-use",
+   "pages": [
+    "https://github.com/browser-use/browser-use",
+    "https://docs.browser-use.com/open-source/introduction.md",
+    "https://docs.browser-use.com/open-source/browser-use-cli.md",
+    "https://browser-use.com/pricing.md"
+   ],
+   "what": {
+    "zh": "你说一句话，比如“订最早的一场路考”，AI 就自己在浏览器里做完。",
+    "en": "Give it a task in one sentence, such as “book the earliest driving test”, and an AI does it in a browser.",
+    "sources": [
+     {
+      "url": "https://github.com/browser-use/browser-use",
+      "quote": "Give the agent a task and the model does it in a real browser by writing Python: one persistent REPL, the browser-harness helpers and raw Chrome DevTools Protocol (CDP)."
+     },
+     {
+      "url": "https://github.com/browser-use/browser-use",
+      "quote": "book the earliest driving test"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "自带一个 agent，不过要你另外接一个模型。也可以不用自带的，让你平时写代码的 agent（比如 Claude Code）打命令去操作浏览器。",
+     "en": "It has an agent of its own, which needs a model. A coding agent you already have can also drive it by command.",
+     "sources": [
+      {
+       "url": "https://github.com/browser-use/browser-use",
+       "quote": "Runs on any LLM, locally or on Browser Use Cloud. MIT licensed."
+      },
+      {
+       "url": "https://docs.browser-use.com/open-source/browser-use-cli.md",
+       "quote": "The `browser-use` CLI is for coding agents. The agent pipes Python to it, and the CLI runs it against a browser"
+      }
+     ]
+    },
+    {
+     "zh": "AI 不是一次点一下，而是写一段 Python 代码去操作浏览器。",
+     "en": "The AI writes Python that drives the browser, instead of clicking one thing at a time.",
+     "sources": [
+      {
+       "url": "https://docs.browser-use.com/open-source/introduction.md",
+       "quote": "It writes Python against raw CDP in a persistent REPL, on Pydantic AI."
+      }
+     ]
+    },
+    {
+     "zh": "可以开一个干净的新浏览器，也可以用你正开着、已经登录的 Chrome。",
+     "en": "It starts a clean browser, or uses the Chrome you have open with your logins.",
+     "sources": [
+      {
+       "url": "https://github.com/browser-use/browser-use",
+       "quote": "a fresh local Chrome/Chromium/Edge with its own temp profile, deleted afterwards"
+      },
+      {
+       "url": "https://github.com/browser-use/browser-use",
+       "quote": "the Chrome you have open, with your logins"
+      }
+     ]
+    },
+    {
+     "zh": "另有收费的云浏览器，会自动过验证码。",
+     "en": "Its paid cloud browsers solve captchas by themselves.",
+     "sources": [
+      {
+       "url": "https://github.com/browser-use/browser-use",
+       "quote": "Cloud browsers also solve CAPTCHAs automatically, and the agent waits for the solver with `solve_captcha()` instead of clicking the challenge."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、MCP、Python 库",
+    "en": "Command line, MCP, Python library",
+    "sources": [
+     {
+      "url": "https://docs.browser-use.com/open-source/browser-use-cli.md",
+      "quote": "The `browser-use` CLI is for coding agents. The agent pipes Python to it, and the CLI runs it against a browser"
+     },
+     {
+      "url": "https://github.com/browser-use/browser-use",
+      "quote": "MCP instead of a shell: `browser-use --mcp` serves the same Python as one `browser_exec` tool"
+     },
+     {
+      "url": "https://github.com/browser-use/browser-use",
+      "quote": "Run the open source Browser Use agent locally from your own code."
+     }
+    ]
+   },
+   "price": {
+    "zh": "Python 库免费；云浏览器每小时 0.06 美元，用谷歌、GitHub 等账号注册送 1 美元",
+    "en": "The library is free; cloud browsers cost $0.06 an hour, with $1 of credit if you sign up with Google, GitHub, Microsoft or Apple",
+    "sources": [
+     {
+      "url": "https://github.com/browser-use/browser-use",
+      "quote": "The Python library is free and MIT-licensed."
+     },
+     {
+      "url": "https://browser-use.com/pricing.md",
+      "quote": "The standard Browser Use Cloud rate is $0.06 per browser-hour, billed per minute."
+     },
+     {
+      "url": "https://browser-use.com/pricing.md",
+      "quote": "Free to start: a $1 one-time credit for Google, GitHub, Microsoft or Apple sign-ups"
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "要先装 Python 3.11 以上",
+    "en": "Needs Python 3.11 or newer",
+    "sources": [
+     {
+      "url": "https://github.com/browser-use/browser-use",
+      "quote": "Python 3.11 or newer."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 124376
+   }
+  },
+  {
+   "name": "BrowserSkill",
+   "category": "browser",
+   "url": "https://github.com/Tencent/BrowserSkill",
+   "repo": "Tencent/BrowserSkill",
+   "pages": [
+    "https://github.com/Tencent/BrowserSkill"
+   ],
+   "what": {
+    "zh": "腾讯做的。让 agent 用你平时用的浏览器，连同里面的登录。",
+    "en": "By Tencent. It lets an agent use your everyday browser with its logins.",
+    "sources": [
+     {
+      "url": "https://github.com/Tencent/BrowserSkill",
+      "quote": "BrowserSkill connects your AI agent to Chrome, Microsoft Edge, or Firefox, using your existing logins."
+     },
+     {
+      "url": "https://github.com/Tencent/BrowserSkill",
+      "quote": "Turn the browser you already use into a workspace for your AI agent."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "Chrome、Edge、Firefox 都支持。",
+     "en": "It supports Chrome, Edge and Firefox.",
+     "sources": [
+      {
+       "url": "https://github.com/Tencent/BrowserSkill",
+       "quote": "BrowserSkill connects your AI agent to Chrome, Microsoft Edge, or Firefox, using your existing logins."
+      }
+     ]
+    },
+    {
+     "zh": "agent 在单独的一个窗口里干活，你看得见。碰到要登录、要验证的地方，agent 可以叫你来帮忙。",
+     "en": "The agent works in a separate window that you can see, and can ask you to handle a login or a check.",
+     "sources": [
+      {
+       "url": "https://github.com/Tencent/BrowserSkill",
+       "quote": "Work stays visible in a separate Agent Window"
+      },
+      {
+       "url": "https://github.com/Tencent/BrowserSkill",
+       "quote": "Let the agent ask you to handle login, verification, or another step that needs your participation."
+      }
+     ]
+    },
+    {
+     "zh": "能记下网页发出了哪些请求、报了什么错，帮你查网站的毛病。还能把过程录成视频。",
+     "en": "It captures requests and errors to debug a site, and can record the work as a video.",
+     "sources": [
+      {
+       "url": "https://github.com/Tencent/BrowserSkill",
+       "quote": "Start capture before reproducing an issue on a website you are authorized to debug"
+      },
+      {
+       "url": "https://github.com/Tencent/BrowserSkill",
+       "quote": "Record one authorized task tab as a silent MP4, then preview, save, or delete it from the extension."
+      },
+      {
+       "url": "https://github.com/Tencent/BrowserSkill",
+       "quote": "see its requests, console output, form-field values"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行加浏览器扩展",
+    "en": "Command line plus a browser extension",
+    "sources": [
+     {
+      "url": "https://github.com/Tencent/BrowserSkill",
+      "quote": "For local automation, you need an AI agent + the `bsk` CLI + the browser extension."
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux、Windows",
+    "en": "macOS, Linux, Windows",
+    "sources": [
+     {
+      "url": "https://github.com/Tencent/BrowserSkill",
+      "quote": "macOS: Apple Silicon and Intel · Linux: x64 and ARM64 · Windows: x64"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-24",
+    "read": "2026-12-26",
+    "stars": 11238
+   }
+  },
+  {
+   "name": "Chrome DevTools MCP",
+   "category": "browser",
+   "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+   "repo": "ChromeDevTools/chrome-devtools-mcp",
+   "pages": [
+    "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "https://developer.chrome.com/docs/devtools/agents"
+   ],
+   "what": {
+    "zh": "谷歌 Chrome 团队做的。让 agent 用上 Chrome 的“开发者工具”，查网页为什么慢、为什么出错。",
+    "en": "By Google's Chrome team. It gives an agent Chrome's developer tools, to find out why a page is slow or broken.",
+    "sources": [
+     {
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "quote": "control and inspect a live Chrome browser."
+     },
+     {
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "quote": "Your MCP client should open the browser and record a performance trace."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "能录下网页加载的过程，找出慢在哪里。",
+     "en": "It records how a page loads and finds what makes it slow.",
+     "sources": [
+      {
+       "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+       "quote": "Your MCP client should open the browser and record a performance trace."
+      }
+     ]
+    },
+    {
+     "zh": "能给网页做体检（Lighthouse），查三样：网页快不快、搜索引擎好不好收录、残障人士能不能用。",
+     "en": "It runs Lighthouse audits for speed, search engines and accessibility.",
+     "sources": [
+      {
+       "url": "https://developer.chrome.com/docs/devtools/agents",
+       "quote": "Run audits for A11y, SEO, and performance to provide actionable checklists before you push code to production."
+      },
+      {
+       "url": "https://developer.chrome.com/docs/devtools/agents",
+       "quote": "Proactive QA (Lighthouse)"
+      }
+     ]
+    },
+    {
+     "zh": "可以自己开一个 Chrome，也可以接到已经开着的 Chrome 上。官方只保证 Chrome 能用。",
+     "en": "It starts a Chrome or connects to one that is open. Only Chrome is officially supported.",
+     "sources": [
+      {
+       "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+       "quote": "The MCP server will start the browser automatically once the MCP client uses a tool that requires a running browser instance."
+      },
+      {
+       "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+       "quote": "connecting to a running Chrome instance instead of starting a new one"
+      },
+      {
+       "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+       "quote": "officially supports Google Chrome and Chrome for Testing only."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "MCP、命令行、skill",
+    "en": "MCP, command line, skills",
+    "sources": [
+     {
+      "url": "https://developer.chrome.com/docs/devtools/agents",
+      "quote": "codex mcp add chrome-devtools -- npx chrome-devtools-mcp@latest"
+     },
+     {
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "quote": "chrome-devtools stop"
+     },
+     {
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "quote": "The package includes skills that teach your agent how to use Chrome DevTools:"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "要先装 Node.js 和 Chrome",
+    "en": "Needs Node.js and Chrome",
+    "sources": [
+     {
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "quote": "Node.js LTS version."
+     },
+     {
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "quote": "Chrome current stable version or newer."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "BSD-3-Clause",
+    "pushed": "2026-12-25",
+    "read": "2026-12-26",
+    "stars": 64757
+   }
+  },
+  {
+   "name": "ego lite",
+   "category": "browser",
+   "url": "https://lite.ego.app",
+   "repo": "citrolabs/ego-lite",
+   "pages": [
+    "https://github.com/citrolabs/ego-lite"
+   ],
+   "what": {
+    "zh": "一个新的浏览器，人和 agent 一起用：你看你的网页，agent 在旁边干自己的活。",
+    "en": "A browser that a person and their agents share: you browse while they work beside you.",
+    "sources": [
+     {
+      "url": "https://github.com/citrolabs/ego-lite",
+      "quote": "ego (lite) is a browser where you and your AI agents work in parallel."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "本身就是浏览器。agent-browser、Browser Use 这些要另外接一个浏览器才能用。",
+     "en": "It is a browser itself; tools such as agent-browser and Browser Use need a separate one to drive.",
+     "sources": [
+      {
+       "url": "https://github.com/citrolabs/ego-lite",
+       "quote": "ego lite is one browser designed from the start for the two of you to share."
+      },
+      {
+       "url": "https://github.com/citrolabs/ego-lite",
+       "quote": "Existing tools like browser-use and agent-browser are a bridge to the browser, not a browser of their own"
+      }
+     ]
+    },
+    {
+     "zh": "每个 agent 有自己的一块地方（Space），几个 agent 同时干活，也不会抢走你正在用的窗口。",
+     "en": "Each agent gets a Space of its own, so several work at once without taking your window.",
+     "sources": [
+      {
+       "url": "https://github.com/citrolabs/ego-lite",
+       "quote": "ego lite gives each agent its own fully isolated Space."
+      },
+      {
+       "url": "https://github.com/citrolabs/ego-lite",
+       "quote": "so no agent ever takes the browser away from you"
+      }
+     ]
+    },
+    {
+     "zh": "agent 能用你在这个浏览器里的登录。",
+     "en": "Agents can use your logins in that browser.",
+     "sources": [
+      {
+       "url": "https://github.com/citrolabs/ego-lite",
+       "quote": "the agent can always reach your real logins and tabs through `ego-browser`."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "skill、命令行",
+    "en": "Skill, command line",
+    "sources": [
+     {
+      "url": "https://github.com/citrolabs/ego-lite",
+      "quote": "npx skills add citrolabs/ego-lite"
+     },
+     {
+      "url": "https://github.com/citrolabs/ego-lite",
+      "quote": "`ego-browser` is the connection layer between any agent CLI (Claude Code, Codex, Cursor, or a custom one) and ego lite."
+     }
+    ]
+   },
+   "price": {
+    "zh": "浏览器免费下载",
+    "en": "The browser is a free download",
+    "sources": [
+     {
+      "url": "https://github.com/citrolabs/ego-lite",
+      "quote": "The ego lite browser is a separate, free download."
+     }
+    ]
+   },
+   "licence": {
+    "zh": "仓库里的内容开源（MIT）；浏览器要另外下载",
+    "en": "The repository is open source (MIT); the browser is a separate download",
+    "sources": [
+     {
+      "url": "https://github.com/citrolabs/ego-lite",
+      "quote": "The contents of this repository are released under the MIT License."
+     }
+    ]
+   },
+   "systems": {
+    "zh": "macOS、Windows；Linux 版还没有",
+    "en": "macOS and Windows; not yet Linux",
+    "sources": [
+     {
+      "url": "https://github.com/citrolabs/ego-lite",
+      "quote": "ego lite runs on macOS and Windows, and Linux is on the roadmap."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 29854
+   }
+  },
+  {
+   "name": "Lightpanda",
+   "category": "browser",
+   "url": "https://lightpanda.io",
+   "repo": "lightpanda-io/browser",
+   "pages": [
+    "https://github.com/lightpanda-io/browser",
+    "https://lightpanda.io/docs/core-concepts/local-vs-cloud.md",
+    "https://lightpanda.io/docs/usage/mcp.md",
+    "https://lightpanda.io/pricing"
+   ],
+   "what": {
+    "zh": "从零写的浏览器，没有窗口，专门给 agent 和程序用。",
+    "en": "A browser without a window, written from scratch for agents and programs.",
+    "sources": [
+     {
+      "url": "https://github.com/lightpanda-io/browser",
+      "quote": "The headless browser built from scratch for AI agents and automation."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "不是拿 Chrome 改的，从头写了一个新的。官方说内存只用 Chrome 的十六分之一，速度快 9 倍。",
+     "en": "It is not made from Chrome but is a new engine. Its makers claim 16 times less memory and 9 times the speed.",
+     "sources": [
+      {
+       "url": "https://github.com/lightpanda-io/browser",
+       "quote": "Not a Chromium fork. Not a WebKit patch. A new browser, written in Zig."
+      },
+      {
+       "url": "https://github.com/lightpanda-io/browser",
+       "quote": "16x lighter and 9x faster than Chromium."
+      },
+      {
+       "url": "https://github.com/lightpanda-io/browser",
+       "quote": "Memory (peak, 100 pages)"
+      }
+     ]
+    },
+    {
+     "zh": "agent 做过一遍的事可以存成脚本，下次照着重放，不再花模型的 token。",
+     "en": "What an agent did can be saved as a script and replayed without a model.",
+     "sources": [
+      {
+       "url": "https://github.com/lightpanda-io/browser",
+       "quote": "Scripts are deterministic and token-free, so"
+      },
+      {
+       "url": "https://github.com/lightpanda-io/browser",
+       "quote": "Run /save to export one from your current session, then replay it with"
+      }
+     ]
+    },
+    {
+     "zh": "原来用 Puppeteer（程序员用来操作 Chrome 的工具）写的程序，可以接到 Lightpanda 上用。",
+     "en": "Programs written for Puppeteer can drive it.",
+     "sources": [
+      {
+       "url": "https://github.com/lightpanda-io/browser",
+       "quote": "Once the CDP server started, you can run a Puppeteer script by configuring the"
+      }
+     ]
+    },
+    {
+     "zh": "碰到机器人检查的网页会直接报错，不会把拦截页当成正文交给 agent。",
+     "en": "A bot-check page is reported as an error, not handed over as content.",
+     "sources": [
+      {
+       "url": "https://lightpanda.io/docs/usage/mcp.md",
+       "quote": "or a bot challenge page returns `isError: true`, and the result carries the status:"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "MCP、命令行、skill，也能用 Puppeteer 连",
+    "en": "MCP, command line, skill, or Puppeteer",
+    "sources": [
+     {
+      "url": "https://github.com/lightpanda-io/browser",
+      "quote": "The MCP server communicates via MCP JSON-RPC 2.0 over stdio."
+     },
+     {
+      "url": "https://github.com/lightpanda-io/browser",
+      "quote": "Clients POST JSON-RPC to `http://host:9223/mcp`. Each connection is routed to"
+     },
+     {
+      "url": "https://github.com/lightpanda-io/browser",
+      "quote": "A skill is available in lightpanda-io/agent-skill."
+     },
+     {
+      "url": "https://github.com/lightpanda-io/browser",
+      "quote": "Once the CDP server started, you can run a Puppeteer script by configuring the"
+     }
+    ]
+   },
+   "price": {
+    "zh": "自己装免费；云端每月有 10 小时免费，每月付 19 美元有 300 小时",
+    "en": "Free to run yourself; the cloud gives 10 free hours a month, or 300 for $19",
+    "sources": [
+     {
+      "url": "https://lightpanda.io/pricing",
+      "quote": "10 hours included monthly"
+     },
+     {
+      "url": "https://lightpanda.io/pricing",
+      "quote": "300 hours included then +$0.08/hr"
+     },
+     {
+      "url": "https://lightpanda.io/pricing",
+      "quote": "$19"
+     }
+    ]
+   },
+   "licence": {
+    "zh": "开源（AGPL）；不想受 AGPL 约束，可以另买商业许可",
+    "en": "Open source (AGPL); a commercial licence is sold too",
+    "sources": [
+     {
+      "url": "https://lightpanda.io/pricing",
+      "quote": "Use Lightpanda without AGPL obligations"
+     }
+    ]
+   },
+   "systems": {
+    "zh": "macOS、Linux；Windows 要用 WSL2",
+    "en": "macOS, Linux; Windows through WSL2",
+    "sources": [
+     {
+      "url": "https://github.com/lightpanda-io/browser",
+      "quote": "On Linux or macOS, or Windows through WSL2, install the latest release:"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "AGPL-3.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 43872
+   }
+  },
+  {
+   "name": "OpenCLI",
+   "category": "browser",
+   "url": "https://opencli.info",
+   "repo": "jackwener/OpenCLI",
+   "pages": [
+    "https://github.com/jackwener/OpenCLI"
+   ],
+   "what": {
+    "zh": "把常用网站变成一条条现成的命令，也能让 agent 直接操作你已经登录的 Chrome。",
+    "en": "Turns well-known sites into ready-made commands, and lets an agent use the Chrome you are logged in to.",
+    "sources": [
+     {
+      "url": "https://github.com/jackwener/OpenCLI",
+      "quote": "OpenCLI is a **general-purpose browser automation CLI for AI agents** and an **agent-browser alternative** (Apache-2.0, 170+ built-in site adapters)."
+     },
+     {
+      "url": "https://github.com/jackwener/OpenCLI",
+      "quote": "Navigate, inspect, click, fill forms, extract, and screenshot websites through your logged-in Chrome — zero cookie export and zero built-in LLM token overhead."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "带了 170 多个网站的现成命令，agent 不用每次重新找按钮在哪。",
+     "en": "It ships ready-made commands for over 170 sites, so the agent need not look for the buttons each time.",
+     "sources": [
+      {
+       "url": "https://github.com/jackwener/OpenCLI",
+       "quote": "OpenCLI is a **general-purpose browser automation CLI for AI agents** and an **agent-browser alternative** (Apache-2.0, 170+ built-in site adapters)."
+      }
+     ]
+    },
+    {
+     "zh": "用的是你自己的 Chrome 和里面的登录，不用把登录信息（cookie）导出来。",
+     "en": "It uses your own Chrome and its logins; cookies are not exported.",
+     "sources": [
+      {
+       "url": "https://github.com/jackwener/OpenCLI",
+       "quote": "Navigate, inspect, click, fill forms, extract, and screenshot websites through your logged-in Chrome — zero cookie export and zero built-in LLM token overhead."
+      }
+     ]
+    },
+    {
+     "zh": "自己不带模型，不另外花 token。",
+     "en": "It has no model of its own and adds no token cost.",
+     "sources": [
+      {
+       "url": "https://github.com/jackwener/OpenCLI",
+       "quote": "zero cookie export and zero built-in LLM token overhead."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、skill",
+    "en": "Command line, skills",
+    "sources": [
+     {
+      "url": "https://github.com/jackwener/OpenCLI",
+      "quote": "install the `opencli-browser` skill in your AI agent (Claude Code, Cursor, etc.)"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "要先装 Node.js 20.18.1 以上，还要在浏览器里装一个扩展",
+    "en": "Needs Node.js 20.18.1 or newer and a browser extension",
+    "sources": [
+     {
+      "url": "https://github.com/jackwener/OpenCLI",
+      "quote": "OpenCLI requires **Node.js >= 20.18.1** when installed through npm."
+     },
+     {
+      "url": "https://github.com/jackwener/OpenCLI",
+      "quote": "OpenCLI connects to Chrome/Chromium through a lightweight Browser Bridge extension"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-23",
+    "read": "2026-12-26",
+    "stars": 33819
+   }
+  },
+  {
+   "name": "Playwright CLI",
+   "category": "browser",
+   "url": "https://github.com/microsoft/playwright-cli",
+   "repo": "microsoft/playwright-cli",
+   "pages": [
+    "https://github.com/microsoft/playwright-cli"
+   ],
+   "what": {
+    "zh": "微软做的命令行程序，让 agent 操作浏览器。和 Playwright MCP 做的是同一件事，只是 agent 改用打命令的方式。",
+    "en": "A command-line program by Microsoft. It does what Playwright MCP does, but the agent types commands.",
+    "sources": [
+     {
+      "url": "https://github.com/microsoft/playwright-cli",
+      "quote": "This package provides CLI interface into Playwright. If you are using **coding agents**, that is the best fit."
+     },
+     {
+      "url": "https://github.com/microsoft/playwright-cli",
+      "quote": "Modern **coding agents** increasingly favor CLI–based workflows exposed as SKILLs over MCP because CLI invocations are more token-efficient"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "微软说，打命令比用 MCP 省 token。要长时间记着网页状态、反复琢磨同一个网页的活，还是 MCP 合适。",
+     "en": "Microsoft says commands use fewer tokens than MCP, while MCP suits work that keeps state and studies one page for long.",
+     "sources": [
+      {
+       "url": "https://github.com/microsoft/playwright-cli",
+       "quote": "Modern **coding agents** increasingly favor CLI–based workflows exposed as SKILLs over MCP because CLI invocations are more token-efficient"
+      },
+      {
+       "url": "https://github.com/microsoft/playwright-cli",
+       "quote": "MCP remains relevant for specialized agentic loops that benefit from persistent state, rich introspection, and iterative reasoning over page structure"
+      }
+     ]
+    },
+    {
+     "zh": "有一个给人看的面板，能看到所有正在开着的浏览器，也能接手操作。",
+     "en": "A dashboard shows a person every open browser and lets them take over.",
+     "sources": [
+      {
+       "url": "https://github.com/microsoft/playwright-cli",
+       "quote": "Use `playwright-cli show` to open a visual dashboard that lets you see and control all running"
+      }
+     ]
+    },
+    {
+     "zh": "能假装是网站的后台，替后台回话，方便测试自己写的网页。",
+     "en": "It can fake a site's answers, which helps to test your own pages.",
+     "sources": [
+      {
+       "url": "https://github.com/microsoft/playwright-cli",
+       "quote": "**Request mocking** — intercept and mock network requests"
+      }
+     ]
+    },
+    {
+     "zh": "一小时没有新命令，看不见窗口的浏览器会自己关掉。",
+     "en": "A browser without a window closes itself after an hour without commands.",
+     "sources": [
+      {
+       "url": "https://github.com/microsoft/playwright-cli",
+       "quote": "A headless session shuts down on its own after an hour without commands; run `open` again to"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、skill",
+    "en": "Command line, skills",
+    "sources": [
+     {
+      "url": "https://github.com/microsoft/playwright-cli",
+      "quote": "This package provides CLI interface into Playwright. If you are using **coding agents**, that is the best fit."
+     },
+     {
+      "url": "https://github.com/microsoft/playwright-cli",
+      "quote": "Claude Code, GitHub Copilot and others will use the locally installed skills."
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "要先装 Node.js 20 以上",
+    "en": "Needs Node.js 20 or newer",
+    "sources": [
+     {
+      "url": "https://github.com/microsoft/playwright-cli",
+      "quote": "Node.js 20 or newer"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-21",
+    "read": "2026-12-26",
+    "stars": 16218
+   }
+  },
+  {
+   "name": "Playwright MCP",
+   "category": "browser",
+   "url": "https://github.com/microsoft/playwright-mcp",
+   "repo": "microsoft/playwright-mcp",
+   "pages": [
+    "https://github.com/microsoft/playwright-mcp"
+   ],
+   "what": {
+    "zh": "微软做的 MCP 服务器。装上以后，agent 就多了一组“打开网页、点击、输入”的工具。",
+    "en": "An MCP server by Microsoft that gives an agent tools to open pages, click and type.",
+    "sources": [
+     {
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "quote": "A Model Context Protocol (MCP) server that provides browser automation capabilities using Playwright."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "微软自己说：写代码的 agent 可能更适合用他们的另一个工具 Playwright CLI，因为打命令用的 token 更少。",
+     "en": "Microsoft itself says a coding agent may do better with Playwright CLI, because commands use fewer tokens.",
+     "sources": [
+      {
+       "url": "https://github.com/microsoft/playwright-mcp",
+       "quote": "If you are using a **coding agent**, you might benefit from using the CLI+SKILLS instead."
+      },
+      {
+       "url": "https://github.com/microsoft/playwright-mcp",
+       "quote": "CLI invocations are more token-efficient: they avoid loading large tool schemas and verbose accessibility trees into the model context"
+      }
+     ]
+    },
+    {
+     "zh": "默认会记住登录状态，下次打开还在。不过同一份登录状态，一次只能给一个浏览器用，要同时开几个就得另外设置。",
+     "en": "It remembers logins by default, but one saved profile serves one browser at a time; more at once need an extra setting.",
+     "sources": [
+      {
+       "url": "https://github.com/microsoft/playwright-mcp",
+       "quote": "All the logged-in information will be stored in the persistent profile; you can delete it between sessions if you'd like to clear the offline state."
+      },
+      {
+       "url": "https://github.com/microsoft/playwright-mcp",
+       "quote": "To run several clients in parallel, start each additional client with `--isolated` or point it at a distinct `--user-data-dir`."
+      }
+     ]
+    },
+    {
+     "zh": "能把人在浏览器里的操作录成 Playwright 代码。",
+     "en": "It can record what a person does in the browser as Playwright code.",
+     "sources": [
+      {
+       "url": "https://github.com/microsoft/playwright-mcp",
+       "quote": "Start recording actions that the user performs in the browser as Playwright code."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "MCP",
+    "en": "MCP",
+    "sources": [
+     {
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "quote": "Use the Claude Code CLI to add the Playwright MCP server:"
+     },
+     {
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "quote": "pass the `--port` flag to enable HTTP transport."
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "要先装 Node.js 20 以上",
+    "en": "Needs Node.js 20 or newer",
+    "sources": [
+     {
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "quote": "Node.js 20 or newer"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 41478
+   }
+  },
+  {
+   "name": "Skyvern",
+   "category": "browser",
+   "url": "https://www.skyvern.com",
+   "repo": "Skyvern-AI/skyvern",
+   "pages": [
+    "https://github.com/Skyvern-AI/skyvern",
+    "https://www.skyvern.com/pricing"
+   ],
+   "what": {
+    "zh": "让 AI 像人一样看着网页，把要在浏览器里反复做的活自动做完。",
+    "en": "An AI looks at the page and does repeated work in the browser by itself.",
+    "sources": [
+     {
+      "url": "https://github.com/Skyvern-AI/skyvern",
+      "quote": "Skyvern automates browser-based workflows using LLMs and computer vision."
+     },
+     {
+      "url": "https://github.com/Skyvern-AI/skyvern",
+      "quote": "Instead of only relying on code-defined XPath interactions, Skyvern relies on Vision LLMs to learn and interact with the websites."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "用能看图的模型来认网页。照着网页代码写死的脚本，网站一改版就失灵，Skyvern 就是为了解决这件事做的。",
+     "en": "It reads pages with a vision model, because scripts tied to fixed places break when a site changes.",
+     "sources": [
+      {
+       "url": "https://github.com/Skyvern-AI/skyvern",
+       "quote": "Instead of only relying on code-defined XPath interactions, Skyvern relies on Vision LLMs to learn and interact with the websites."
+      },
+      {
+       "url": "https://github.com/Skyvern-AI/skyvern",
+       "quote": "Traditional approaches to browser automations required writing custom scripts for websites, often relying on DOM parsing and XPath-based interactions which would break whenever the website layouts changed."
+      }
+     ]
+    },
+    {
+     "zh": "可以把几个任务串成一条流程，从头跑到尾。",
+     "en": "Tasks can be chained into a workflow.",
+     "sources": [
+      {
+       "url": "https://github.com/Skyvern-AI/skyvern",
+       "quote": "Workflows are a way to chain multiple tasks together to form a cohesive unit of work."
+      }
+     ]
+    },
+    {
+     "zh": "自己带 AI。装在自己电脑上时，要填一个模型的密钥（API key）。",
+     "en": "It brings its own AI; to run it yourself you need a model key.",
+     "sources": [
+      {
+       "url": "https://github.com/Skyvern-AI/skyvern",
+       "quote": "Configure your LLM provider in `.env`"
+      },
+      {
+       "url": "https://github.com/Skyvern-AI/skyvern",
+       "quote": "edit .env to add your LLM API key"
+      }
+     ]
+    },
+    {
+     "zh": "能从 Bitwarden 里取密码去登录。",
+     "en": "It can take passwords from Bitwarden.",
+     "sources": [
+      {
+       "url": "https://github.com/Skyvern-AI/skyvern",
+       "quote": "Skyvern currently supports the following password manager integrations:"
+      },
+      {
+       "url": "https://github.com/Skyvern-AI/skyvern",
+       "quote": "Authenticate with stored credentials (Skyvern, Bitwarden, 1Password)"
+      }
+     ]
+    },
+    {
+     "zh": "云端版能自动过验证码，这部分代码不开源。",
+     "en": "Its cloud version gets past bot checks and captchas; that part is not open source.",
+     "sources": [
+      {
+       "url": "https://github.com/Skyvern-AI/skyvern",
+       "quote": "comes bundled with anti-bot detection mechanisms, proxy network, and CAPTCHA solvers"
+      },
+      {
+       "url": "https://github.com/Skyvern-AI/skyvern",
+       "quote": "All of the core logic powering Skyvern is available in this open source repository licensed under the AGPL-3.0 License, with the exception of anti-bot measures available in our managed cloud offering."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "开发包、MCP",
+    "en": "SDK, MCP",
+    "sources": [
+     {
+      "url": "https://github.com/Skyvern-AI/skyvern",
+      "quote": "It provides a Playwright-compatible SDK that adds AI functionality on top of playwright"
+     },
+     {
+      "url": "https://github.com/Skyvern-AI/skyvern",
+      "quote": "Skyvern supports the Model Context Protocol (MCP) to allow you to use any LLM that supports MCP."
+     }
+    ]
+   },
+   "price": {
+    "zh": "云端版每月 29 美元起，先免费试用 14 天",
+    "en": "The cloud starts at $29 a month after a 14-day free trial",
+    "sources": [
+     {
+      "url": "https://www.skyvern.com/pricing",
+      "quote": "Hobby and Pro start with a 14-day free trial."
+     },
+     {
+      "url": "https://www.skyvern.com/pricing",
+      "quote": "$29/month"
+     },
+     {
+      "url": "https://www.skyvern.com/pricing",
+      "quote": "$149/month"
+     }
+    ]
+   },
+   "licence": {
+    "zh": "主体开源（AGPL-3.0），过机器人检查的部分不开源",
+    "en": "The core is open source (AGPL-3.0); the part against bot checks is not",
+    "sources": [
+     {
+      "url": "https://github.com/Skyvern-AI/skyvern",
+      "quote": "All of the core logic powering Skyvern is available in this open source repository licensed under the AGPL-3.0 License, with the exception of anti-bot measures available in our managed cloud offering."
+     }
+    ]
+   },
+   "systems": {
+    "zh": "macOS、Linux、Windows，要先装 Python 3.11 到 3.13",
+    "en": "macOS, Linux, Windows; needs Python 3.11 to 3.13",
+    "sources": [
+     {
+      "url": "https://github.com/Skyvern-AI/skyvern",
+      "quote": "Python 3.11, 3.12, or 3.13"
+     },
+     {
+      "url": "https://github.com/Skyvern-AI/skyvern",
+      "quote": "The Skyvern CLI supports Windows, WSL, macOS, and Linux environments."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "AGPL-3.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 23758
+   }
+  },
+  {
+   "name": "Stagehand",
+   "category": "browser",
+   "url": "https://stagehand.dev",
+   "repo": "browserbase/stagehand",
+   "pages": [
+    "https://github.com/browserbase/stagehand",
+    "https://docs.stagehand.dev/v4/first-steps/introduction.md",
+    "https://docs.stagehand.dev/v4/integrations/cli-agents/overview.md",
+    "https://www.browserbase.com/pricing"
+   ],
+   "what": {
+    "zh": "给程序员用的开发包。在自己的程序里写一句“找到邮箱输入框”，AI 就去网页上找。",
+    "en": "A kit for programmers. Your program says “find the email input” and an AI finds it on the page.",
+    "sources": [
+     {
+      "url": "https://github.com/browserbase/stagehand",
+      "quote": "Stagehand is the SDK for browser agents"
+     },
+     {
+      "url": "https://github.com/browserbase/stagehand",
+      "quote": "observe() returns real selectors, so credentials never reach the model"
+     },
+     {
+      "url": "https://github.com/browserbase/stagehand",
+      "quote": "find the email input"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "一段程序里，固定的步骤写死，会变的步骤才交给 AI。",
+     "en": "One program can mix fixed steps with steps that an AI works out.",
+     "sources": [
+      {
+       "url": "https://docs.stagehand.dev/v4/first-steps/introduction.md",
+       "quote": "Mix AI-powered actions with deterministic page APIs. You decide exactly how much AI to use."
+      }
+     ]
+    },
+    {
+     "zh": "AI 只负责找到输入框，密码由程序填进去，模型看不到。",
+     "en": "The AI only finds the input box; the program fills in the password, so the model never sees it.",
+     "sources": [
+      {
+       "url": "https://github.com/browserbase/stagehand",
+       "quote": "observe() returns real selectors, so credentials never reach the model"
+      }
+     ]
+    },
+    {
+     "zh": "同一段程序可以在自己电脑上跑，也可以搬到 Browserbase 的云浏览器上跑。",
+     "en": "The same program runs on your computer or on Browserbase's cloud browsers.",
+     "sources": [
+      {
+       "url": "https://github.com/browserbase/stagehand",
+       "quote": "Cookies persist in ./browser-data, so the next run starts already signed in"
+      },
+      {
+       "url": "https://github.com/browserbase/stagehand",
+       "quote": "Point the same script at Browserbase and get 2x faster execution than Playwright cloud equivalent browsers."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "开发包（TypeScript、Python、Go）、命令行、MCP、skill",
+    "en": "SDK (TypeScript, Python, Go), command line, MCP, skill",
+    "sources": [
+     {
+      "url": "https://github.com/browserbase/stagehand",
+      "quote": "One complete browser driver across TypeScript, Python, and Go."
+     },
+     {
+      "url": "https://github.com/browserbase/stagehand",
+      "quote": "Install the `browse` CLI and skill instead of using the SDK directly:"
+     },
+     {
+      "url": "https://docs.stagehand.dev/v4/integrations/cli-agents/overview.md",
+      "quote": "Connect coding agents to a persistent Stagehand browser with the MCP adapter."
+     }
+    ]
+   },
+   "price": {
+    "zh": "Browserbase 的云浏览器每小时 0.12 美元",
+    "en": "Browserbase's cloud browsers cost $0.12 an hour",
+    "sources": [
+     {
+      "url": "https://www.browserbase.com/pricing",
+      "quote": "Sessions cost $0.12 per browser hour."
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "能用 Chrome、Edge、Arc、Brave 这类浏览器",
+    "en": "Works with Chrome, Edge, Arc, Brave and similar browsers",
+    "sources": [
+     {
+      "url": "https://docs.stagehand.dev/v4/first-steps/introduction.md",
+      "quote": "Compatible with all Chromium-based browsers: Chrome, Edge, Arc, Brave, and more."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "MIT",
+    "pushed": "2026-12-24",
+    "read": "2026-12-26",
+    "stars": 26423
+   }
+  }
+ ]
+}

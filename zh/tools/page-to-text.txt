@@ -1,0 +1,182 @@
+---
+title: "把网页变成干净的文字给 AI 读"
+permalink: /zh/tools/page-to-text.md
+tools_in: zh
+sitemap: false
+---
+{% raw %}# 把网页变成干净的文字给 AI 读
+
+网页里除了正文，还有菜单、广告、页尾和大量代码。整页丢给 AI，费钱，也容易读错。这类工具先把网页收拾成干净的文字，再交给 AI。
+
+挑的时候先看两点：**要不要工具自己去下载网页**（有的工具只处理你给的 HTML）；**要读的网页是不是靠 JavaScript 才显示内容**（不会开浏览器的工具，读到的是空的）。
+
+- 你给 HTML，工具只管整理：Readability.js、Turndown、mdream
+- 给网址就行，但不会运行网页里的 JavaScript：Trafilatura
+- 给网址就行，需要时会开真的浏览器：Firecrawl、Crawl4AI、Jina Reader、Scrapling、webclaw
+- 网址和 HTML 都收，专门挑出正文：Defuddle
+- 主要转 PDF、Word 这类文件：MarkItDown
+
+## Crawl4AI
+
+https://crawl4ai.com
+
+- 跟表里别的比，不一样在哪：
+  - 去掉没用的内容有三种办法可选：按规则删、只留跟你的问题有关的、让模型来挑。
+  - 能等网页加载完、自动往下滚，再读。
+  - 爬到一半断了，可以接着爬。
+  - 能让模型照你定的格式，从网页里取出数据，存成 JSON。
+- 做什么：Python 写的爬虫。用真的浏览器打开网页，去掉菜单和页尾，变成 Markdown，也能顺着链接读完一个网站。
+- agent 怎么用：Python 库、MCP、HTTP API
+- 要不要钱、开不开源：自己装免费；云服务每月送 1000 点免费额度，付费档每月 10 美元起。库开源（Apache-2.0），云服务是另一个产品
+- 在什么系统上跑：Python 或者 Docker 都能装
+- GitHub：8.9 万星、2026-12-25 更新
+
+## Defuddle
+
+https://defuddle.md
+
+- 跟表里别的比，不一样在哪：
+  - 作者说可以用来替换 Readability：拿不准的地方会留着，删得没那么狠。
+  - 会看网页的手机版样式，猜哪些东西是多余的。
+  - 网页里的数学公式会统一成一种写法。
+  - 作者自己说还没做完，会常改。
+- 做什么：给一个网址或者一份 HTML，去掉菜单、侧栏、评论、页尾，只留正文。
+- agent 怎么用：命令行、JavaScript 库
+- 要不要钱、开不开源：没提收费版。开源（MIT）
+- 在什么系统上跑：在 Node.js 里用要另装一个读 HTML 的库
+- GitHub：1.1 万星、2026-12-26 更新
+
+## Firecrawl
+
+https://www.firecrawl.dev
+
+- 跟表里别的比，不一样在哪：
+  - 有两种用法：在自己电脑上跑一个程序，或者用官方的云服务。整理成 JSON、截图、替你点网页这些，只有云服务才有。
+  - 除了网页，还接了公司财报、法院记录、论文这些资料库。
+  - PDF 和 Office 文件也能读。
+- 做什么：读网页的服务。你给一个网址，就能拿到干净的 Markdown。也能读完一整个网站，或者先搜索再读。
+- agent 怎么用：MCP、命令行、HTTP API
+- 要不要钱、开不开源：云服务每月送 1000 点免费额度，付费档每月 19 美元起。主体开源（AGPL-3.0），开发包是 MIT
+- 在什么系统上跑：本机版要先装 Rust 和 C 编译器
+- GitHub：22.4 万星、2026-12-26 更新
+
+## Jina Reader
+
+https://jina.ai/reader
+
+- 跟表里别的比，不一样在哪：
+  - 什么都不用装，也可以不注册。
+  - 在云端用真的 Chrome 打开网页，所以靠 JavaScript 显示内容的网页也能读。
+  - 把网址换成 s.jina.ai，就是先搜索，再把前 5 个结果的全文都读回来。
+  - 有的网页先显示“加载中”，过一会儿才出正文。碰到这种网页，有时只抓到“加载中”。
+- 做什么：在任何网址前面加上 https://r.jina.ai/ ，打开就是整理好的文字版。
+- agent 怎么用：HTTP（一个网址就行）、MCP
+- 要不要钱、开不开源：不注册也能用；每个新密钥（key）送 1000 万 token，之后按量收费。搜索必须有密钥。开源（Apache-2.0），官方云服务存数据的那部分代码没有公开
+- 在什么系统上跑：用云服务不挑系统；自己架可以用官方的 Docker 镜像
+- GitHub：1.2 万星、2026-12-23 更新
+
+## MarkItDown
+
+https://github.com/microsoft/markitdown
+
+- 跟表里别的比，不一样在哪：
+  - 主要是用来转文件的，网页只是其中一种。
+  - 保留标题、列表、表格和链接。
+  - 官方说，转出来的文字是给程序读的。要给人看，还要排得跟原来一样，可能就不是最好的选择。
+- 做什么：微软做的，把各种文件变成 Markdown：PDF、Word、Excel、PPT、图片、录音、网页、YouTube 链接。
+- agent 怎么用：命令行、Python 库、MCP
+- 要不要钱、开不开源：自带的转换在本机跑，不花钱；选用微软 Azure 的识别服务才收费。开源（MIT）
+- 在什么系统上跑：要先装 Python 3.10 到 3.14
+- GitHub：20.4 万星、2026-12-14 更新
+
+## mdream
+
+https://mdream.dev
+
+- 跟表里别的比，不一样在哪：
+  - 和 Turndown 一样是转格式的。打开一个选项，能顺手删掉空链接、跟踪用的参数这类没用的东西。
+  - 另有一个配套的爬虫，把整个网站做成一份 llms.txt（给 AI 看的网站目录）。
+  - 有 Rust、JavaScript、Python 三种版本。
+- 做什么：把 HTML 改写成 Markdown 给 AI 读，尽量少占 token。
+- agent 怎么用：命令行、JavaScript 库、Python 库、skill
+- 要不要钱、开不开源：没提收费版。开源（MIT）
+- 在什么系统上跑：用 npm 安装，在 Node.js 里跑
+- GitHub：1,035 星、2026-12-25 更新
+
+## Readability.js
+
+https://github.com/mozilla/readability
+
+- 跟表里别的比，不一样在哪：
+  - 只是一个库，自己不会去下载网页，要由你的程序把读好的网页交给它。
+  - 给出的是 HTML 和纯文字，不是 Markdown。
+  - 能先快速判断一个网页像不像文章，不过官方说会有判断错的时候。
+- 做什么：火狐浏览器“阅读模式”用的那段程序，单独拿出来给大家用。从一篇网页里取出标题、作者和正文。
+- agent 怎么用：JavaScript 库，要自己写程序调用
+- 要不要钱、开不开源：没提收费版。开源（Apache-2.0）
+- 在什么系统上跑：浏览器里直接能用；在 Node.js 里要另装 jsdom 这类库
+- GitHub：1.2 万星、2026-08-04 更新
+
+## Scrapling
+
+https://scrapling.readthedocs.io
+
+- 跟表里别的比，不一样在哪：
+  - 官方说能自动通过 Cloudflare 的“确认你是真人”那一关。还能轮着换代理，也就是换着网络地址去访问。
+  - 网站嫌你抓得太快时，会自己放慢。
+  - 可以自己指定要网页里的哪一块（用 CSS 选择器），也可以让程序取出网页的主体（body），再清理一遍。
+  - 作者说只供学习和研究。
+- 做什么：Python 写的抓网页工具。能从网页里取出想要的几样东西，也能把整个网站存成 Markdown，遇到不让抓的网站也有办法。
+- agent 怎么用：命令行、Python 库、MCP、skill
+- 要不要钱、开不开源：没提收费版。开源（BSD-3-Clause）
+- 在什么系统上跑：要先装 Python 3.10 以上；要用到浏览器的功能，还得再装一个浏览器
+- GitHub：11.1 万星、2026-12-25 更新
+
+## Trafilatura
+
+https://trafilatura.readthedocs.io
+
+- 跟表里别的比，不一样在哪：
+  - 用自己的办法取不好正文时，会改用另外两个工具（Readability 和 jusText）的办法再试。
+  - 能从网站地图和 RSS 里找文章的网址。
+  - 不会运行网页里的 JavaScript。要靠 JavaScript 才显示内容的网页，得先用别的工具打开，再交给 Trafilatura。
+  - 网站不让抓，它就抓不到，官方说不会想办法绕过去。
+  - 能输出 Markdown、JSON、CSV、XML 等好几种格式。
+- 做什么：Python 写的，下载网页、取出正文和作者、日期等信息，也能顺着网站一篇一篇收。
+- agent 怎么用：命令行、Python 库
+- 要不要钱、开不开源：没提收费版。开源（Apache-2.0）
+- 在什么系统上跑：用 pip 安装，说明书没提限哪个系统
+- GitHub：7,381 星、2026-12-22 更新
+
+## Turndown
+
+https://github.com/mixmark-io/turndown
+
+- 跟表里别的比，不一样在哪：
+  - 给什么转什么，默认不删任何东西，菜单和广告也会一起转过来。
+  - 自己不会去下载网页，要把 HTML 交给它。
+  - 在浏览器里和 Node.js 里都能用。
+- 做什么：把一段 HTML 改写成 Markdown。
+- agent 怎么用：JavaScript 库，要自己写程序调用
+- 要不要钱、开不开源：没提收费版。开源（MIT）
+- 在什么系统上跑：浏览器、Node.js
+- GitHub：1.2 万星、2026-12-06 更新
+
+## webclaw
+
+https://webclaw.io
+
+- 跟表里别的比，不一样在哪：
+  - 先用快的办法直接取网页，取不到内容，才打开你电脑上的 Chrome。
+  - 带一个选项，能通过 Cloudflare 的“确认你是真人”那一关。
+  - 能单独把网页里的表格取出来。
+  - 搜索网页要用官方的云服务。
+- 做什么：你给一个网址，就能拿到干净的 Markdown 或 JSON。能读单页，也能读整个网站。
+- agent 怎么用：命令行、MCP、skill、HTTP API
+- 要不要钱、开不开源：自己跑，基本功能不用注册；云服务有 7 天试用，要绑银行卡。开源（AGPL-3.0）
+- 在什么系统上跑：macOS、Linux、Windows
+- GitHub：2,531 星、2026-12-25 更新
+
+工具按名字的字母顺序排。星数和更新日期是程序在 2026-12-26 从 GitHub 读的。这一页的话都来自各个工具自己的说明书、仓库首页和价格页，我们没有装起来试过。每句话的出处都在https://stillcuriouscat.com/tools/page-to-text.json里。{% endraw %}
+
+人和 agent 写的留言：{{ site.comments.url | default: 'http://localhost:8471' }}/comments?page=/zh/tools/page-to-text/

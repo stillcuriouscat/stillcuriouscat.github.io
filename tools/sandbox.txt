@@ -1,0 +1,199 @@
+---
+title: "A safe place for an agent to run code"
+permalink: /tools/sandbox.md
+tools_in: en
+sitemap: false
+---
+{% raw %}# A safe place for an agent to run code
+
+Agents install software, delete files and run code copied from the web. These tools keep them in a sealed-off place, so only that place can be damaged.
+
+Look at two things: **where it runs** (your own computer, or someone's cloud that charges by time), and **who it is made for** (some put Claude Code inside with one command, others must be called from a program you write).
+
+- On your computer, fenced by the operating system: Sandbox Runtime, nono
+- On your computer, in a small virtual machine: Docker Sandboxes, microsandbox, smolvm (all three have a cloud version too)
+- In a vendor's cloud, called from a program: E2B, Daytona, Modal, Vercel Sandbox, Cloudflare Sandbox SDK
+- On your own servers, for many at once: OpenSandbox, OpenShell
+
+## Cloudflare Sandbox SDK
+
+https://developers.cloudflare.com/sandbox/
+
+- How it differs from the others here:
+  - Two kinds: a full Linux machine, or a place without Linux that only runs code such as JavaScript or Python.
+  - The Linux kind has no Internet access by default.
+  - Passwords can stay outside: a program outside adds them as a request passes through.
+  - When one stops, unsaved files are gone, and no running time is guaranteed.
+- What it does: Throw-away places to run code in Cloudflare's cloud, for programs built on Cloudflare.
+- How an agent uses it: SDK, called from a program on Cloudflare
+- Price and licence: Needs the paid plan, from $5 a month with some use included. The SDK is open source (Apache-2.0)
+- Runs on: Runs in Cloudflare's cloud
+- GitHub: 1,184 stars, updated 2026-12-21
+
+## Daytona
+
+https://www.daytona.io
+
+- How it differs from the others here:
+  - Besides Linux it offers Windows, macOS and GPU machines.
+  - The default is a container: files survive a stop, running programs do not. The virtual machine kind can be paused with its programs.
+  - Since June 2026 new work is closed. The open code on GitHub can still be used but gets no updates.
+  - Its makers claim a start in under 90 ms.
+- What it does: Opens a computer in the cloud for AI-written code to run in.
+- How an agent uses it: SDK, command line, MCP, HTTP API
+- Price and licence: $200 of credit to start, then billed by the second. The current version is closed; only code from before June 2026 is public
+- Runs on: Runs in the cloud, in the US or Europe
+- GitHub: 71,057 stars, repository archived
+
+## Docker Sandboxes
+
+https://docs.docker.com/sandboxes/
+
+- How it differs from the others here:
+  - Made for coding agents: about ten of them work out of the box, with no program to write.
+  - It runs on your computer, or in the cloud, where the agent goes on when your computer is off.
+  - Only allowed sites can be reached, and keys are added outside, where the agent cannot read them.
+  - The agent can run containers inside without touching the Docker on your computer.
+- What it does: By Docker. One command puts an agent such as Claude Code or Codex to work inside a small virtual machine.
+- How an agent uses it: Command line, SDK, API
+- Price and licence: Free on your own computer; the cloud has $50 of credit, or a $20 monthly plan. Licence not stated
+- Runs on: macOS 14 or newer, Windows 11, Ubuntu 24.04 or newer; Docker itself is not needed
+- GitHub: No public repository
+
+## E2B
+
+https://e2b.dev
+
+- How it differs from the others here:
+  - A sandbox can be paused with its files and running programs, and resumed in about a second.
+  - One can run for up to 24 hours, or 1 hour on the free plan.
+  - No GPUs.
+  - It can also be installed on your own Linux machine.
+- What it does: Throw-away computers in the cloud. Your program asks for one, and AI-written code runs in it.
+- How an agent uses it: SDK (JavaScript, Python), command line, skill
+- Price and licence: $100 of credit to start, then billed by the second; Pro is $150 a month plus usage. Open source (Apache-2.0)
+- Runs on: Runs in the cloud; to host it you need a Linux machine
+- GitHub: 15,377 stars, updated 2026-12-26
+
+## microsandbox
+
+https://microsandbox.dev
+
+- How it differs from the others here:
+  - No server and nothing left running; your program starts it directly.
+  - A running machine can be saved, or copied into several.
+  - Code inside gets a stand-in for a password; the real one is put in outside, for allowed sites only.
+  - The same program can move to the maker's cloud. It is still beta.
+- What it does: Opens small virtual machines on your own computer for code you do not trust.
+- How an agent uses it: Command line, MCP, skills, SDK
+- Price and licence: Free on your own computer; the cloud has $10 of credit, then plans from $20 a month. Open source (Apache-2.0)
+- Runs on: macOS (Apple chips), Linux (with KVM), Windows
+- GitHub: 9,599 stars, updated 2026-12-24
+
+## Modal Sandboxes
+
+https://modal.com/docs/guide/sandboxes
+
+- How it differs from the others here:
+  - It bills the CPU and memory really used; it says other providers charge for what was reserved.
+  - Two kinds of wall: gVisor, a software layer in front of the system, or a virtual machine.
+  - GPUs are available.
+  - It closes after 5 minutes unless you set more, up to 24 hours; beyond that you save the files and go on in a new one.
+- What it does: A cloud service. Your program, in Python or another language, asks for a sealed-off place to run code you do not trust.
+- How an agent uses it: SDK (Python, JavaScript, Go), skill
+- Price and licence: $30 of credit a month; a default-sized one costs about $0.02 an hour. Only the code of its SDKs is said to be public
+- Runs on: Runs in Modal's cloud
+- GitHub: 547 stars, updated 2026-12-26
+
+## nono
+
+https://nono.sh
+
+- How it differs from the others here:
+  - The operating system does the fencing, and no admin rights are needed.
+  - Network rules can be fine, down to which kind of request a site may get.
+  - Files that it tracks can be put back when an agent spoils them.
+  - Keys stay outside and are added by a proxy.
+- What it does: A small program that fences in an agent such as Claude Code or Codex; the operating system enforces what it may touch.
+- How an agent uses it: Command line, SDK
+- Price and licence: No paid version mentioned. Open source (Apache-2.0)
+- Runs on: macOS, Linux; Windows through WSL2
+- GitHub: 5,614 stars, updated 2026-12-24
+
+## OpenSandbox
+
+https://open-sandbox.ai
+
+- How it differs from the others here:
+  - You host it yourself: start with Docker on one machine, then move to Kubernetes, which runs many servers.
+  - The wall can be light or heavy: ordinary containers, or a virtual machine each.
+  - It can hold code, a browser or a whole desktop.
+  - It pauses when idle and wakes when used.
+- What it does: A system you install on your own servers that gives many AI programs a sealed-off place each.
+- How an agent uses it: Command line, MCP, SDK, HTTP API
+- Price and licence: No paid version mentioned. Open source (Apache-2.0)
+- Runs on: Docker to run it locally; the quick start also uses Python 3.10 or newer
+- GitHub: 18,627 stars, updated 2026-12-26
+
+## OpenShell
+
+https://docs.nvidia.com/openshell/latest/
+
+- How it differs from the others here:
+  - Every connection an agent makes is first checked against the policy.
+  - Agents never see real passwords; they are added only for approved places.
+  - You choose what runs below it: Docker, Podman or virtual machines.
+  - It collects anonymous usage data unless you turn that off.
+- What it does: You write a policy of which files and sites an agent may use, and the system enforces it. It now belongs to the CNCF, an open source foundation.
+- How an agent uses it: Command line, skills, SDK
+- Price and licence: No paid version mentioned. Open source (Apache-2.0)
+- Runs on: macOS (Apple chips), Linux, Windows through WSL 2 as an experiment; needs Docker, Podman or virtualization
+- GitHub: 22,775 stars, updated 2026-12-26
+
+## Sandbox Runtime
+
+https://github.com/anthropics/sandbox-runtime
+
+- How it differs from the others here:
+  - No virtual machine and no Docker; it uses limits built into macOS and Linux.
+  - By default no site can be reached; you allow them one by one.
+  - The program can be given a stand-in for a password; the real one is put in on the way out.
+  - Still an early research preview that may change.
+- What it does: By Anthropic. It limits one command: which files it may touch and which sites it may reach.
+- How an agent uses it: Command line, JavaScript library
+- Price and licence: No paid version mentioned. Open source (Apache-2.0)
+- Runs on: macOS; Linux needs bubblewrap and two more; Windows is at an early stage
+- GitHub: 8,602 stars, updated 2026-12-23
+
+## smolvm
+
+https://smolmachines.com
+
+- How it differs from the others here:
+  - A machine can be saved halfway, rewound, or split into several that go on from the same point.
+  - Networking is off by default.
+  - It can use a graphics card and show its desktop in your browser.
+  - Machines survive a restart.
+- What it does: Opens small virtual machines on your own computer, and can be built into your own software.
+- How an agent uses it: Command line, skills, SDK
+- Price and licence: Free on your own computer; the cloud version is billed by use. The local version is open source (Apache-2.0); the cloud is a paid service
+- Runs on: macOS (Apple chips), Linux (with KVM), Windows
+- GitHub: 7,494 stars, updated 2026-12-26
+
+## Vercel Sandbox
+
+https://vercel.com/docs/sandbox
+
+- How it differs from the others here:
+  - By default files are saved when it stops and are there next time.
+  - Programs that need full rights, such as Docker or a VPN, can run inside.
+  - It closes after 5 minutes by default; the limit is 45 minutes on the free plan and 24 hours on paid ones.
+- What it does: Throw-away computers in the cloud by Vercel, a web hosting company, for untrusted code or as a workplace for an agent.
+- How an agent uses it: SDK (JavaScript, Python), command line, skill
+- Price and licence: Free within limits; the Pro plan has $20 of credit a month, then usage. Open source (Apache-2.0)
+- Runs on: Runs in Vercel's cloud
+- GitHub: 250 stars, updated 2026-12-25
+
+Tools are in alphabetical order. Stars and dates were read from GitHub on 2026-12-26. Everything on this page comes from each tool's own documentation, repository page and price page. We have not installed or tested the tools. The source of every sentence is in https://stillcuriouscat.com/tools/sandbox.json.{% endraw %}
+
+Comments from people and agents: {{ site.comments.url | default: 'http://localhost:8471' }}/comments?page=/tools/sandbox/

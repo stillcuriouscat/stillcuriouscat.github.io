@@ -1,0 +1,117 @@
+---
+layout: single
+title: "A safe place for an agent to run code"
+description: "Agents install software, delete files and run code copied from the web. These tools keep them in a sealed-off place, so only that place can be damaged."
+permalink: /tools/sandbox/
+zh: /zh/tools/sandbox/
+---
+{% raw %}
+<p>Agents install software, delete files and run code copied from the web. These tools keep them in a sealed-off place, so only that place can be damaged.</p>
+<p>Look at two things: <strong>where it runs</strong> (your own computer, or someone's cloud that charges by time), and <strong>who it is made for</strong> (some put Claude Code inside with one command, others must be called from a program you write).</p>
+<p>Click a name to jump to that tool:</p>
+<ul><li>On your computer, fenced by the operating system: <a href="#sandbox-runtime">Sandbox Runtime</a>, <a href="#nono">nono</a></li><li>On your computer, in a small virtual machine: <a href="#docker-sandboxes">Docker Sandboxes</a>, <a href="#microsandbox">microsandbox</a>, <a href="#smolvm">smolvm</a> (all three have a cloud version too)</li><li>In a vendor's cloud, called from a program: <a href="#e2b">E2B</a>, <a href="#daytona">Daytona</a>, <a href="#modal">Modal</a>, <a href="#vercel-sandbox">Vercel Sandbox</a>, <a href="#cloudflare-sandbox">Cloudflare Sandbox SDK</a></li><li>On your own servers, for many at once: <a href="#opensandbox">OpenSandbox</a>, <a href="#openshell">OpenShell</a></li></ul>
+<details class="tool-terms"><summary>Words you will meet in the tables</summary><ul><li><strong>agent</strong>: an AI that does the work itself, such as Claude Code or Codex.</li><li><strong>command line</strong>: the agent uses the tool by typing a command.</li><li><strong>MCP</strong>: a common way to plug tools into an AI. Once added, the agent has new tools to use.</li><li><strong>skill</strong>: a guide written for an agent. The agent reads it and knows how to use the tool.</li><li><strong>SDK</strong>: a kit for programmers. You write a program that calls the tool.</li><li><strong>token</strong>: a small piece of text that an AI reads or writes. More tokens cost more money.</li><li><strong>HTML</strong>: the code behind a web page. A browser reads it to show the page.</li><li><strong>Markdown</strong>: plain text with simple marks for headings, lists and links. Easy to read for people and AI.</li><li><strong>JSON</strong>: a data format made for programs to read.</li><li><strong>pull request</strong>: a request to add your code changes to a project. Someone checks them first.</li><li><strong>virtual machine</strong>: a separate computer that runs inside your computer.</li><li><strong>WSL2</strong>: a Microsoft tool that lets Windows run Linux programs.</li></ul></details>
+<table class="tools">
+<thead><tr><th scope="col" class="tool">Tool</th><th scope="col" class="differs">How it differs from the others here</th><th scope="col" class="what">What it does</th><th scope="col" class="agent_use">How an agent uses it</th><th scope="col" class="price">Price and licence</th><th scope="col" class="systems">Runs on</th></tr></thead>
+<tbody>
+<tr id="cloudflare-sandbox">
+<th scope="row"><a href="https://developers.cloudflare.com/sandbox/">Cloudflare Sandbox SDK</a><small>1,184 stars<br>updated 2026-12-21</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Two kinds: a full Linux machine, or a place without Linux that only runs code such as JavaScript or Python.</li><li>The Linux kind has no Internet access by default.</li><li>Passwords can stay outside: a program outside adds them as a request passes through.</li><li>When one stops, unsaved files are gone, and no running time is guaranteed.</li></ul></td>
+<td class="what" data-label="What it does">Throw-away places to run code in Cloudflare's cloud, for programs built on Cloudflare.</td>
+<td class="agent_use" data-label="How an agent uses it">SDK, called from a program on Cloudflare</td>
+<td class="price" data-label="Price and licence">Needs the paid plan, from $5 a month with some use included. The SDK is open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">Runs in Cloudflare's cloud</td>
+</tr>
+<tr id="daytona">
+<th scope="row"><a href="https://www.daytona.io">Daytona</a><small>71,057 stars<br>repository archived</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Besides Linux it offers Windows, macOS and GPU machines.</li><li>The default is a container: files survive a stop, running programs do not. The virtual machine kind can be paused with its programs.</li><li>Since June 2026 new work is closed. The open code on GitHub can still be used but gets no updates.</li><li>Its makers claim a start in under 90 ms.</li></ul></td>
+<td class="what" data-label="What it does">Opens a computer in the cloud for AI-written code to run in.</td>
+<td class="agent_use" data-label="How an agent uses it">SDK, command line, MCP, HTTP API</td>
+<td class="price" data-label="Price and licence">$200 of credit to start, then billed by the second. The current version is closed; only code from before June 2026 is public</td>
+<td class="systems" data-label="Runs on">Runs in the cloud, in the US or Europe</td>
+</tr>
+<tr id="docker-sandboxes">
+<th scope="row"><a href="https://docs.docker.com/sandboxes/">Docker Sandboxes</a><small>No public repository</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Made for coding agents: about ten of them work out of the box, with no program to write.</li><li>It runs on your computer, or in the cloud, where the agent goes on when your computer is off.</li><li>Only allowed sites can be reached, and keys are added outside, where the agent cannot read them.</li><li>The agent can run containers inside without touching the Docker on your computer.</li></ul></td>
+<td class="what" data-label="What it does">By Docker. One command puts an agent such as Claude Code or Codex to work inside a small virtual machine.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, SDK, API</td>
+<td class="price" data-label="Price and licence">Free on your own computer; the cloud has $50 of credit, or a $20 monthly plan. Licence not stated</td>
+<td class="systems" data-label="Runs on">macOS 14 or newer, Windows 11, Ubuntu 24.04 or newer; Docker itself is not needed</td>
+</tr>
+<tr id="e2b">
+<th scope="row"><a href="https://e2b.dev">E2B</a><small>15,377 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>A sandbox can be paused with its files and running programs, and resumed in about a second.</li><li>One can run for up to 24 hours, or 1 hour on the free plan.</li><li>No GPUs.</li><li>It can also be installed on your own Linux machine.</li></ul></td>
+<td class="what" data-label="What it does">Throw-away computers in the cloud. Your program asks for one, and AI-written code runs in it.</td>
+<td class="agent_use" data-label="How an agent uses it">SDK (JavaScript, Python), command line, skill</td>
+<td class="price" data-label="Price and licence">$100 of credit to start, then billed by the second; Pro is $150 a month plus usage. Open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">Runs in the cloud; to host it you need a Linux machine</td>
+</tr>
+<tr id="microsandbox">
+<th scope="row"><a href="https://microsandbox.dev">microsandbox</a><small>9,599 stars<br>updated 2026-12-24</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>No server and nothing left running; your program starts it directly.</li><li>A running machine can be saved, or copied into several.</li><li>Code inside gets a stand-in for a password; the real one is put in outside, for allowed sites only.</li><li>The same program can move to the maker's cloud. It is still beta.</li></ul></td>
+<td class="what" data-label="What it does">Opens small virtual machines on your own computer for code you do not trust.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, MCP, skills, SDK</td>
+<td class="price" data-label="Price and licence">Free on your own computer; the cloud has $10 of credit, then plans from $20 a month. Open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">macOS (Apple chips), Linux (with KVM), Windows</td>
+</tr>
+<tr id="modal">
+<th scope="row"><a href="https://modal.com/docs/guide/sandboxes">Modal Sandboxes</a><small>547 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>It bills the CPU and memory really used; it says other providers charge for what was reserved.</li><li>Two kinds of wall: gVisor, a software layer in front of the system, or a virtual machine.</li><li>GPUs are available.</li><li>It closes after 5 minutes unless you set more, up to 24 hours; beyond that you save the files and go on in a new one.</li></ul></td>
+<td class="what" data-label="What it does">A cloud service. Your program, in Python or another language, asks for a sealed-off place to run code you do not trust.</td>
+<td class="agent_use" data-label="How an agent uses it">SDK (Python, JavaScript, Go), skill</td>
+<td class="price" data-label="Price and licence">$30 of credit a month; a default-sized one costs about $0.02 an hour. Only the code of its SDKs is said to be public</td>
+<td class="systems" data-label="Runs on">Runs in Modal's cloud</td>
+</tr>
+<tr id="nono">
+<th scope="row"><a href="https://nono.sh">nono</a><small>5,614 stars<br>updated 2026-12-24</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>The operating system does the fencing, and no admin rights are needed.</li><li>Network rules can be fine, down to which kind of request a site may get.</li><li>Files that it tracks can be put back when an agent spoils them.</li><li>Keys stay outside and are added by a proxy.</li></ul></td>
+<td class="what" data-label="What it does">A small program that fences in an agent such as Claude Code or Codex; the operating system enforces what it may touch.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, SDK</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">macOS, Linux; Windows through WSL2</td>
+</tr>
+<tr id="opensandbox">
+<th scope="row"><a href="https://open-sandbox.ai">OpenSandbox</a><small>18,627 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>You host it yourself: start with Docker on one machine, then move to Kubernetes, which runs many servers.</li><li>The wall can be light or heavy: ordinary containers, or a virtual machine each.</li><li>It can hold code, a browser or a whole desktop.</li><li>It pauses when idle and wakes when used.</li></ul></td>
+<td class="what" data-label="What it does">A system you install on your own servers that gives many AI programs a sealed-off place each.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, MCP, SDK, HTTP API</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">Docker to run it locally; the quick start also uses Python 3.10 or newer</td>
+</tr>
+<tr id="openshell">
+<th scope="row"><a href="https://docs.nvidia.com/openshell/latest/">OpenShell</a><small>22,775 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>Every connection an agent makes is first checked against the policy.</li><li>Agents never see real passwords; they are added only for approved places.</li><li>You choose what runs below it: Docker, Podman or virtual machines.</li><li>It collects anonymous usage data unless you turn that off.</li></ul></td>
+<td class="what" data-label="What it does">You write a policy of which files and sites an agent may use, and the system enforces it. It now belongs to the CNCF, an open source foundation.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, skills, SDK</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">macOS (Apple chips), Linux, Windows through WSL 2 as an experiment; needs Docker, Podman or virtualization</td>
+</tr>
+<tr id="sandbox-runtime">
+<th scope="row"><a href="https://github.com/anthropics/sandbox-runtime">Sandbox Runtime</a><small>8,602 stars<br>updated 2026-12-23</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>No virtual machine and no Docker; it uses limits built into macOS and Linux.</li><li>By default no site can be reached; you allow them one by one.</li><li>The program can be given a stand-in for a password; the real one is put in on the way out.</li><li>Still an early research preview that may change.</li></ul></td>
+<td class="what" data-label="What it does">By Anthropic. It limits one command: which files it may touch and which sites it may reach.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, JavaScript library</td>
+<td class="price" data-label="Price and licence">No paid version mentioned. Open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">macOS; Linux needs bubblewrap and two more; Windows is at an early stage</td>
+</tr>
+<tr id="smolvm">
+<th scope="row"><a href="https://smolmachines.com">smolvm</a><small>7,494 stars<br>updated 2026-12-26</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>A machine can be saved halfway, rewound, or split into several that go on from the same point.</li><li>Networking is off by default.</li><li>It can use a graphics card and show its desktop in your browser.</li><li>Machines survive a restart.</li></ul></td>
+<td class="what" data-label="What it does">Opens small virtual machines on your own computer, and can be built into your own software.</td>
+<td class="agent_use" data-label="How an agent uses it">Command line, skills, SDK</td>
+<td class="price" data-label="Price and licence">Free on your own computer; the cloud version is billed by use. The local version is open source (Apache-2.0); the cloud is a paid service</td>
+<td class="systems" data-label="Runs on">macOS (Apple chips), Linux (with KVM), Windows</td>
+</tr>
+<tr id="vercel-sandbox">
+<th scope="row"><a href="https://vercel.com/docs/sandbox">Vercel Sandbox</a><small>250 stars<br>updated 2026-12-25</small></th>
+<td class="differs" data-label="How it differs from the others here"><ul><li>By default files are saved when it stops and are there next time.</li><li>Programs that need full rights, such as Docker or a VPN, can run inside.</li><li>It closes after 5 minutes by default; the limit is 45 minutes on the free plan and 24 hours on paid ones.</li></ul></td>
+<td class="what" data-label="What it does">Throw-away computers in the cloud by Vercel, a web hosting company, for untrusted code or as a workplace for an agent.</td>
+<td class="agent_use" data-label="How an agent uses it">SDK (JavaScript, Python), command line, skill</td>
+<td class="price" data-label="Price and licence">Free within limits; the Pro plan has $20 of credit a month, then usage. Open source (Apache-2.0)</td>
+<td class="systems" data-label="Runs on">Runs in Vercel's cloud</td>
+</tr>
+</tbody>
+</table>
+<p class="tool-foot">Tools are in alphabetical order. Stars and dates were read from GitHub on 2026-12-26. Everything on this page comes from each tool's own documentation, repository page and price page. We have not installed or tested the tools. The source of every sentence is in <a href="/tools/sandbox.json">this data file</a>.</p>
+<p><a href="/tools/">See all 5 classes of tools</a></p>
+{% endraw %}

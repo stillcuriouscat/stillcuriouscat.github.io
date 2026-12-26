@@ -1,0 +1,1615 @@
+{
+ "title": {
+  "zh": "把 agent 关在安全的地方跑代码",
+  "en": "A safe place for an agent to run code"
+ },
+ "intro": {
+  "zh": "agent 会自己装软件、删文件、跑从网上抄来的代码。这类工具把 agent 关在一个隔开的地方，弄坏了，也只坏里面的东西。\n\n挑的时候先看两点：**在哪里跑**（你自己的电脑，还是别人的云；用云要按时间付钱）；**是给谁用的**（有的一条命令就能把 Claude Code 关进去，有的要你写程序来调用）。",
+  "en": "Agents install software, delete files and run code copied from the web. These tools keep them in a sealed-off place, so only that place can be damaged.\n\nLook at two things: **where it runs** (your own computer, or someone's cloud that charges by time), and **who it is made for** (some put Claude Code inside with one command, others must be called from a program you write)."
+ },
+ "groups": [
+  {
+   "zh": "在自己电脑上，靠系统规则拦：Sandbox Runtime、nono",
+   "en": "On your computer, fenced by the operating system: Sandbox Runtime, nono"
+  },
+  {
+   "zh": "在自己电脑上，开一台小虚拟机：Docker Sandboxes、microsandbox、smolvm（这三个也都有云上的版本）",
+   "en": "On your computer, in a small virtual machine: Docker Sandboxes, microsandbox, smolvm (all three have a cloud version too)"
+  },
+  {
+   "zh": "在厂家的云上，要写程序调用：E2B、Daytona、Modal、Vercel Sandbox、Cloudflare Sandbox SDK",
+   "en": "In a vendor's cloud, called from a program: E2B, Daytona, Modal, Vercel Sandbox, Cloudflare Sandbox SDK"
+  },
+  {
+   "zh": "架在自己的服务器上，一次管很多个隔开的环境：OpenSandbox、OpenShell",
+   "en": "On your own servers, for many at once: OpenSandbox, OpenShell"
+  }
+ ],
+ "read_from_github": "2026-12-26",
+ "tools": [
+  {
+   "name": "Cloudflare Sandbox SDK",
+   "category": "sandbox",
+   "url": "https://developers.cloudflare.com/sandbox/",
+   "repo": "cloudflare/sandbox-sdk",
+   "pages": [
+    "https://github.com/cloudflare/sandbox-sdk",
+    "https://developers.cloudflare.com/sandbox/index.md",
+    "https://developers.cloudflare.com/sandbox/concepts/security/index.md",
+    "https://developers.cloudflare.com/containers/platform/pricing/index.md",
+    "https://developers.cloudflare.com/sandbox/concepts/index.md",
+    "https://developers.cloudflare.com/sandbox/concepts/lifetime/index.md"
+   ],
+   "what": {
+    "zh": "Cloudflare 云上的一次性环境，给在 Cloudflare 上写程序的人用。",
+    "en": "Throw-away places to run code in Cloudflare's cloud, for programs built on Cloudflare.",
+    "sources": [
+     {
+      "url": "https://github.com/cloudflare/sandbox-sdk",
+      "quote": "Run untrusted or generated code in a Linux sandbox that belongs to one user, task, or session."
+     },
+     {
+      "url": "https://developers.cloudflare.com/sandbox/concepts/index.md",
+      "quote": "Cloudflare runs it in one of two environments: a Container, which runs a Linux image, or a Dynamic Worker, which runs JavaScript against methods that your Worker provides."
+     },
+     {
+      "url": "https://github.com/cloudflare/sandbox-sdk",
+      "quote": "The Durable Object starts the instance and runs commands with the Container API on `this.ctx.container`."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "有两种可选：一台完整的 Linux，或者不带 Linux、只跑 JavaScript 和 Python 这类代码的环境。",
+     "en": "Two kinds: a full Linux machine, or a place without Linux that only runs code such as JavaScript or Python.",
+     "sources": [
+      {
+       "url": "https://developers.cloudflare.com/sandbox/concepts/index.md",
+       "quote": "Cloudflare runs it in one of two environments: a Container, which runs a Linux image, or a Dynamic Worker, which runs JavaScript against methods that your Worker provides."
+      },
+      {
+       "url": "https://github.com/cloudflare/sandbox-sdk",
+       "quote": "To run JavaScript or Python without a Linux environment, use Dynamic Workers instead."
+      },
+      {
+       "url": "https://developers.cloudflare.com/sandbox/index.md",
+       "quote": "The untrusted code can be JavaScript, Python, or WebAssembly."
+      }
+     ]
+    },
+    {
+     "zh": "Linux 那种默认不能上网。",
+     "en": "The Linux kind has no Internet access by default.",
+     "sources": [
+      {
+       "url": "https://developers.cloudflare.com/sandbox/concepts/security/index.md",
+       "quote": "A Container starts with `enableInternet: false` by default, so it cannot reach the Internet."
+      }
+     ]
+    },
+    {
+     "zh": "密码可以不放进去。里面发出的请求经过外面的程序时，由外面的程序加上密码。",
+     "en": "Passwords can stay outside: a program outside adds them as a request passes through.",
+     "sources": [
+      {
+       "url": "https://developers.cloudflare.com/sandbox/concepts/security/index.md",
+       "quote": "Credentials are safer outside the sandbox. A Container can send its request without the credential, and an outbound handler in your Worker adds the credential after the request leaves the sandbox."
+      }
+     ]
+    },
+    {
+     "zh": "停了以后，没存过的文件就没了。官方也不保证一次能跑多久。",
+     "en": "When one stops, unsaved files are gone, and no running time is guaranteed.",
+     "sources": [
+      {
+       "url": "https://developers.cloudflare.com/sandbox/concepts/lifetime/index.md",
+       "quote": "An instance runs only until something stops it, and its processes and the files on its disk end with it."
+      },
+      {
+       "url": "https://developers.cloudflare.com/sandbox/concepts/lifetime/index.md",
+       "quote": "Cloudflare does not guarantee that an instance runs for a set time."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "开发包，要在 Cloudflare 的程序里调用",
+    "en": "SDK, called from a program on Cloudflare",
+    "sources": [
+     {
+      "url": "https://github.com/cloudflare/sandbox-sdk",
+      "quote": "The Durable Object starts the instance and runs commands with the Container API on `this.ctx.container`."
+     }
+    ]
+   },
+   "price": {
+    "zh": "要开付费档，每月 5 美元起，里面含一部分用量",
+    "en": "Needs the paid plan, from $5 a month with some use included",
+    "sources": [
+     {
+      "url": "https://developers.cloudflare.com/sandbox/index.md",
+      "quote": "Available on Workers Paid plan"
+     },
+     {
+      "url": "https://developers.cloudflare.com/containers/platform/pricing/index.md",
+      "quote": "with included monthly usage as part of the $5 USD per month Workers Paid plan"
+     }
+    ]
+   },
+   "licence": {
+    "zh": "开发包开源（Apache-2.0）",
+    "en": "The SDK is open source (Apache-2.0)",
+    "sources": [
+     {
+      "url": "https://github.com/cloudflare/sandbox-sdk",
+      "quote": "Apache License 2.0"
+     }
+    ]
+   },
+   "systems": {
+    "zh": "在 Cloudflare 的云上跑",
+    "en": "Runs in Cloudflare's cloud",
+    "sources": [
+     {
+      "url": "https://developers.cloudflare.com/sandbox/concepts/index.md",
+      "quote": "Cloudflare runs it in one of two environments: a Container, which runs a Linux image, or a Dynamic Worker, which runs JavaScript against methods that your Worker provides."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "NOASSERTION",
+    "pushed": "2026-12-21",
+    "read": "2026-12-26",
+    "stars": 1184
+   }
+  },
+  {
+   "name": "Daytona",
+   "category": "sandbox",
+   "url": "https://www.daytona.io",
+   "repo": "daytonaio/daytona",
+   "pages": [
+    "https://github.com/daytonaio/daytona",
+    "https://www.daytona.io/docs/en/sandboxes.md",
+    "https://www.daytona.io/docs/en/mcp.md",
+    "https://www.daytona.io/pricing"
+   ],
+   "what": {
+    "zh": "在云上临时开一台电脑，给 AI 写的代码跑。",
+    "en": "Opens a computer in the cloud for AI-written code to run in.",
+    "sources": [
+     {
+      "url": "https://github.com/daytonaio/daytona",
+      "quote": "Daytona is a secure and elastic infrastructure runtime for AI-generated code execution and agent workflows."
+     },
+     {
+      "url": "https://www.daytona.io/pricing",
+      "quote": "Daytona lets you spin up sandboxes in milliseconds and shut them down just as fast"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "除了 Linux，还能要 Windows、macOS 的机器，也有带 GPU 的。",
+     "en": "Besides Linux it offers Windows, macOS and GPU machines.",
+     "sources": [
+      {
+       "url": "https://www.daytona.io/docs/en/sandboxes.md",
+       "quote": "Daytona also provides VM sandboxes with a dedicated Linux VM or Windows operating system, GPU sandboxes with **NVIDIA** and **AMD GPU** acceleration for CUDA development"
+      },
+      {
+       "url": "https://www.daytona.io/docs/en/sandboxes.md",
+       "quote": "macOS sandboxes running on dedicated Apple silicon hardware."
+      }
+     ]
+    },
+    {
+     "zh": "默认给的是容器，停下来以后文件还在，正在跑的程序没了。另有虚拟机可选，能暂停，正在跑的程序也留着。",
+     "en": "The default is a container: files survive a stop, running programs do not. The virtual machine kind can be paused with its programs.",
+     "sources": [
+      {
+       "url": "https://www.daytona.io/docs/en/sandboxes.md",
+       "quote": "Sandboxes run as **Linux containers** by default."
+      },
+      {
+       "url": "https://www.daytona.io/docs/en/sandboxes.md",
+       "quote": "Stopping terminates the running container. The filesystem is preserved, but memory state is not."
+      },
+      {
+       "url": "https://www.daytona.io/docs/en/sandboxes.md",
+       "quote": "The VM sandbox is paused with filesystem and memory state preserved."
+      }
+     ]
+    },
+    {
+     "zh": "2026 年 6 月起，新代码不再公开。GitHub 上那份开源的还能用，但没人更新了。",
+     "en": "Since June 2026 new work is closed. The open code on GitHub can still be used but gets no updates.",
+     "sources": [
+      {
+       "url": "https://github.com/daytonaio/daytona",
+       "quote": "This repository will receive no further updates, fixes, or releases."
+      },
+      {
+       "url": "https://github.com/daytonaio/daytona",
+       "quote": "As of June 2026, Daytona's core development has moved to a private codebase."
+      }
+     ]
+    },
+    {
+     "zh": "官方说不到 0.09 秒就能开好一台。",
+     "en": "Its makers claim a start in under 90 ms.",
+     "sources": [
+      {
+       "url": "https://github.com/daytonaio/daytona",
+       "quote": "spinning up in under 90ms from code to execution"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "开发包、命令行、MCP、HTTP API",
+    "en": "SDK, command line, MCP, HTTP API",
+    "sources": [
+     {
+      "url": "https://github.com/daytonaio/daytona",
+      "quote": "Agents and developers interact with sandboxes programmatically using the Daytona SDKs, API, and CLI."
+     },
+     {
+      "url": "https://www.daytona.io/docs/en/mcp.md",
+      "quote": "Daytona Model Context Protocol (MCP) server enables AI agents to interact with Daytona Sandboxes programmatically."
+     }
+    ]
+   },
+   "price": {
+    "zh": "送 200 美元额度，用完按秒收费",
+    "en": "$200 of credit to start, then billed by the second",
+    "sources": [
+     {
+      "url": "https://www.daytona.io/pricing",
+      "quote": "Use what you need, when you need it. $200 in free compute included."
+     },
+     {
+      "url": "https://www.daytona.io/pricing",
+      "quote": "All billing is calculated per second."
+     }
+    ]
+   },
+   "licence": {
+    "zh": "现在的版本不开源，只有 2026 年 6 月以前的旧代码是公开的",
+    "en": "The current version is closed; only code from before June 2026 is public",
+    "sources": [
+     {
+      "url": "https://github.com/daytonaio/daytona",
+      "quote": "As of June 2026, Daytona's core development has moved to a private codebase."
+     },
+     {
+      "url": "https://github.com/daytonaio/daytona",
+      "quote": "It remains public and free to use, fork, and build on under the LICENSE, as is and without support or warranty."
+     }
+    ]
+   },
+   "systems": {
+    "zh": "在云上跑，可以选美国或者欧洲",
+    "en": "Runs in the cloud, in the US or Europe",
+    "sources": [
+     {
+      "url": "https://www.daytona.io/docs/en/sandboxes.md",
+      "quote": "Create a sandbox in a specific region."
+     },
+     {
+      "url": "https://www.daytona.io/docs/en/sandboxes.md",
+      "quote": "Europe | eu"
+     },
+     {
+      "url": "https://www.daytona.io/docs/en/sandboxes.md",
+      "quote": "United States | us"
+     }
+    ]
+   },
+   "github": {
+    "archived": true,
+    "license": null,
+    "pushed": "2026-07-24",
+    "read": "2026-12-26",
+    "stars": 71057
+   }
+  },
+  {
+   "name": "Docker Sandboxes",
+   "category": "sandbox",
+   "url": "https://docs.docker.com/sandboxes/",
+   "repo": null,
+   "pages": [
+    "https://docs.docker.com/sandboxes/",
+    "https://docs.docker.com/reference/cli/sbx/",
+    "https://docs.docker.com/sandboxes/local-and-cloud/",
+    "https://docs.docker.com/sandboxes/security/",
+    "https://docs.docker.com/sandboxes/credentials/",
+    "https://docs.docker.com/sandboxes/network-access/",
+    "https://docs.docker.com/sandboxes/lifecycle/",
+    "https://docs.docker.com/sandboxes/workspaces/",
+    "https://docs.docker.com/sandboxes-cli/",
+    "https://www.docker.com/pricing/",
+    "https://docs.docker.com/sandboxes-cli/install/",
+    "https://docs.docker.com/sandboxes-cli/agents/"
+   ],
+   "what": {
+    "zh": "Docker 公司做的。一条命令，把 Claude Code、Codex 这样的 agent 关进一台小虚拟机里干活。",
+    "en": "By Docker. One command puts an agent such as Claude Code or Codex to work inside a small virtual machine.",
+    "sources": [
+     {
+      "url": "https://docs.docker.com/sandboxes/",
+      "quote": "Docker Sandboxes gives the agent a separate environment for that work, so you can control which files and services the agent can access."
+     },
+     {
+      "url": "https://docs.docker.com/sandboxes/",
+      "quote": "Each sandbox runs in a lightweight virtual machine (microVM) with its own filesystem."
+     },
+     {
+      "url": "https://docs.docker.com/sandboxes-cli/agents/",
+      "quote": "- Antigravity\n- Claude Code\n- Codex\n- Copilot\n- Cursor\n- Devin\n- Docker Agent\n- Droid\n- Kiro\n- OpenCode\n- Shell — agent-less sandbox for manual setup or testing"
+     },
+     {
+      "url": "https://docs.docker.com/reference/cli/sbx/",
+      "quote": "sbx run | Run an agent in a sandbox"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "为写代码的 agent 做的，十来种 agent 拿来就能用，不用自己写程序。",
+     "en": "Made for coding agents: about ten of them work out of the box, with no program to write.",
+     "sources": [
+      {
+       "url": "https://docs.docker.com/sandboxes-cli/agents/",
+       "quote": "- Antigravity\n- Claude Code\n- Codex\n- Copilot\n- Cursor\n- Devin\n- Docker Agent\n- Droid\n- Kiro\n- OpenCode\n- Shell — agent-less sandbox for manual setup or testing"
+      }
+     ]
+    },
+    {
+     "zh": "在你电脑上跑，也能挪到云上，电脑关了 agent 还在干活。",
+     "en": "It runs on your computer, or in the cloud, where the agent goes on when your computer is off.",
+     "sources": [
+      {
+       "url": "https://docs.docker.com/sandboxes/local-and-cloud/",
+       "quote": "A local sandbox runs on your computer. A cloud sandbox runs on Docker-managed infrastructure and can keep working when your computer is offline."
+      }
+     ]
+    },
+    {
+     "zh": "默认只能连放行过的网站；密码由外面加上，agent 看不到。",
+     "en": "Only allowed sites can be reached, and keys are added outside, where the agent cannot read them.",
+     "sources": [
+      {
+       "url": "https://docs.docker.com/sandboxes/network-access/",
+       "quote": "Sandboxes deny outbound connections unless a rule allows them."
+      },
+      {
+       "url": "https://docs.docker.com/sandboxes/credentials/",
+       "quote": "With credential injection, a proxy outside the sandbox adds the API key to matching requests so the agent can use the service without reading the key."
+      }
+     ]
+    },
+    {
+     "zh": "agent 可以在里面再开自己的 Docker，碰不到你电脑上的 Docker。",
+     "en": "The agent can run containers inside without touching the Docker on your computer.",
+     "sources": [
+      {
+       "url": "https://docs.docker.com/sandboxes/security/",
+       "quote": "Your agent can install packages with sudo, build images, and run containers inside the microVM."
+      },
+      {
+       "url": "https://docs.docker.com/sandboxes/security/",
+       "quote": "The agent has no direct path to the rest of the host filesystem, host processes, or the host Docker daemon."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、开发包、API",
+    "en": "Command line, SDK, API",
+    "sources": [
+     {
+      "url": "https://docs.docker.com/sandboxes/",
+      "quote": "Launch an agent from your terminal and manage local and cloud sandboxes with sbx."
+     },
+     {
+      "url": "https://docs.docker.com/sandboxes/",
+      "quote": "Create local and cloud sandboxes and run commands from your application."
+     },
+     {
+      "url": "https://docs.docker.com/sandboxes/",
+      "quote": "API and SDK"
+     }
+    ]
+   },
+   "price": {
+    "zh": "在自己电脑上用免费；云上送 50 美元额度，或者每月 20 美元",
+    "en": "Free on your own computer; the cloud has $50 of credit, or a $20 monthly plan",
+    "sources": [
+     {
+      "url": "https://docs.docker.com/sandboxes-cli/",
+      "quote": "The CLI and local sandbox compute are free to use, including for commercial work."
+     },
+     {
+      "url": "https://www.docker.com/pricing/",
+      "quote": "Local sandboxes are free. In the cloud, start free with sbx flex and a $50 credit, or get sbx+ for $20 a month if you run agents every day."
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "macOS 14 以上、Windows 11、Ubuntu 24.04 以上，不用先装 Docker",
+    "en": "macOS 14 or newer, Windows 11, Ubuntu 24.04 or newer; Docker itself is not needed",
+    "sources": [
+     {
+      "url": "https://docs.docker.com/sandboxes-cli/install/",
+      "quote": "macOS Sonoma version 14 or later"
+     },
+     {
+      "url": "https://docs.docker.com/sandboxes-cli/install/",
+      "quote": "Windows 11"
+     },
+     {
+      "url": "https://docs.docker.com/sandboxes-cli/install/",
+      "quote": "Ubuntu 24.04 or later"
+     },
+     {
+      "url": "https://docs.docker.com/sandboxes-cli/install/",
+      "quote": "You don't need Docker Desktop or Docker Engine to use sbx."
+     }
+    ]
+   },
+   "github": null
+  },
+  {
+   "name": "E2B",
+   "category": "sandbox",
+   "url": "https://e2b.dev",
+   "repo": "e2b-dev/E2B",
+   "pages": [
+    "https://github.com/e2b-dev/E2B",
+    "https://docs.e2b.dev/sandbox.md",
+    "https://docs.e2b.dev/agent-skill-and-mcp.md",
+    "https://e2b.dev/pricing.md",
+    "https://docs.e2b.dev/network/internet-access.md",
+    "https://docs.e2b.dev/sandbox/persistence.md",
+    "https://docs.e2b.dev/byoc.md"
+   ],
+   "what": {
+    "zh": "云上的一次性电脑。你的程序要一台，AI 写的代码在里面跑。",
+    "en": "Throw-away computers in the cloud. Your program asks for one, and AI-written code runs in it.",
+    "sources": [
+     {
+      "url": "https://github.com/e2b-dev/E2B",
+      "quote": "E2B is an open-source infrastructure that allows you to run AI-generated code in secure isolated sandboxes in the cloud."
+     },
+     {
+      "url": "https://docs.e2b.dev/sandbox.md",
+      "quote": "create, connect to, pause, resume, and kill an isolated Linux VM for your agent"
+     },
+     {
+      "url": "https://github.com/e2b-dev/E2B",
+      "quote": "To start and control sandboxes, use our JavaScript SDK or Python SDK."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "能暂停：文件和正在跑的程序都存下来，约 1 秒就能接着跑。",
+     "en": "A sandbox can be paused with its files and running programs, and resumed in about a second.",
+     "sources": [
+      {
+       "url": "https://docs.e2b.dev/sandbox/persistence.md",
+       "quote": "The sandbox persistence allows you to pause your sandbox and resume it later from the same state it was in when you paused it."
+      },
+      {
+       "url": "https://docs.e2b.dev/sandbox/persistence.md",
+       "quote": "Resuming a sandbox takes approximately **1 second**"
+      }
+     ]
+    },
+    {
+     "zh": "一次最长连续跑 24 小时，免费档 1 小时。",
+     "en": "One can run for up to 24 hours, or 1 hour on the free plan.",
+     "sources": [
+      {
+       "url": "https://docs.e2b.dev/sandbox.md",
+       "quote": "Sandboxes can run continuously for up to 24 hours (Pro) or 1 hour (Hobby)."
+      }
+     ]
+    },
+    {
+     "zh": "没有 GPU。",
+     "en": "No GPUs.",
+     "sources": [
+      {
+       "url": "https://e2b.dev/pricing.md",
+       "quote": "Sandboxes are CPU-only; E2B does not offer GPU sandboxes."
+      }
+     ]
+    },
+    {
+     "zh": "也能装在自己的 Linux 机器上。",
+     "en": "It can also be installed on your own Linux machine.",
+     "sources": [
+      {
+       "url": "https://github.com/e2b-dev/E2B",
+       "quote": "Read the embed deployment guide to learn how to set up the E2B runtime on your own."
+      },
+      {
+       "url": "https://docs.e2b.dev/byoc.md",
+       "quote": "Install E2B Embed (Apache-2.0) yourself"
+      },
+      {
+       "url": "https://docs.e2b.dev/byoc.md",
+       "quote": "One Linux machine you operate: a host with KVM, a VM on GCP, AWS, or Azure, or a node in your Kubernetes cluster"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "开发包（JavaScript、Python）、命令行、skill",
+    "en": "SDK (JavaScript, Python), command line, skill",
+    "sources": [
+     {
+      "url": "https://github.com/e2b-dev/E2B",
+      "quote": "To start and control sandboxes, use our JavaScript SDK or Python SDK."
+     },
+     {
+      "url": "https://docs.e2b.dev/network/internet-access.md",
+      "quote": "To read them from the terminal, use `e2b sandbox logs`:"
+     },
+     {
+      "url": "https://docs.e2b.dev/agent-skill-and-mcp.md",
+      "quote": "The E2B agent skill is a Markdown runbook at `https://e2b.dev/SKILL.md` that a coding agent reads and follows."
+     }
+    ]
+   },
+   "price": {
+    "zh": "注册送 100 美元额度，用完按秒收费；专业档每月 150 美元，用量另算",
+    "en": "$100 of credit to start, then billed by the second; Pro is $150 a month plus usage",
+    "sources": [
+     {
+      "url": "https://e2b.dev/pricing.md",
+      "quote": "One-time $100 in usage credits."
+     },
+     {
+      "url": "https://e2b.dev/pricing.md",
+      "quote": "$0.000014 per vCPU-second"
+     },
+     {
+      "url": "https://e2b.dev/pricing.md",
+      "quote": "$150 monthly plan fee, plus usage."
+     }
+    ]
+   },
+   "licence": {
+    "zh": "开源（Apache-2.0）",
+    "en": "Open source (Apache-2.0)",
+    "sources": [
+     {
+      "url": "https://github.com/e2b-dev/E2B",
+      "quote": "E2B is an open-source infrastructure"
+     },
+     {
+      "url": "https://docs.e2b.dev/byoc.md",
+      "quote": "Install E2B Embed (Apache-2.0) yourself"
+     }
+    ]
+   },
+   "systems": {
+    "zh": "在云上跑；自己装的话要一台 Linux",
+    "en": "Runs in the cloud; to host it you need a Linux machine",
+    "sources": [
+     {
+      "url": "https://github.com/e2b-dev/E2B",
+      "quote": "in secure isolated sandboxes in the cloud"
+     },
+     {
+      "url": "https://docs.e2b.dev/byoc.md",
+      "quote": "One Linux machine you operate: a host with KVM, a VM on GCP, AWS, or Azure, or a node in your Kubernetes cluster"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 15377
+   }
+  },
+  {
+   "name": "microsandbox",
+   "category": "sandbox",
+   "url": "https://microsandbox.dev",
+   "repo": "superradcompany/microsandbox",
+   "pages": [
+    "https://github.com/superradcompany/microsandbox",
+    "https://docs.microsandbox.dev/getting-started/introduction.md",
+    "https://docs.microsandbox.dev/getting-started/agents.md",
+    "https://docs.microsandbox.dev/sandboxes/secrets.md",
+    "https://microsandbox.dev/pricing"
+   ],
+   "what": {
+    "zh": "在你自己的电脑上开小虚拟机，跑不放心的代码。",
+    "en": "Opens small virtual machines on your own computer for code you do not trust.",
+    "sources": [
+     {
+      "url": "https://github.com/superradcompany/microsandbox",
+      "quote": "**Microsandbox** runs **untrusted workloads** inside fast, local microVMs: AI agents, user code, plugins, CI jobs, dev environments, scrapers, and automation."
+     },
+     {
+      "url": "https://docs.microsandbox.dev/getting-started/introduction.md",
+      "quote": "Run locally by default, or switch connections to run on our managed cloud. Keep the same SDK and sandbox code, and switch back whenever you need to."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "你的程序里直接就能开一台，不用另外装服务器，后台也没有东西一直开着。",
+     "en": "No server and nothing left running; your program starts it directly.",
+     "sources": [
+      {
+       "url": "https://github.com/superradcompany/microsandbox",
+       "quote": "Spawn VMs right within your code. No setup server. No long-running daemon."
+      }
+     ]
+    },
+    {
+     "zh": "正在跑的虚拟机可以存下来，也可以复制出好几台。",
+     "en": "A running machine can be saved, or copied into several.",
+     "sources": [
+      {
+       "url": "https://github.com/superradcompany/microsandbox",
+       "quote": "**Fork & Snapshot**: Fork live sandboxes[^demo]. Save running sandbox state and restore later."
+      }
+     ]
+    },
+    {
+     "zh": "里面拿到的是假密码，连到放行过的网站时，外面才换成真的。",
+     "en": "Code inside gets a stand-in for a password; the real one is put in outside, for allowed sites only.",
+     "sources": [
+      {
+       "url": "https://docs.microsandbox.dev/sandboxes/secrets.md",
+       "quote": "Secrets give sandboxed code a placeholder instead of a credential. When it sends that placeholder to an allowed API, microsandbox verifies the destination and substitutes the real value outside the guest."
+      }
+     ]
+    },
+    {
+     "zh": "同一段程序也能改到官方的云上跑。官方说还在测试，会改动。",
+     "en": "The same program can move to the maker's cloud. It is still beta.",
+     "sources": [
+      {
+       "url": "https://docs.microsandbox.dev/getting-started/introduction.md",
+       "quote": "Run locally by default, or switch connections to run on our managed cloud. Keep the same SDK and sandbox code, and switch back whenever you need to."
+      },
+      {
+       "url": "https://github.com/superradcompany/microsandbox",
+       "quote": "**Warning**: Microsandbox is still **beta software**. Expect breaking changes, missing features, and rough edges."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、MCP、skill、开发包",
+    "en": "Command line, MCP, skills, SDK",
+    "sources": [
+     {
+      "url": "https://docs.microsandbox.dev/getting-started/agents.md",
+      "quote": "The SDK and CLI give you full programmatic control, and there are two additional ways to connect agents directly: **Agent Skills** for coding assistants and an **MCP server** for any MCP-compatible client."
+     },
+     {
+      "url": "https://docs.microsandbox.dev/getting-started/introduction.md",
+      "quote": "**Multi-language SDKs.** TypeScript, Rust, Python, Go, and Ruby expose the same core model."
+     }
+    ]
+   },
+   "price": {
+    "zh": "在自己电脑上用免费；云上送 10 美元额度，之后每月 20 美元起",
+    "en": "Free on your own computer; the cloud has $10 of credit, then plans from $20 a month",
+    "sources": [
+     {
+      "url": "https://microsandbox.dev/pricing",
+      "quote": "start with $10 in credit. paid plans start at $20/month."
+     },
+     {
+      "url": "https://microsandbox.dev/pricing",
+      "quote": "free trial\n\n$0/trial\n\n$10 one-time credit"
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "macOS（苹果芯片）、Linux（要开 KVM）、Windows",
+    "en": "macOS (Apple chips), Linux (with KVM), Windows",
+    "sources": [
+     {
+      "url": "https://github.com/superradcompany/microsandbox",
+      "quote": "-  **macOS**: Apple Silicon.\n-  **Linux**: KVM enabled.\n-  **Windows**: WHP enabled."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-24",
+    "read": "2026-12-26",
+    "stars": 9599
+   }
+  },
+  {
+   "name": "Modal Sandboxes",
+   "category": "sandbox",
+   "url": "https://modal.com/docs/guide/sandboxes",
+   "repo": "modal-labs/modal-client",
+   "pages": [
+    "https://github.com/modal-labs/modal-client",
+    "https://modal.com/docs/guide/sandboxes.md",
+    "https://modal.com/docs/guide/sandbox-security-and-isolation.md",
+    "https://modal.com/docs/guide/sandbox-lifecycle.md",
+    "https://modal.com/docs/guide/sandbox-networking.md",
+    "https://modal.com/pricing.md"
+   ],
+   "what": {
+    "zh": "云服务。你用 Python 等语言写程序，要跑不放心的代码时，就向 Modal 要一个隔开的环境。",
+    "en": "A cloud service. Your program, in Python or another language, asks for a sealed-off place to run code you do not trust.",
+    "sources": [
+     {
+      "url": "https://modal.com/docs/guide/sandboxes.md",
+      "quote": "executing untrusted code on Modal, running as gVisor containers or"
+     },
+     {
+      "url": "https://modal.com/docs/guide/sandboxes.md",
+      "quote": "executing untrusted code on Modal, running as gVisor containers or"
+     },
+     {
+      "url": "https://github.com/modal-labs/modal-client",
+      "quote": "The JS and Go SDKs allow you to use Modal Sandboxes, invoke deployed Modal Functions, and interact with some Modal platform resources."
+     },
+     {
+      "url": "https://github.com/modal-labs/modal-client",
+      "quote": "Install the package with `uv` or `pip`:"
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "按实际用掉的 CPU 和内存收费。官方说，有的同类服务是你预订多少就收多少。",
+     "en": "It bills the CPU and memory really used; it says other providers charge for what was reserved.",
+     "sources": [
+      {
+       "url": "https://modal.com/pricing.md",
+       "quote": "other Sandbox providers who charge based on fixed reservations"
+      },
+      {
+       "url": "https://modal.com/pricing.md",
+       "quote": "Sandboxes are billed on active CPU and memory and can burst above their reservation."
+      }
+     ]
+    },
+    {
+     "zh": "隔离有两种可选：gVisor（夹在代码和系统中间、替系统拦着的一层软件）和虚拟机。",
+     "en": "Two kinds of wall: gVisor, a software layer in front of the system, or a virtual machine.",
+     "sources": [
+      {
+       "url": "https://modal.com/docs/guide/sandbox-security-and-isolation.md",
+       "quote": "Modal Sandboxes are isolated from the host and from other workloads by one of the two runtimes we offer:"
+      },
+      {
+       "url": "https://modal.com/docs/guide/sandbox-security-and-isolation.md",
+       "quote": "System calls from the Sandbox are handled by gVisor instead of the host kernel, giving stronger isolation than normal container runtimes."
+      },
+      {
+       "url": "https://modal.com/docs/guide/sandbox-security-and-isolation.md",
+       "quote": "the Sandbox runs in its own microVM with its own Linux kernel"
+      }
+     ]
+    },
+    {
+     "zh": "能带 GPU。",
+     "en": "GPUs are available.",
+     "sources": [
+      {
+       "url": "https://modal.com/docs/guide/sandbox-lifecycle.md",
+       "quote": "Modal preempted the Sandbox or its host. (GPU Sandboxes only.)"
+      }
+     ]
+    },
+    {
+     "zh": "默认 5 分钟就关，最长能设到 24 小时。要跑得更久，就先把文件存下来，再开一个环境接着跑。",
+     "en": "It closes after 5 minutes unless you set more, up to 24 hours; beyond that you save the files and go on in a new one.",
+     "sources": [
+      {
+       "url": "https://modal.com/docs/guide/sandbox-lifecycle.md",
+       "quote": "Sandboxes have a default maximum lifetime of 5 minutes."
+      },
+      {
+       "url": "https://modal.com/docs/guide/sandbox-lifecycle.md",
+       "quote": "a `timeout` of up to 24 hours to the `Sandbox.create(...)` function."
+      },
+      {
+       "url": "https://modal.com/docs/guide/sandbox-lifecycle.md",
+       "quote": "and then restore from that snapshot with a subsequent Sandbox."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "开发包（Python、JavaScript、Go）、skill",
+    "en": "SDK (Python, JavaScript, Go), skill",
+    "sources": [
+     {
+      "url": "https://github.com/modal-labs/modal-client",
+      "quote": "The JS and Go SDKs allow you to use Modal Sandboxes, invoke deployed Modal Functions, and interact with some Modal platform resources."
+     },
+     {
+      "url": "https://github.com/modal-labs/modal-client",
+      "quote": "Install the package with `uv` or `pip`:"
+     },
+     {
+      "url": "https://github.com/modal-labs/modal-client",
+      "quote": "Modal distributes an official skill to help coding agents use its latest features."
+     }
+    ]
+   },
+   "price": {
+    "zh": "每月送 30 美元额度；默认大小平均每小时 0.02 美元左右",
+    "en": "$30 of credit a month; a default-sized one costs about $0.02 an hour",
+    "sources": [
+     {
+      "url": "https://modal.com/pricing.md",
+      "quote": "Start with $30/month in free compute."
+     },
+     {
+      "url": "https://modal.com/pricing.md",
+      "quote": "A default-sized Sandbox costs $0.0207/hour on average and can burst to 4 cores and 8 GiB reliably."
+     }
+    ]
+   },
+   "licence": {
+    "zh": "说明书只提到开发包的代码是公开的",
+    "en": "Only the code of its SDKs is said to be public",
+    "sources": [
+     {
+      "url": "https://github.com/modal-labs/modal-client",
+      "quote": "This repository contains the source code for Modal's official SDKs."
+     }
+    ]
+   },
+   "systems": {
+    "zh": "在 Modal 的云上跑",
+    "en": "Runs in Modal's cloud",
+    "sources": [
+     {
+      "url": "https://modal.com/docs/guide/sandboxes.md",
+      "quote": "executing untrusted code on Modal, running as gVisor containers or"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 547
+   }
+  },
+  {
+   "name": "nono",
+   "category": "sandbox",
+   "url": "https://nono.sh",
+   "repo": "nolabs-ai/nono",
+   "pages": [
+    "https://github.com/nolabs-ai/nono",
+    "https://nono.sh/docs/introduction"
+   ],
+   "what": {
+    "zh": "一个小程序，把 Claude Code、Codex 这样的 agent 管起来：能碰什么、能连哪里，由系统来拦。",
+    "en": "A small program that fences in an agent such as Claude Code or Codex; the operating system enforces what it may touch.",
+    "sources": [
+     {
+      "url": "https://github.com/nolabs-ai/nono",
+      "quote": "nono is a complete agent runtime security tool."
+     },
+     {
+      "url": "https://github.com/nolabs-ai/nono",
+      "quote": "Kernel-enforced sandboxing is the foundation for a complete workflow of protection, verification, audit, and recovery."
+     },
+     {
+      "url": "https://github.com/nolabs-ai/nono",
+      "quote": "Bring your agent: Claude Code, Codex, Copilot, OpenCode, Goose, OpenClaw, Hermes, Pi, or your own built with frameworks like ADK, Mastra, Pydantic AI and LangChain."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "直接靠系统来拦，不用管理员权限。",
+     "en": "The operating system does the fencing, and no admin rights are needed.",
+     "sources": [
+      {
+       "url": "https://github.com/nolabs-ai/nono",
+       "quote": "A single binary, with no root privileges required."
+      },
+      {
+       "url": "https://github.com/nolabs-ai/nono",
+       "quote": "Kernel-enforced sandboxing is the foundation for a complete workflow of protection, verification, audit, and recovery."
+      }
+     ]
+    },
+    {
+     "zh": "连网能管得很细，比如某个网站只准读、不准改。",
+     "en": "Network rules can be fine, down to which kind of request a site may get.",
+     "sources": [
+      {
+       "url": "https://github.com/nolabs-ai/nono",
+       "quote": "Control where agents connect and what they can do there, with domain filtering and API rules for HTTP methods and paths."
+      }
+     ]
+    },
+    {
+     "zh": "agent 改坏了文件，可以退回去（只限 nono 盯着的那些文件）。",
+     "en": "Files that it tracks can be put back when an agent spoils them.",
+     "sources": [
+      {
+       "url": "https://github.com/nolabs-ai/nono",
+       "quote": "Review file changes and restore tracked files from verified snapshots when an agent takes a wrong turn."
+      }
+     ]
+    },
+    {
+     "zh": "API key 放在外面，由中间的程序替 agent 加上。",
+     "en": "Keys stay outside and are added by a proxy.",
+     "sources": [
+      {
+       "url": "https://github.com/nolabs-ai/nono",
+       "quote": "Keep API keys outside the agent’s sandbox with proxy-based injection and accessible to a single tool if need be."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、开发包",
+    "en": "Command line, SDK",
+    "sources": [
+     {
+      "url": "https://nono.sh/docs/introduction",
+      "quote": "Install and use the nono CLI to sandbox any command"
+     },
+     {
+      "url": "https://nono.sh/docs/introduction",
+      "quote": "Integrate sandboxing into Python applications"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "macOS、Linux；Windows 要用 WSL2",
+    "en": "macOS, Linux; Windows through WSL2",
+    "sources": [
+     {
+      "url": "https://github.com/nolabs-ai/nono",
+      "quote": "nono supports macOS, Linux, and Windows (WSL2)."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-24",
+    "read": "2026-12-26",
+    "stars": 5614
+   }
+  },
+  {
+   "name": "OpenSandbox",
+   "category": "sandbox",
+   "url": "https://open-sandbox.ai",
+   "repo": "opensandbox-group/OpenSandbox",
+   "pages": [
+    "https://github.com/opensandbox-group/OpenSandbox"
+   ],
+   "what": {
+    "zh": "一套可以装在自己服务器上的系统，给很多个 AI 程序各开一个隔开的环境。",
+    "en": "A system you install on your own servers that gives many AI programs a sealed-off place each.",
+    "sources": [
+     {
+      "url": "https://github.com/opensandbox-group/OpenSandbox",
+      "quote": "OpenSandbox gives AI applications isolated environments to execute code, run commands, manage files, and operate browsers or desktops."
+     },
+     {
+      "url": "https://github.com/opensandbox-group/OpenSandbox",
+      "quote": "Run AI agents in sandboxes on your own infrastructure."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "自己架在自己的机器上，先在一台机器上用 Docker 试，再搬到 Kubernetes（管很多台服务器的系统）上。",
+     "en": "You host it yourself: start with Docker on one machine, then move to Kubernetes, which runs many servers.",
+     "sources": [
+      {
+       "url": "https://github.com/opensandbox-group/OpenSandbox",
+       "quote": "Run AI agents in sandboxes on your own infrastructure."
+      },
+      {
+       "url": "https://github.com/opensandbox-group/OpenSandbox",
+       "quote": "Start locally with Docker and scale on Kubernetes through one lifecycle API, with warm client pools (including Redis coordination), snapshots, and idle auto-pause with wake-on-access."
+      }
+     ]
+    },
+    {
+     "zh": "隔离有轻有重：普通容器，或者每个环境一台虚拟机。",
+     "en": "The wall can be light or heavy: ordinary containers, or a virtual machine each.",
+     "sources": [
+      {
+       "url": "https://github.com/opensandbox-group/OpenSandbox",
+       "quote": "Run workloads in standard containers or VM-isolated runtimes (`Kata`, confidential `PeerPods`), with default-on `execd` init mode, opt-in privilege reduction, and isolated in-sandbox sessions."
+      },
+      {
+       "url": "https://github.com/opensandbox-group/OpenSandbox",
+       "quote": "Fast, high-density Firecracker + OverlayBD sandboxes on Kubernetes:"
+      }
+     ]
+    },
+    {
+     "zh": "里面可以跑代码、浏览器，也可以是一整个桌面。",
+     "en": "It can hold code, a browser or a whole desktop.",
+     "sources": [
+      {
+       "url": "https://github.com/opensandbox-group/OpenSandbox",
+       "quote": "Execute commands, manage files, and run code with built-in APIs, or host coding agents, browsers, and full desktops inside sandboxes."
+      }
+     ]
+    },
+    {
+     "zh": "没人用时自动暂停，有人来用时再接着跑。",
+     "en": "It pauses when idle and wakes when used.",
+     "sources": [
+      {
+       "url": "https://github.com/opensandbox-group/OpenSandbox",
+       "quote": "Start locally with Docker and scale on Kubernetes through one lifecycle API, with warm client pools (including Redis coordination), snapshots, and idle auto-pause with wake-on-access."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、MCP、开发包、HTTP API",
+    "en": "Command line, MCP, SDK, HTTP API",
+    "sources": [
+     {
+      "url": "https://github.com/opensandbox-group/OpenSandbox",
+      "quote": "Integrate with Python, Java/Kotlin, TypeScript/JavaScript, C#/.NET, or Go SDKs; operate sandboxes from the `osb` CLI, MCP clients, or the optional Developer Console."
+     },
+     {
+      "url": "https://github.com/opensandbox-group/OpenSandbox",
+      "quote": "The OpenSandbox MCP server exposes sandbox creation, command execution, and text file operations to MCP-capable clients such as Claude Code and Cursor."
+     },
+     {
+      "url": "https://github.com/opensandbox-group/OpenSandbox",
+      "quote": "Build custom runtime integrations against defined OpenAPI contracts for lifecycle, execution, egress, and diagnostics."
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "在自己电脑上试，要先装 Docker；按说明书的快速上手做，还要 Python 3.10 以上",
+    "en": "Docker to run it locally; the quick start also uses Python 3.10 or newer",
+    "sources": [
+     {
+      "url": "https://github.com/opensandbox-group/OpenSandbox",
+      "quote": "Docker (required for local execution)"
+     },
+     {
+      "url": "https://github.com/opensandbox-group/OpenSandbox",
+      "quote": "Python 3.10+ and `uv` (for zero-setup `uvx` / `uv run` execution)"
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 18627
+   }
+  },
+  {
+   "name": "OpenShell",
+   "category": "sandbox",
+   "url": "https://docs.nvidia.com/openshell/latest/",
+   "repo": "ai-openshell/openshell",
+   "pages": [
+    "https://github.com/ai-openshell/openshell",
+    "https://docs.nvidia.com/openshell/latest/about/support-matrix.md"
+   ],
+   "what": {
+    "zh": "写一份规定，说清 agent 能碰哪些文件、能连哪些网站，由系统照着拦。现在归开源基金会 CNCF 管。",
+    "en": "You write a policy of which files and sites an agent may use, and the system enforces it. It now belongs to the CNCF, an open source foundation.",
+    "sources": [
+     {
+      "url": "https://github.com/ai-openshell/openshell",
+      "quote": "You declare what each agent can touch in a policy, and OpenShell enforces it."
+     },
+     {
+      "url": "https://github.com/ai-openshell/openshell",
+      "quote": "OpenShell is now part of the CNCF! Development has moved to ai-openshell/openshell."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "agent 每次要连网，都先照规定查一遍，准了才放出去。",
+     "en": "Every connection an agent makes is first checked against the policy.",
+     "sources": [
+      {
+       "url": "https://github.com/ai-openshell/openshell",
+       "quote": "every network connection passes through a policy check before it leaves the sandbox."
+      }
+     ]
+    },
+    {
+     "zh": "agent 看不到真密码，只有发给放行过的地方时才加上去。",
+     "en": "Agents never see real passwords; they are added only for approved places.",
+     "sources": [
+      {
+       "url": "https://github.com/ai-openshell/openshell",
+       "quote": "Agents never see real credentials; OpenShell adds them only to requests bound for approved endpoints."
+      }
+     ]
+    },
+    {
+     "zh": "底下用 Docker、Podman 还是虚拟机，由你选。",
+     "en": "You choose what runs below it: Docker, Podman or virtual machines.",
+     "sources": [
+      {
+       "url": "https://github.com/ai-openshell/openshell",
+       "quote": "You need Linux, macOS on Apple Silicon, or Windows with WSL 2 (experimental), plus Docker, Podman, or host virtualization."
+      },
+      {
+       "url": "https://docs.nvidia.com/openshell/latest/about/support-matrix.md",
+       "quote": "Uses the VM compute driver and libkrun-based runtime."
+      }
+     ]
+    },
+    {
+     "zh": "默认会收集匿名的使用数据，可以关掉。",
+     "en": "It collects anonymous usage data unless you turn that off.",
+     "sources": [
+      {
+       "url": "https://github.com/ai-openshell/openshell",
+       "quote": "OpenShell collects anonymous telemetry, limited to operational categories and counts, to help improve the project."
+      },
+      {
+       "url": "https://github.com/ai-openshell/openshell",
+       "quote": "To disable it, set OPENSHELL_TELEMETRY_ENABLED=false on the gateway"
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、skill、开发包",
+    "en": "Command line, skills, SDK",
+    "sources": [
+     {
+      "url": "https://github.com/ai-openshell/openshell",
+      "quote": "The skills teach your agent to drive the OpenShell CLI, write sandbox policies, and debug gateways and inference routing."
+     },
+     {
+      "url": "https://github.com/ai-openshell/openshell",
+      "quote": "SDKs connect applications to an OpenShell gateway."
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "macOS（苹果芯片）、Linux，Windows 要用 WSL2，还在试验；要先装 Docker 或 Podman，或者用虚拟机",
+    "en": "macOS (Apple chips), Linux, Windows through WSL 2 as an experiment; needs Docker, Podman or virtualization",
+    "sources": [
+     {
+      "url": "https://github.com/ai-openshell/openshell",
+      "quote": "You need Linux, macOS on Apple Silicon, or Windows with WSL 2 (experimental), plus Docker, Podman, or host virtualization."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 22775
+   }
+  },
+  {
+   "name": "Sandbox Runtime",
+   "category": "sandbox",
+   "url": "https://github.com/anthropics/sandbox-runtime",
+   "repo": "anthropics/sandbox-runtime",
+   "pages": [
+    "https://github.com/anthropics/sandbox-runtime"
+   ],
+   "what": {
+    "zh": "Anthropic 做的，给一条命令划定范围：能碰哪些文件、能连哪些网站，范围以外的都不行。",
+    "en": "By Anthropic. It limits one command: which files it may touch and which sites it may reach.",
+    "sources": [
+     {
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "quote": "A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "不用虚拟机，也不用 Docker，用的是 macOS、Linux 系统自带的限制。",
+     "en": "No virtual machine and no Docker; it uses limits built into macOS and Linux.",
+     "sources": [
+      {
+       "url": "https://github.com/anthropics/sandbox-runtime",
+       "quote": "A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container."
+      },
+      {
+       "url": "https://github.com/anthropics/sandbox-runtime",
+       "quote": "`srt` uses native OS sandboxing primitives (`sandbox-exec` on macOS, `bubblewrap` on Linux) and proxy-based network filtering."
+      }
+     ]
+    },
+    {
+     "zh": "默认什么网站都连不上，要一个一个放行。",
+     "en": "By default no site can be reached; you allow them one by one.",
+     "sources": [
+      {
+       "url": "https://github.com/anthropics/sandbox-runtime",
+       "quote": "**Network Isolation** (allow-only pattern): By default, all network access is denied. You must explicitly allow domains."
+      }
+     ]
+    },
+    {
+     "zh": "可以只给程序一个假密码，发出去的时候才换成真的。",
+     "en": "The program can be given a stand-in for a password; the real one is put in on the way out.",
+     "sources": [
+      {
+       "url": "https://github.com/anthropics/sandbox-runtime",
+       "quote": "`mode: \"mask\"` puts a sentinel in its place inside the sandbox and has the proxy substitute the real value back on egress to the hosts that entry's `injectHosts` lists"
+      }
+     ]
+    },
+    {
+     "zh": "官方说还是早期试用版，以后会改。",
+     "en": "Still an early research preview that may change.",
+     "sources": [
+      {
+       "url": "https://github.com/anthropics/sandbox-runtime",
+       "quote": "As this is an early research preview, APIs and configuration formats may evolve."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、JavaScript 库",
+    "en": "Command line, JavaScript library",
+    "sources": [
+     {
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "quote": "This package provides a standalone sandbox implementation that can be used as both a CLI tool and a library."
+     },
+     {
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "quote": "npm install -g @anthropic-ai/sandbox-runtime"
+     }
+    ]
+   },
+   "price": null,
+   "licence": null,
+   "systems": {
+    "zh": "macOS；Linux 要先装 bubblewrap 等三个程序；Windows 版还很早期",
+    "en": "macOS; Linux needs bubblewrap and two more; Windows is at an early stage",
+    "sources": [
+     {
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "quote": "- **macOS**: Uses `sandbox-exec` with custom profiles (no additional dependencies)"
+     },
+     {
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "quote": "As this is an early research preview, APIs and configuration formats may evolve."
+     },
+     {
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "quote": "apt-get install bubblewrap"
+     },
+     {
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "quote": "apt-get install socat"
+     },
+     {
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "quote": "apt-get install ripgrep"
+     },
+     {
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "quote": "Windows support is alpha."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-23",
+    "read": "2026-12-26",
+    "stars": 8602
+   }
+  },
+  {
+   "name": "smolvm",
+   "category": "sandbox",
+   "url": "https://smolmachines.com",
+   "repo": "smol-machines/smolvm",
+   "pages": [
+    "https://github.com/smol-machines/smolvm",
+    "https://smolmachines.com/pricing.md"
+   ],
+   "what": {
+    "zh": "在自己电脑上开小虚拟机的程序，也能装进你自己写的软件里。",
+    "en": "Opens small virtual machines on your own computer, and can be built into your own software.",
+    "sources": [
+     {
+      "url": "https://github.com/smol-machines/smolvm",
+      "quote": "Embed lightweight virtual machines into your software, portable dev environments, and local sandboxing."
+     },
+     {
+      "url": "https://github.com/smol-machines/smolvm",
+      "quote": "Real VMs with their own kernel, free on your laptop or your own servers."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "跑到一半可以存下来，以后回到存的那一刻；也可以复制成好几台，从同一处接着跑。",
+     "en": "A machine can be saved halfway, rewound, or split into several that go on from the same point.",
+     "sources": [
+      {
+       "url": "https://github.com/smol-machines/smolvm",
+       "quote": "Save a running machine mid-execution, rewind it, or branch it into copies that keep running from the same point."
+      }
+     ]
+    },
+    {
+     "zh": "默认不能上网。",
+     "en": "Networking is off by default.",
+     "sources": [
+      {
+       "url": "https://github.com/smol-machines/smolvm",
+       "quote": "Networking is off by default, egress can be limited to named hosts,"
+      }
+     ]
+    },
+    {
+     "zh": "能用显卡，也能在浏览器里看到里面的桌面。",
+     "en": "It can use a graphics card and show its desktop in your browser.",
+     "sources": [
+      {
+       "url": "https://github.com/smol-machines/smolvm",
+       "quote": "GPU and CUDA: Vulkan via virtio-gpu / Venus, and CUDA API remoting."
+      },
+      {
+       "url": "https://github.com/smol-machines/smolvm",
+       "quote": "Browser display: a machine's desktop in the browser, with keyboard and mouse."
+      }
+     ]
+    },
+    {
+     "zh": "重启以后，虚拟机里的东西还在。",
+     "en": "Machines survive a restart.",
+     "sources": [
+      {
+       "url": "https://github.com/smol-machines/smolvm",
+       "quote": "Machines persist across restarts, and any OCI image works, including ones you build locally."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "命令行、skill、开发包",
+    "en": "Command line, skills, SDK",
+    "sources": [
+     {
+      "url": "https://github.com/smol-machines/smolvm",
+      "quote": "Coding agents: run `smolvm --help` after installing to discover every command."
+     },
+     {
+      "url": "https://github.com/smol-machines/smolvm",
+      "quote": "a `SKILL.md` an agent can follow, with its scripts, beside the reference page for each feature."
+     },
+     {
+      "url": "https://github.com/smol-machines/smolvm",
+      "quote": "Drive machines from your own code with one `Machine` API."
+     }
+    ]
+   },
+   "price": {
+    "zh": "在自己电脑上用免费；云上的按用量收费",
+    "en": "Free on your own computer; the cloud version is billed by use",
+    "sources": [
+     {
+      "url": "https://smolmachines.com/pricing.md",
+      "quote": "The local engine, smolvm, is open source and free."
+     },
+     {
+      "url": "https://smolmachines.com/pricing.md",
+      "quote": "Pay for the CPU and memory your machines use, storage above your plan's allowance,"
+     }
+    ]
+   },
+   "licence": {
+    "zh": "本机版开源（Apache-2.0），云服务收费",
+    "en": "The local version is open source (Apache-2.0); the cloud is a paid service",
+    "sources": [
+     {
+      "url": "https://github.com/smol-machines/smolvm",
+      "quote": "Apache-2.0 · made by @binsquare"
+     },
+     {
+      "url": "https://smolmachines.com/pricing.md",
+      "quote": "Pay for the CPU and memory your machines use, storage above your plan's allowance,"
+     }
+    ]
+   },
+   "systems": {
+    "zh": "macOS（苹果芯片）、Linux（要开 KVM）、Windows",
+    "en": "macOS (Apple chips), Linux (with KVM), Windows",
+    "sources": [
+     {
+      "url": "https://github.com/smol-machines/smolvm",
+      "quote": "macOS Apple Silicon | arm64 Linux | macOS 11+"
+     },
+     {
+      "url": "https://github.com/smol-machines/smolvm",
+      "quote": "Linux x86_64 | x86_64 Linux | KVM (`/dev/kvm`)"
+     },
+     {
+      "url": "https://github.com/smol-machines/smolvm",
+      "quote": "Windows: unzip the `windows-x86_64` release and run `smolvm.exe` (needs the Windows Hypervisor Platform)."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-26",
+    "read": "2026-12-26",
+    "stars": 7494
+   }
+  },
+  {
+   "name": "Vercel Sandbox",
+   "category": "sandbox",
+   "url": "https://vercel.com/docs/sandbox",
+   "repo": "vercel/sandbox",
+   "pages": [
+    "https://github.com/vercel/sandbox",
+    "https://vercel.com/docs/sandbox.md",
+    "https://vercel.com/docs/sandbox/pricing.md"
+   ],
+   "what": {
+    "zh": "网站托管公司 Vercel 做的云上一次性电脑，用来跑不放心的代码，也可以给 agent 当干活的地方。",
+    "en": "Throw-away computers in the cloud by Vercel, a web hosting company, for untrusted code or as a workplace for an agent.",
+    "sources": [
+     {
+      "url": "https://github.com/vercel/sandbox",
+      "quote": "Vercel Sandbox allows you to run arbitrary code in isolated Linux microVMs."
+     },
+     {
+      "url": "https://vercel.com/docs/sandbox.md",
+      "quote": "Vercel Sandbox gives you an isolated Linux microVM in the cloud, separate from your local machine."
+     },
+     {
+      "url": "https://vercel.com/docs/sandbox.md",
+      "quote": "Use it to test untrusted code, run builds, or give a coding agent its own workspace."
+     }
+    ]
+   },
+   "differs": [
+    {
+     "zh": "默认会把文件存下来，下次打开接着上次的样子。",
+     "en": "By default files are saved when it stops and are there next time.",
+     "sources": [
+      {
+       "url": "https://vercel.com/docs/sandbox.md",
+       "quote": "Sandboxes that auto-save state on stop and resume where you left off."
+      },
+      {
+       "url": "https://github.com/vercel/sandbox",
+       "quote": "Sandboxes are persistent by default"
+      }
+     ]
+    },
+    {
+     "zh": "里面能装 Docker、VPN 这类要管理员权限的东西。",
+     "en": "Programs that need full rights, such as Docker or a VPN, can run inside.",
+     "sources": [
+      {
+       "url": "https://vercel.com/docs/sandbox.md",
+       "quote": "Run workloads that need system-level privileges, such as container runtimes like Docker, VPN clients, and FUSE filesystem drivers."
+      }
+     ]
+    },
+    {
+     "zh": "默认 5 分钟就关。免费档一次最长 45 分钟，付费档 24 小时。",
+     "en": "It closes after 5 minutes by default; the limit is 45 minutes on the free plan and 24 hours on paid ones.",
+     "sources": [
+      {
+       "url": "https://vercel.com/docs/sandbox/pricing.md",
+       "quote": "The default timeout is 5 minutes."
+      },
+      {
+       "url": "https://github.com/vercel/sandbox",
+       "quote": "Defaults to 5 minutes. The maximum is 24 hours for Pro/Enterprise, and 45 minutes for Hobby."
+      }
+     ]
+    }
+   ],
+   "agent_use": {
+    "zh": "开发包（JavaScript、Python）、命令行、skill",
+    "en": "SDK (JavaScript, Python), command line, skill",
+    "sources": [
+     {
+      "url": "https://vercel.com/docs/sandbox.md",
+      "quote": "Use the JavaScript SDK (`@vercel/sandbox`) or the Python SDK (`vercel-sandbox`) to create sandboxes, run commands, and manage files in your application."
+     },
+     {
+      "url": "https://vercel.com/docs/sandbox.md",
+      "quote": "Open a Linux shell in a new sandbox from your terminal."
+     },
+     {
+      "url": "https://vercel.com/docs/sandbox.md",
+      "quote": "Skills give a coding agent current Sandbox guidance, so it uses the right SDK and CLI commands when you ask it to work with sandboxes."
+     }
+    ]
+   },
+   "price": {
+    "zh": "免费档有限量，用完要等下个月；Pro 档每月有 20 美元额度，用完按量收",
+    "en": "Free within limits; the Pro plan has $20 of credit a month, then usage",
+    "sources": [
+     {
+      "url": "https://vercel.com/docs/sandbox/pricing.md",
+      "quote": "Sandbox is free for Hobby users within the usage quotas detailed above."
+     },
+     {
+      "url": "https://vercel.com/docs/sandbox/pricing.md",
+      "quote": "Once you exceed your included limit on Hobby, sandbox creation is paused until the next billing cycle."
+     },
+     {
+      "url": "https://vercel.com/docs/sandbox/pricing.md",
+      "quote": "All Sandbox usage on Pro plans is charged against your $20/month credit."
+     },
+     {
+      "url": "https://vercel.com/docs/sandbox/pricing.md",
+      "quote": "After the credit is exhausted, usage is billed at the rates shown above."
+     }
+    ]
+   },
+   "licence": null,
+   "systems": {
+    "zh": "在 Vercel 的云上跑",
+    "en": "Runs in Vercel's cloud",
+    "sources": [
+     {
+      "url": "https://vercel.com/docs/sandbox.md",
+      "quote": "Vercel Sandbox gives you an isolated Linux microVM in the cloud, separate from your local machine."
+     }
+    ]
+   },
+   "github": {
+    "archived": false,
+    "license": "Apache-2.0",
+    "pushed": "2026-12-25",
+    "read": "2026-12-26",
+    "stars": 250
+   }
+  }
+ ]
+}

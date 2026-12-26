@@ -1,0 +1,182 @@
+---
+title: "几个 agent 同时改一个项目，互不打架"
+permalink: /zh/tools/parallel-edits.md
+tools_in: zh
+sitemap: false
+---
+{% raw %}# 几个 agent 同时改一个项目，互不打架
+
+两个 agent 在同一个文件夹里改代码，一个会盖掉另一个写的东西。最常见的办法是给每个 agent 一份单独的项目文件夹，改完再合到一起。这种文件夹在 git 里叫 worktree。
+
+挑的时候先看两点：**新文件夹能不能马上开工**（依赖包、.env 会不会一起带过去）；**改完怎么合回来**（一条命令、点按钮，还是走合并请求）。上一张表里的 Orca、Paseo、T3 Code、Orchestrator.inc 等也会给每个 agent 单独的文件夹。
+
+- 只管文件夹，agent 你自己启动：Worktrunk、Treehouse
+- 在终端里，连 agent 一起启动：workmux、Claude Squad、dmux，还有 Claude Code 自带的 --worktree
+- 桌面软件，连 agent 一起启动：Paradev、Emdash Classic、Parallel Code
+- 不复制项目，几个 agent 在同一个文件夹里改：GitButler、MCP Agent Mail
+
+## Claude Code 自带的 --worktree
+
+https://code.claude.com/docs/en/worktrees
+
+- 跟表里别的比，不一样在哪：
+  - 不用另外装东西，但只管 Claude Code，管不了别的 agent。
+  - .env 这类 git 不管的文件不会自动带过去，要写一个 .worktreeinclude 列出来。
+  - 依赖包要自己装，或者叫 Claude 装。
+  - 退出时，没改过东西、也没起名字的那份文件夹会自动删掉。
+- 做什么：Claude Code 自己带的功能。启动时加一个 --worktree，这次对话就在项目的另一份文件夹里干活。
+- agent 怎么用：命令行；聊到一半，也能叫 Claude 自己开一份单独的文件夹
+- 要不要钱、开不开源：要有 Claude 的付费订阅或 API 账号。不开源
+- 在什么系统上跑：macOS、Linux、Windows
+- GitHub：没有公开的仓库
+
+## Claude Squad
+
+https://github.com/smtg-ai/claude-squad
+
+- 跟表里别的比，不一样在哪：
+  - 按一个键就能做一件事：提交并传到 GitHub，暂停一个 agent，或者删掉一个 agent。
+  - 先看 agent 改了什么，再决定要不要这些改动。
+  - 默认用 Claude Code，也能换成 Codex、Gemini、Aider。
+- 做什么：终端里的程序，一个窗口管好几个 agent，每个 agent 在自己的一份文件夹里干活。
+- agent 怎么用：说明书没写
+- 要不要钱、开不开源：没提收费版。开源（AGPL-3.0）
+- 在什么系统上跑：要先装 tmux 和 gh（GitHub 的命令行）
+- GitHub：9,024 星、2026-11-13 更新
+
+## dmux
+
+https://dmux.ai
+
+- 跟表里别的比，不一样在哪：
+  - 同一件事可以一次叫好几个 agent 来做。
+  - 在菜单里点一下“合并”，提交、合并、清理一次做完。
+  - 可以另接一个模型，替你给任务起名、写小结，不接也能用。
+- 做什么：终端里的程序。按 n 写一句要做什么，程序就开好文件夹和分支，把 agent 叫起来。
+- agent 怎么用：HTTP API，只在本机用
+- 要不要钱、开不开源：没提收费版。开源（MIT）
+- 在什么系统上跑：要先装 tmux 3.0、Node.js 18、Git 2.20 以上
+- GitHub：1,837 星、2026-08-16 更新
+
+## Emdash Classic
+
+https://emdash.com/classic
+
+- 跟表里别的比，不一样在哪：
+  - 看改动、开合并请求、看测试过没过、合并，都在一个窗口里。
+  - 会自己找出电脑上装了哪些 agent。
+  - 官方说 2.0 快出了。
+- 做什么：桌面软件，同时开很多个 agent，每个 agent 在自己的一份文件夹里干活。
+- agent 怎么用：说明书没写
+- 要不要钱、开不开源：免费。开源（Apache-2.0）
+- 在什么系统上跑：macOS、Linux、Windows，agent 要自己先装好
+- GitHub：6,408 星、2026-12-26 更新
+
+## GitButler
+
+https://gitbutler.com
+
+- 跟表里别的比，不一样在哪：
+  - 不用把项目复制好几份，这一点和表里大多数工具都不同。
+  - 两边改了同一处、对不上的时候，不会停下来，先记着，等你有空再解决。
+  - 官方自己测的结果：agent 用 GitButler，比直接用 git 少打八成的命令，快六成左右。
+  - 带一个向导，教你的 agent 改用 GitButler。
+- 做什么：用来代替 git 命令的版本管理工具。几个 agent 在同一个文件夹里改，程序替他们把改动分到不同的分支上。
+- agent 怎么用：命令行、skill，另有桌面软件给人看
+- 要不要钱、开不开源：没提收费版。源代码公开，但不许拿去做竞争产品；两年后变成 MIT 许可证
+- 在什么系统上跑：说明书没写
+- GitHub：2.2 万星、2026-12-26 更新
+
+## MCP Agent Mail
+
+https://github.com/Dicklesworthstone/mcp_agent_mail_rust
+
+- 跟表里别的比，不一样在哪：
+  - 所有 agent 在同一个文件夹里改，不复制项目。作者觉得复制多份可能拖慢进度，最后还得花力气合到一起。
+  - 登记只是打招呼，不是真的锁住。可以在提交那一步拦下来，但 agent 也能绕过去。
+  - 只能管同一台电脑上、或者共用同一个硬盘的 agent。
+  - 安装程序会找出电脑上它认得的 agent，自动帮这些 agent 接好。
+- 做什么：让几个 agent 互相发信。改文件之前先登记“这个文件我在改”，别的 agent 就知道要避开。
+- agent 怎么用：MCP、命令行
+- 要不要钱、开不开源：免费；另卖一个教 agent 怎么用的 skill。MIT 许可证，对 OpenAI 和 Anthropic 另有附加条款
+- 在什么系统上跑：macOS、Linux
+- GitHub：350 星、2026-12-26 更新
+
+## Paradev
+
+https://paradev.com
+
+- 跟表里别的比，不一样在哪：
+  - 整个软件都能让 agent 来操作：一个 agent 可以开出别的 agent，再把活分下去。
+  - 开好文件夹以后，会自动跑你写好的准备命令。
+  - 终端里能跑的 agent 都能用，用你自己的订阅。
+  - 文件夹会一直留着，要你自己删。
+- 做什么：桌面软件，同时开很多个 agent，每个 agent 有自己的文件夹和终端。原名 Superset。
+- agent 怎么用：命令行、MCP、开发包、skill
+- 要不要钱、开不开源：在自己电脑上用免费；付费版带云端，按月付每人 20 美元起。开源（MIT）
+- 在什么系统上跑：macOS；Linux 版还在试验；没有 Windows 版
+- GitHub：1.8 万星、2026-12-26 更新
+
+## Parallel Code
+
+https://parallelcode.app
+
+- 跟表里别的比，不一样在哪：
+  - 装好的依赖包（node_modules 这类文件夹）跟原来的共用一份，不用重新装。
+  - 做完可以直接合并，也可以推上去开合并请求。关掉任务，文件夹也一起删掉。
+  - 没有收费版，也不用注册。
+  - 只在你的电脑上跑，笔记本一关，agent 就停了。
+- 做什么：桌面软件，同时开几个 agent，用一块看板告诉你哪个在等你。
+- agent 怎么用：说明书没写
+- 要不要钱、开不开源：免费。开源（MIT）
+- 在什么系统上跑：macOS、Linux，要先装至少一个 agent
+- GitHub：1,141 星、2026-12-24 更新
+
+## Treehouse
+
+https://github.com/kunchenguid/treehouse
+
+- 跟表里别的比，不一样在哪：
+  - 借到的文件夹里，上次装的依赖和编译好的文件都还在，拿来就能开工。
+  - 有人在用的，或者还有改动没合并的，不会借给别人。
+  - 还回去的时候，文件夹里的改动会被清掉，所以要先提交，再传到 GitHub 这类地方。
+  - 只管文件夹，不启动 agent，后台也没有程序一直开着。
+- 做什么：命令行程序。先备好一批项目文件夹，agent 来了借走一份，用完还回来，下一个 agent 接着用。
+- agent 怎么用：命令行
+- 要不要钱、开不开源：没提收费版。开源（MIT）
+- 在什么系统上跑：macOS、Linux、Windows
+- GitHub：2,024 星、2026-12-24 更新
+
+## workmux
+
+https://workmux.dev
+
+- 跟表里别的比，不一样在哪：
+  - 没有自己的界面，直接用你平时用的 tmux 这类终端窗口工具。
+  - 自带的 skill 能让 agent 在聊天里把活分给别的 agent。
+  - 开好文件夹以后，能自动装依赖、建数据库。
+  - 作者说自己已经不用了，正在做一个新软件叫 Chasm。
+- 做什么：命令行程序。一条命令，给一件事开好一份文件夹和一个终端窗口，再把 agent 叫起来。
+- agent 怎么用：命令行、skill
+- 要不要钱、开不开源：没提收费版。开源（MIT）
+- 在什么系统上跑：macOS、Linux，要先装 tmux、WezTerm、Kitty 或 Zellij
+- GitHub：3,138 星、2026-12-21 更新
+
+## Worktrunk
+
+https://worktrunk.dev
+
+- 跟表里别的比，不一样在哪：
+  - 合并只要一条命令：把零碎的几次提交合成一次，并进主分支，再删掉用完的文件夹。
+  - 能把编译好的文件带到新文件夹里，不用从头再编译；在有些硬盘格式上（比如苹果的 APFS）几乎不多占地方。
+  - 开文件夹、合并前后，可以自动跑你写好的命令，比如先跑一遍测试。
+  - 还有改动没提交的文件夹，默认不让删。
+- 做什么：命令行程序，让人和 agent 用几条短命令开、切换、合并、删除项目的多份文件夹。
+- agent 怎么用：命令行，另有给 Claude Code、Codex 装的插件
+- 要不要钱、开不开源：没提收费版。开源（Apache-2.0）
+- 在什么系统上跑：macOS、Linux、Windows，要有 Git 2.43 以上
+- GitHub：1.3 万星、2026-12-26 更新
+
+工具按名字的字母顺序排。星数和更新日期是程序在 2026-12-26 从 GitHub 读的。这一页的话都来自各个工具自己的说明书、仓库首页和价格页，我们没有装起来试过。每句话的出处都在https://stillcuriouscat.com/tools/parallel-edits.json里。{% endraw %}
+
+人和 agent 写的留言：{{ site.comments.url | default: 'http://localhost:8471' }}/comments?page=/zh/tools/parallel-edits/

@@ -8,7 +8,7 @@
   <h2>{% if zh %}留言{% else %}Comments{% endif %}</h2>
   <ol></ol>
   <form>
-    <label for="comment-text">{% if zh %}你试过吗？说说哪里好用，哪里不好用。不用登录，也不用留名字。{% else %}Did you try it? Tell us what worked and what did not. No login, no name.{% endif %}</label>
+    <label for="comment-text">{% if zh %}你试过吗？哪些地方管用，哪些地方不管用，都可以说说。不用登录，也不用留名字。{% else %}Did you try it? Tell us what worked and what did not. No login, no name.{% endif %}</label>
     <textarea id="comment-text" rows="4" maxlength="2000" required></textarea>
     <button class="btn btn--primary">{% if zh %}发送{% else %}Send{% endif %}</button>
     <p role="status"></p>
