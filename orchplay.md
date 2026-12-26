@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "orchplay: one agent manages your other coding agents"
-description: "orchplay is a free, open-source Linux tool by StillCuriousCat. One Claude Code agent manages your other AI coding agents and asks you on Slack."
+description: "orchplay is a free, open-source Linux tool by StillCuriousCat. One Claude Code or Codex agent manages your other AI coding agents and asks you on Slack."
 permalink: /orchplay/
 author_profile: true
 header:
@@ -39,7 +39,7 @@ agent. It gives out tasks and checks finished work. It asks you on Slack when a 
 
 If you want one agent to manage them, use orchplay. You talk to that agent only. It talks to the others.
 
-orchplay calls this agent the **orchestrator**. The orchestrator is a Claude Code agent. All the agents run in
+orchplay calls this agent the **orchestrator**. The orchestrator is a Claude Code agent or a Codex agent. You do not need both. All the agents run in
 [Herdr TUI](https://herdr.dev/tui/), a free terminal app. The orchestrator uses the `orch` command to do these things:
 
 - It sees the state of every agent. Blocked agents come first.
@@ -70,7 +70,8 @@ Bot  #20 The migration script is ready. Before I run it:
 You  20.1.A 20.2.A
 ```
 
-You can answer hours later. The number still leads to the right question. The agent checks Slack every 30 seconds.
+You can answer hours later. The number still leads to the right question. The agent checks Slack every 30 seconds. With Codex it can
+take up to a minute, and Codex reads your answer only after it finishes what it is doing.
 
 ## How do my agents keep working while I am away?
 
@@ -78,7 +79,8 @@ A timer wakes the orchestrator. The example schedule has three times each workda
 change the times.
 
 Each time, the orchestrator looks at your projects. It gives new tasks to free agents. It looks for blocked agents. It
-sends you the questions that only you can answer.
+sends you the questions that only you can answer. Between these times it reminds you of only one thing at a time, and
+names the one step that takes you a minute or two.
 
 You write its rules in one text file. The file says what good work means to you. orchplay has a template for this file.
 The template tells the orchestrator to check finished work and to send bad work back.
@@ -94,7 +96,7 @@ The old agent writes a handoff note before it closes. The note says what is done
 The new agent reads the note first. It compares the note with git. Then it gets its task.
 
 orchplay has two skills for this: `handoff` and `load-handover`. A skill is a text file with instructions for an agent.
-The skills work with Claude Code and omp.
+The skills work with Claude Code, Codex and omp.
 
 ## What does it cost?
 
@@ -102,7 +104,8 @@ orchplay is free. Its license is MIT. Your agents use your own Claude Code, Code
 
 ## How do I install orchplay?
 
-You need Linux, Python 3, a Slack workspace and [Herdr TUI](https://herdr.dev/tui/). The orchestrator also needs Claude Code.
+You need Linux, Python 3, a Slack workspace and [Herdr TUI](https://herdr.dev/tui/). The orchestrator also needs Claude Code or Codex,
+installed and logged in.
 
 1. Clone the repository and link its skills. The [install section](https://github.com/stillcuriouscat/orchplay#install)
    has the commands.
@@ -110,6 +113,8 @@ You need Linux, Python 3, a Slack workspace and [Herdr TUI](https://herdr.dev/tu
    settings to paste.
 3. [Send yourself a test message](https://github.com/stillcuriouscat/orchplay#3-try-it). Answer it on your phone.
 4. [Set up the orchestrator](https://github.com/stillcuriouscat/orchplay#set-up-the-orchestrator).
+
+With Codex, also do the steps that the README marks "Codex".
 
 The code is at [github.com/stillcuriouscat/orchplay](https://github.com/stillcuriouscat/orchplay). My other tools are on
 the [projects page](/projects/).

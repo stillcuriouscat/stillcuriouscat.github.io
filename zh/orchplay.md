@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "orchplay：让一个 agent 替你管其他编程 agent"
-description: "orchplay 是 StillCuriousCat 做的免费开源工具，在 Linux 上运行。一个 Claude Code agent 管你的其他 AI 编程 agent，该你决定的事在 Slack 上问你。"
+description: "orchplay 是 StillCuriousCat 做的免费开源工具，在 Linux 上运行。一个 Claude Code 或 Codex agent 管你的其他 AI 编程 agent，该你决定的事在 Slack 上问你。"
 permalink: /zh/orchplay/
 header:
   og_image: /assets/images/orchplay-demo.jpg
@@ -31,7 +31,7 @@ en: /orchplay/
 
 想让一个 agent 去管它们，就用 orchplay。你只和这个 agent 说话，其他 agent 由它去管。
 
-orchplay 把这个 agent 叫作**总管**（orchestrator）。总管是一个 Claude Code agent。所有 agent 都在
+orchplay 把这个 agent 叫作**总管**（orchestrator）。总管可以是一个 Claude Code agent，也可以是一个 Codex agent，两个装一个就行。所有 agent 都在
 [Herdr TUI](https://herdr.dev/tui/) 里运行，Herdr TUI 是一个免费的终端程序。总管用 `orch` 命令做这几件事：
 
 - 看每个 agent 的状态，卡住的排在最前面。
@@ -62,13 +62,13 @@ Bot  #20 迁移脚本写好了。运行之前想问：
 你   20.1.A 20.2.A
 ```
 
-过几个小时再回也行，编号会对上原来的问题。agent 每 30 秒查一次 Slack。
+过几个小时再回也行，编号会对上原来的问题。agent 每 30 秒查一次 Slack。用 Codex 时最多要等一分钟，而且要等 Codex 干完手上的活停下来，才会读你的回复。
 
 ## 我不在电脑前，agent 怎么继续干活？
 
 定时器会叫醒总管。示例里的时间是每个工作日三次：09:50、14:00 和 21:30，你可以改。
 
-每次醒来，总管会看一遍你的项目，给空闲的 agent 派新的活，找出卡住的 agent，再把只有你能回答的问题发给你。
+每次醒来，总管会看一遍你的项目，给空闲的 agent 派新的活，找出卡住的 agent，再把只有你能回答的问题发给你。总管平时一次只催你一件事，写明一两分钟就能做完的那一步。
 
 总管的规矩写在一个文本文件里，由你来写：什么样的活算做得好。orchplay 带了一份模板。模板要求总管检查做完的活，做得不好就退回去重做。
 
@@ -80,7 +80,7 @@ Bot  #20 迁移脚本写好了。运行之前想问：
 
 旧的 agent 关掉之前先写一份交接文件：做完了什么，没做完什么，下一步是什么。新的 agent 先读这份文件，再和 git 里的记录核对，然后才接到任务。
 
-orchplay 为这件事带了两个 skill：`handoff` 和 `load-handover`。skill 是写给 agent 看的说明文件。这两个 skill 支持 Claude Code 和 omp。
+orchplay 为这件事带了两个 skill：`handoff` 和 `load-handover`。skill 是写给 agent 看的说明文件。这两个 skill 支持 Claude Code、Codex 和 omp。
 
 ## 要花钱吗？
 
@@ -88,12 +88,14 @@ orchplay 免费，许可证是 MIT。agent 用的是你自己的 Claude Code、C
 
 ## 怎么安装 orchplay？
 
-你需要 Linux、Python 3、一个 Slack 工作区和 [Herdr TUI](https://herdr.dev/tui/)。总管还需要 Claude Code。
+你需要 Linux、Python 3、一个 Slack 工作区和 [Herdr TUI](https://herdr.dev/tui/)。总管还需要装好并登录 Claude Code 或 Codex。
 
 1. 下载仓库，把里面的 skill 链接好。命令在 README 的 [Install](https://github.com/stillcuriouscat/orchplay#install) 一节。
 2. [建一个 Slack app](https://github.com/stillcuriouscat/orchplay#1-create-the-slack-app)。README 里有现成的配置，粘贴就行。
 3. [给自己发一条测试消息](https://github.com/stillcuriouscat/orchplay#3-try-it)，在手机上回复。
 4. [配置总管](https://github.com/stillcuriouscat/orchplay#set-up-the-orchestrator)。
+
+用 Codex 的话，README 里标了 Codex 的步骤也要做。
 
 代码在 [github.com/stillcuriouscat/orchplay](https://github.com/stillcuriouscat/orchplay)。我的其他工具在[项目页](/zh/projects/)。
 
