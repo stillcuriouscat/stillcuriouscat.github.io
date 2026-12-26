@@ -93,7 +93,7 @@ kramdown:
 # Comments
 comments:
   provider: "custom"
-  url: "" # the address of the comment backend; empty means this site itself (local preview)
+  url: "https://stillcuriouscat-comments.pages.dev" # the comment backend; empty means this site itself (local preview)
 
 # Build exclusions (Jekyll 3.x replaces the default list, so defaults are repeated)
 exclude:
