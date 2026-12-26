@@ -1,25 +1,38 @@
-"""Make one page under zh/prompts/ from one "今天学一招" post. It only takes text out: the experiment and every source.
-usage: python3 _tools/prompt_page.py POST.md SLUG"""
+"""Make one page under zh/prompts/ from one "今天学一招" post. The words stay; an older post loses experiment and sources.
+usage: python3 _tools/prompt_page.py 2026-12-24.md SLUG   (the file name is the date)"""
 import json
 import re
 import sys
 from pathlib import Path
 
-post, slug = Path(sys.argv[1]).read_text(), sys.argv[2]
-body = post.split("\n---\n", 1)[1].strip()
-title, date = re.match(r"\*(今天学一招：.*?)\* · (\S+)", body).groups()
-why = re.search(r"^\*为什么有效\*\n(.*?)(?=^\*)", body, re.M | re.S)[1].strip()
-hint, uses = re.search(r"^\*你可以怎么用\*(.*?)\n(.*?)(?=^\*别人是怎么写的\*)", body, re.M | re.S).groups()
-# A line of the last part is "<address|what it is for>：“the Chinese half sentence”（kind）".
-rows = re.findall(r"\|([^>\n]*)>：(“.*”)", body.split("*别人是怎么写的*", 1)[1])
+post, slug = Path(sys.argv[1]), sys.argv[2]
+date = post.stem
+title, body = re.search(r"^\*(今天学一招：[^*]*)\*[^\n]*\n(.*)", post.read_text().strip(), re.M | re.S).groups()
+# Older posts only: the experiment, and a last part that names a source on each line.
+body = re.sub(r"^\*(真跑过，差多少|我做了一个小试验)\*\n.*?(?=^\*)", "", body, flags=re.M | re.S)
+before, _, sources = body.partition("*别人是怎么写的*")
+if "<http" in sources:
+    # A source line is "<address|what it is for>：“the Chinese half sentence”（kind）".
+    rows = re.findall(r"\|([^>\n]*)>：(“.*”)", sources)
+    body = before + "*别人常这样写*\n" + "".join(f"• {re.sub('（[^（）]*）$', '', label)}：{half}\n" for label, half in rows)
 
-why = why.replace("\n• ", "\n\n- ", 1).replace("\n• ", "\n- ")
-uses = re.sub(r"^\*(用途 .*)\*$", r"### \1", uses.strip(), flags=re.M)
-others = "\n".join(f"- {re.sub('（[^（）]*）$', '', label)}：{half}" for label, half in rows)
+
+def markdown(text):
+    """The text between two code boxes. Each line of a post is a paragraph, and list lines stay together."""
+    text = re.sub(r"^\*(用途 [^*]*)\*$|^(\d\. .*)$", r"### \1\2", text, flags=re.M)
+    text = re.sub(r"^\*([^*\n]+)\*", r"## \1", text, flags=re.M)
+    text = re.sub(r"^• ", "- ", text, flags=re.M)
+    text = "\n\n".join(filter(None, text.splitlines()))
+    return re.sub(r"^(- .*)\n\n(?=- )", r"\1\n", text, flags=re.M)
+
+
+parts = re.split(r"(^```\n.*?^```$)", body, flags=re.M | re.S)
+content = "\n\n".join(part if i % 2 else markdown(part) for i, part in enumerate(parts)).strip()
+first = re.search(r"^## .*\n\n(.*)$", content, re.M)[1]
 page = f"""---
 layout: single
 title: {json.dumps(title, ensure_ascii=False)}
-description: {json.dumps(why.splitlines()[0], ensure_ascii=False)}
+description: {json.dumps(first, ensure_ascii=False)}
 permalink: /zh/prompts/{slug}/
 posted: {date}
 ---
@@ -29,19 +42,9 @@ posted: {date}
 {date}
 {{: .page__meta}}
 
-## 为什么有效
-
-{why}
-
-## 你可以怎么用{hint}
-
-{uses}
-
-## 别人常这样写
-
-{others}
+{content}
 
 {{% include prompt-copy.html %}}
 """
 (Path(__file__).parents[1] / "zh/prompts" / f"{slug}.md").write_text(page)
-print(f"zh/prompts/{slug}.md: {len(rows)} lines from other people")
+print(f"zh/prompts/{slug}.md")
