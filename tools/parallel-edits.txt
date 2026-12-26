@@ -8,7 +8,7 @@ sitemap: false
 
 When two agents edit in the same folder, one overwrites the other. The usual answer is a separate copy of the project for each agent, merged at the end. Git calls such a copy a worktree.
 
-Look at two things: **whether a new copy is ready for work** (do the dependencies and .env come along?), and **how the work comes back** (a command, a button or a pull request). Several tools in the table above, such as Orca, Paseo, T3 Code and Orchestrator.inc, also give each agent its own copy.
+Look at two things: **whether a new copy is ready for work** (do the dependencies and .env come along?), and **how the work comes back** (a command, a button or a pull request). Several tools in the “One person, many agents” class, such as Orca, Paseo, T3 Code and Orchestrator.inc, also give each agent its own copy.
 
 - Handles the copies; you start the agents: Worktrunk, Treehouse
 - In a terminal, starts the agents too: workmux, Claude Squad, dmux, and Claude Code's own --worktree

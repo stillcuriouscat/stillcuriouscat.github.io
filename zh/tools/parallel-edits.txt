@@ -8,7 +8,7 @@ sitemap: false
 
 两个 agent 在同一个文件夹里改代码，一个会盖掉另一个写的东西。最常见的办法是给每个 agent 一份单独的项目文件夹，改完再合到一起。这种文件夹在 git 里叫 worktree。
 
-挑的时候先看两点：**新文件夹能不能马上开工**（依赖包、.env 会不会一起带过去）；**改完怎么合回来**（一条命令、点按钮，还是走合并请求）。上一张表里的 Orca、Paseo、T3 Code、Orchestrator.inc 等也会给每个 agent 单独的文件夹。
+挑的时候先看两点：**新文件夹能不能马上开工**（依赖包、.env 会不会一起带过去）；**改完怎么合回来**（一条命令、点按钮，还是走合并请求）。“一个人管很多个 agent”那一类里的 Orca、Paseo、T3 Code、Orchestrator.inc 等，也会给每个 agent 单独的文件夹。
 
 - 只管文件夹，agent 你自己启动：Worktrunk、Treehouse
 - 在终端里，连 agent 一起启动：workmux、Claude Squad、dmux，还有 Claude Code 自带的 --worktree
