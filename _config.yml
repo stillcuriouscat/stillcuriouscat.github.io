@@ -65,6 +65,12 @@ defaults:
       noindex: true
       sitemap: false
       toc_label: "目录"
+  # The Chinese prompt pages are for everyone: search engines and the sitemap too
+  - scope:
+      path: zh/prompts
+    values:
+      noindex: false
+      sitemap: true
   - scope:
       path: zh/posts
     values:
