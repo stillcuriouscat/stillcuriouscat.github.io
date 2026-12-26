@@ -41,6 +41,10 @@ permalink: /posts/:slug/
 defaults:
   - scope:
       path: ""
+    values:
+      comments: true
+  - scope:
+      path: ""
       type: posts
     values:
       layout: single
@@ -49,7 +53,6 @@ defaults:
       share: true
       toc: true
       toc_sticky: true
-      comments: true
       author_profile: true
   # The Google Search Console proof file is not a page for searchers
   - scope:
@@ -90,6 +93,7 @@ kramdown:
 # Comments
 comments:
   provider: "custom"
+  url: "" # the address of the comment backend; empty means this site itself (local preview)
 
 # Build exclusions (Jekyll 3.x replaces the default list, so defaults are repeated)
 exclude:

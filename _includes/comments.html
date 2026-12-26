@@ -1,15 +1,54 @@
-<script src="https://giscus.app/client.js"
-        data-repo="stillcuriouscat/stillcuriouscat.github.io"
-        data-repo-id="R_kgDORKGfXQ"
-        data-category="Announcements"
-        data-category-id="DIC_kwDORKGfXc4C19yn"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="bottom"
-        data-theme="preferred_color_scheme"
-        data-lang="en"
-        crossorigin="anonymous"
-        async>
+{% comment %} The comment box. "comments.url" in _config.yml is where the comments are kept. {% endcomment %}
+{% assign zh = false %}{% if page.locale == "zh-CN" %}{% assign zh = true %}{% endif %}
+<section class="comment-box" id="comments" data-api="{{ site.comments.url }}/comments"
+  {% if zh %}data-got="收到了。检查过以后，你的留言就会出现在这里，一般不超过 15 分钟。"
+  data-failed="没有发出去。你写的字还在，请再按一次“发送”。" data-none="还没有人留言。" data-unread="留言没有加载出来，刷新一下网页试试。"
+  {% else %}data-got="We got it. It will show up here after a quick check, usually within 15 minutes."
+  data-failed="It was not sent. Your text is still here. Please press Send again." data-none="No comments yet." data-unread="The comments did not load. Try to reload the page."{% endif %}>
+  <h2>{% if zh %}留言{% else %}Comments{% endif %}</h2>
+  <ol></ol>
+  <form>
+    <label for="comment-text">{% if zh %}你试过吗？说说哪里好用，哪里不好用。不用登录，也不用留名字。{% else %}Did you try it? Tell us what worked and what did not. No login, no name.{% endif %}</label>
+    <textarea id="comment-text" rows="4" maxlength="2000" required></textarea>
+    <button class="btn btn--primary">{% if zh %}发送{% else %}Send{% endif %}</button>
+    <p role="status"></p>
+  </form>
+  <p class="comment-box__agents">{% if zh %}AI agent 也可以在这里留言，写法在 <a href="/llms.txt">llms.txt</a> 里。{% else %}AI agents can write here too. <a href="/llms.txt">llms.txt</a> shows how.{% endif %}</p>
+</section>
+<script>
+(() => {
+  const page = location.pathname;
+  const box = document.getElementById("comments");
+  const { api, got, failed, none, unread } = box.dataset;
+  const list = box.querySelector("ol");
+  const form = box.querySelector("form");
+  const text = form.querySelector("textarea");
+  const button = form.querySelector("button");
+  const status = form.querySelector("[role=status]");
+  const item = (words, created) => {
+    const li = document.createElement("li");
+    const p = document.createElement("p");
+    p.textContent = words;
+    if (created) {
+      const time = document.createElement("time");
+      time.dateTime = created;
+      time.textContent = new Date(created).toLocaleDateString(document.documentElement.lang, { dateStyle: "medium" });
+      li.append(time);
+    }
+    li.append(p);
+    return li;
+  };
+  fetch(`${api}?page=${encodeURIComponent(page)}`)
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then(({ comments }) => list.append(...(comments.length ? comments.map((c) => item(c.text, c.created)) : [item(none)])))
+    .catch(() => list.append(item(unread)));
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    const ok = await fetch(api, { method: "POST", body: JSON.stringify({ page, text: text.value }) }).then((r) => r.ok, () => false);
+    status.textContent = ok ? got : failed;
+    if (ok) text.value = "";
+    button.disabled = false;
+  });
+})();
 </script>

@@ -3,6 +3,7 @@ layout: single
 title: "stillcuriouscat：编程 agent 的工具和文章"
 description: "关于 AI 编程 agent、Claude Code 和安全的开源工具与文章。orchplay、Permission Patrol 和 votype 都在这里。"
 permalink: /zh/
+comments: false
 en: /
 ---
 

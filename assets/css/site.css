@@ -143,3 +143,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .page__content video + p, .page__content p:has(> video) + p { margin: 0; }
   .page__content video + p::after, .page__content p:has(> video) + p::after { content: ""; display: block; clear: both; }
 }
+
+/* 7. The comment box */
+.comment-box { clear: both; margin: 3em 0 0; padding-top: 1.6em; border-top: 1px solid var(--line); }
+.comment-box h2 { margin: 0 0 0.6em; font-size: 1.45em; }
+.comment-box ol { margin: 0 0 1.6em; padding: 0; list-style: none; }
+.comment-box li { padding: 0.8em 0; border-bottom: 1px solid var(--line); }
+.comment-box li p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment-box time { color: var(--muted); font-size: 0.85rem; }
+.comment-box form { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.comment-box label { display: block; margin-bottom: 0.5em; font-size: 1em; }
+.comment-box textarea { width: 100%; margin: 0 0 0.7em; padding: 0.7em 0.8em; border: 1px solid #b9c8c0; border-radius: 6px; box-shadow: none; color: var(--ink); font: inherit; }
+.comment-box [role="status"] { min-height: 1.6em; margin: 0.6em 0 0; font-size: 1em; }
+.comment-box__agents { color: var(--muted); font-size: 0.85rem; }
