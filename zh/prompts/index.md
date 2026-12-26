@@ -3,6 +3,7 @@ layout: single
 title: "今天学一招"
 description: "一页讲一招写提示词的办法，配几句复制就能用的话。"
 permalink: /zh/prompts/
+en: /prompts/
 ---
 
 {% include zh-nav.html %}

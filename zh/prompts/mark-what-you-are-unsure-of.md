@@ -3,6 +3,7 @@ layout: single
 title: "今天学一招：让 AI 把没把握的地方标出来"
 description: "有些事 AI 明明是猜的，也会说得跟真的一样，你看不出来哪句能信。所以要提前跟 AI 讲清楚：不用把每个问题都搞明白，没把握的地方标出来，也算把活干完了。这比编一个答案给你强得多。"
 permalink: /zh/prompts/mark-what-you-are-unsure-of/
+en: /prompts/mark-what-you-are-unsure-of/
 posted: 2026-12-26
 ---
 

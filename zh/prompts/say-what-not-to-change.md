@@ -3,6 +3,7 @@ layout: single
 title: "今天学一招：让 AI 改一处时，写明哪些不许动"
 description: "AI 改一处时，有时会顺手把别处也“改好”。写明哪些不许动，AI 就只改你要的那一处。"
 permalink: /zh/prompts/say-what-not-to-change/
+en: /prompts/say-what-not-to-change/
 posted: 2026-12-23
 ---
 

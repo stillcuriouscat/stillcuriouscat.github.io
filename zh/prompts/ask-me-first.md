@@ -3,6 +3,7 @@ layout: single
 title: "今天学一招：让 AI 先问你几个问题，再动手"
 description: "你没说出来的事，AI 不知道。比如你让 AI 帮你挑房子，AI 不知道你在哪儿上班，也不知道你怕不怕吵，只好照一般人的情况去猜。你让 AI 先问你几个问题，AI 缺什么就问什么，等你答完了再动手，就不用猜了。"
 permalink: /zh/prompts/ask-me-first/
+en: /prompts/ask-me-first/
 posted: 2026-12-25
 ---
 

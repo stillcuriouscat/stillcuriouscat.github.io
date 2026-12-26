@@ -4,11 +4,12 @@
   .page__content .copy { min-width: 6em; min-height: 44px; margin: 0 0 1.5em; }
 </style>
 <script>
+  var words = {% if page.locale == "zh-CN" %}['复制', '已复制']{% else %}['Copy', 'Copied']{% endif %};
   document.querySelectorAll('.page__content pre').forEach(function (pre) {
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'btn btn--primary copy';
-    button.textContent = '复制';
+    button.textContent = words[0];
     button.addEventListener('click', function () {
       // The home preview is plain http, where navigator.clipboard does not exist: select the text and copy it.
       var range = document.createRange();
@@ -18,8 +19,8 @@
       selection.addRange(range);
       if (!document.execCommand('copy')) return;
       selection.removeAllRanges();
-      button.textContent = '已复制';
-      setTimeout(function () { button.textContent = '复制'; }, 2000);
+      button.textContent = words[1];
+      setTimeout(function () { button.textContent = words[0]; }, 2000);
     });
     pre.closest('.highlighter-rouge').after(button);
   });

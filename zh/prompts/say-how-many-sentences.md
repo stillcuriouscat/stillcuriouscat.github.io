@@ -3,6 +3,7 @@ layout: single
 title: "今天学一招：嫌 AI 回答太长，就告诉它最多写几句话"
 description: "你问 AI 一件小事，AI 常常回你一大篇，要紧的那一句得自己去找。这是因为你没说想看多长，AI 就把想到的全写出来了。你先说好“最多写 3 句话”，AI 就得自己先挑一遍，只把它觉得最要紧的 3 句写给你。"
 permalink: /zh/prompts/say-how-many-sentences/
+en: /prompts/say-how-many-sentences/
 posted: 2026-12-24
 ---
 

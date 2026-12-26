@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-post, slug = Path(sys.argv[1]), sys.argv[2]
+post, slug, site = Path(sys.argv[1]), sys.argv[2], Path(__file__).parents[1]
 date = post.stem
 title, body = re.search(r"^\*(今天学一招：[^*]*)\*[^\n]*\n(.*)", post.read_text().strip(), re.M | re.S).groups()
 # Older posts only: the experiment, and a last part that names a source on each line.
@@ -29,11 +29,12 @@ def markdown(text):
 parts = re.split(r"(^```\n.*?^```$)", body, flags=re.M | re.S)
 content = "\n\n".join(part if i % 2 else markdown(part) for i, part in enumerate(parts)).strip()
 first = re.search(r"^## .*\n\n(.*)$", content, re.M)[1]
+en_line = f"\nen: /prompts/{slug}/" if (site / "prompts" / f"{slug}.md").exists() else ""
 page = f"""---
 layout: single
 title: {json.dumps(title, ensure_ascii=False)}
 description: {json.dumps(first, ensure_ascii=False)}
-permalink: /zh/prompts/{slug}/
+permalink: /zh/prompts/{slug}/{en_line}
 posted: {date}
 ---
 
@@ -46,5 +47,4 @@ posted: {date}
 
 {{% include prompt-copy.html %}}
 """
-(Path(__file__).parents[1] / "zh/prompts" / f"{slug}.md").write_text(page)
-print(f"zh/prompts/{slug}.md")
+(site / "zh/prompts" / f"{slug}.md").write_text(page)
